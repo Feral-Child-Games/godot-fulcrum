@@ -68,7 +68,7 @@ tools/play.sh --show games/<name>/play.json --game res://games/<name> --out /tmp
 | Choose movement, camera, weapons, AI, squad orders, waves, turrets, gates, possession | [Gameplay](docs/gameplay.md) |
 | Make models from boxes, and let their parts move | [Models](docs/data.md#models) |
 | Change how ships, beams and explosions look | [Special looks](docs/looks.md) |
-| Give characters and vehicles weapons and AI | [Characters and vehicles](docs/ground.md) |
+| Give characters and vehicles weapons and AI, send waves of them, or play in first person | [Characters and vehicles](docs/ground.md) |
 | Add a HUD, sound and key bindings | [HUD, sound and settings](docs/interface.md) |
 | Find a class | [Classes](docs/classes.md) |
 
