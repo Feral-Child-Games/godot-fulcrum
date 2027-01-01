@@ -1,6 +1,8 @@
 # Special looks
 
-Surfaces, explosions, beams, and ships that are not solid hulls. All of it is data, and a game that does not use a look does not load its shaders.
+Surfaces, explosions, beams, and ships that are not solid hulls. All of it is data. The larger shaders load only in games that use them.
+
+![A gunship made of boxes, a ship of light, a vortex and a sprite](images/looks.jpg)
 
 The examples go in the campaign from [Getting started](getting-started.md). To see one, name its ship as `leader` in `fleets/raiders.json`, or [spawn it](gameplay.md#waves). Each kind of entry has more fields in the [field reference](../addons/fulcrum/campaign/schema/fields.md).
 
