@@ -96,7 +96,7 @@ static func begin(campaign: FcCampaignDb = null) -> void:
 	var lacking := lacks(campaign)
 	_lock.lock()
 	_is_over = false
-	if is_first or lacking:
+	if is_first or lacking or not are_read:
 		are_read = false
 		is_ready = false
 		var unused := _unused(campaign)
@@ -210,6 +210,14 @@ static func while_none_is_made(change: Callable) -> void:
 	_lock.unlock()
 
 
+## Allows new work after [method close]. If that came before the shaders were ready, the new view
+## prepares them again.
+static func open() -> void:
+	if _is_over and not is_ready:
+		FcViewSettings.tell_again()
+	_is_over = false
+
+
 ## Stops the work and waits for the threads. Call it when the game closes.
 static func close() -> void:
 	_lock.lock()
@@ -230,7 +238,7 @@ static func _work() -> void:
 		var is_done := next.is_null() and (are_read or _is_over)
 		if is_done:
 			_at_work -= 1
-			is_ready = is_ready or _at_work == 0
+			is_ready = is_ready or _at_work == 0 and not _is_over
 		_lock.unlock()
 		if is_done:
 			break
@@ -258,8 +266,10 @@ static func _read() -> void:
 
 ## Creates the materials. Runs on the main thread.
 static func _dress() -> void:
+	if _is_over:
+		return                      # the next view starts again
 	_lock.lock()
-	for shader in _shaders if not _is_over else [] as Array[Shader]:
+	for shader in _shaders:
 		if shader.get_mode() == Shader.MODE_SPATIAL and not _worn.has(shader):
 			_worn[shader] = FcViewMaterials.make(shader)
 			_worn[shader].get_rid()

@@ -141,6 +141,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	FcRehearsal.open()
 	camera.make_current()
 	get_window().size_changed.connect(_start_resolution)
 	_spare.changed.connect(_fit_resolution)
