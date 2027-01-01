@@ -288,7 +288,7 @@ func fly_in_space(ship: FcActor, stage: FcStage) -> void:
 		if fires and i < _rings.size():
 			weapon.aim(deg_to_rad(weapon.slot.facing) if is_nan(bearing) else bearing)
 		weapon.follow(bearing, stage.now, stage.seconds, dead > 0.0)
-		weapon.rise_to(atan2(to.y, Vector2(to.x, to.z).length()), FcSpaceGunnery.rises(weapon.slot, model.size.z), stage.seconds)
+		weapon.rise_to(atan2(to.y, Vector2(to.x, to.z).length()), FcSpaceGunnery.rises(weapon.slot, model.size.z, ship.record.movement is FcBodyMovement), stage.seconds)
 
 
 func show_value(key: StringName, value: Variant) -> void:
@@ -389,7 +389,8 @@ func muzzle_of(mount: int, barrel: int, place: Vector2, way: float, now: float) 
 		return FcMuzzle.on(self, on_body(place, model.size.y * 0.25))
 	var weapon := _weapons[mount]
 	if not weapon or weapon.mouths.is_empty():
-		return FcMuzzle.on(self, on_body(place, _mounts[mount].slot.at.z))
+		var slot := _mounts[mount].slot
+		return FcMuzzle.on(self, on_body(place, slot.at.z + slot.muzzle(barrel).z))
 	var found := nearest_mouth(FcMuzzle.on(self, weapon.mouth(barrel), weapon), place, way)
 	found.turret.fire(bearing_of(way), now)
 	return found

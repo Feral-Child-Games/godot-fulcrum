@@ -98,16 +98,17 @@ func _reaches(ship: FcActor, slot: FcActorRecord.FcSlot, body: FcBody, within :=
 	if not slot.type.turns and not slot.ring:
 		return true
 	var up := rad_to_deg(atan2(to.z, Vector2(to.x, to.y).length()))
-	var most := rises(slot, ship.width)
+	var most := rises(slot, ship.width, ship.record.movement is FcBodyMovement)
 	if up < most.x - AIM_SLACK or up > most.y + AIM_SLACK:
 		return false
 	return slot.arc >= 180.0 or absf(FcFlight.turn_between(_ring_way(slot, to) + slot.facing, _bearing(to))) <= slot.arc + AIM_SLACK
 
 
 ## Returns the lowest and highest angle in degrees to which a turret in this slot can turn.
-## [param length] is the length of the ship.
-static func rises(slot: FcActorRecord.FcSlot, length: float) -> Vector2:
-	return IN_FLANK if absf(slot.at.z) <= FLANK * length else ON_DECK if slot.at.z > 0.0 else BENEATH
+## [param length] is the length of the ship. On a body in a level ([param is_body]), no deck is in
+## the way.
+static func rises(slot: FcActorRecord.FcSlot, length: float, is_body := false) -> Vector2:
+	return IN_FLANK if is_body or absf(slot.at.z) <= FLANK * length else ON_DECK if slot.at.z > 0.0 else BENEATH
 
 
 # Where it stands. A place on a ship is in the form of its slots: right, forward, up

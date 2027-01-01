@@ -1645,7 +1645,7 @@ Set them in `campaign.json`, such as `"rules": { "ship_limit": 40 }`. Unlike in 
 - `space_6dof`: Shots and beams hit the model itself, simplified by at most 4 units. Ships with another movement stay at height 0 and are hit as their outline.
 - `space_6dof`: Gates, landing places, cargo, asteroids and gravity are at height 0. To land, enter a gate or pick up cargo, a ship must be as close in height as it must be from above. It can jump from any height.
 - `space_6dof`: Ships level out in gates and jumps, and arrive at height 0. A ship steered only by headings returns to height 0, or to the height of its leader or destination.
-- `space_6dof`: Turrets on the deck aim up to 88 degrees up and 10 down, turrets on the belly the reverse, turrets on the sides 85 both ways. Fixed guns fire along the nose.
+- `space_6dof`: Turrets on the deck aim up to 88 degrees up and 10 down, turrets on the belly the reverse, turrets on the sides 85 both ways, and so do those of a `body` in a level. Fixed guns fire along the nose.
 - `space_6dof`: Shots with a `movement` of their own stay at the height they were fired from.
 - `space_6dof`: AI ships choose targets by distance on the plane. Radar and map show the view from above.
 - `godot_rigid`: Two such ships bounce by their own `bounce` and `friction`. The entry in `collisions/` still sets the damage, but not `keeps`.

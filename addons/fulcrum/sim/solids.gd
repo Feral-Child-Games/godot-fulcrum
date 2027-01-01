@@ -117,11 +117,14 @@ func first(from: Vector3, to: Vector3, spares: Callable) -> Dictionary:
 	return {}
 
 
-## Returns the same as [method first] for a shot. It also finds a wall between the middle of
-## [param owner] and the mouth of the gun.
+## Returns the same as [method first] for a shot. It also finds a wall or floor between the middle of
+## [param owner] and the mouth of the gun. A gun above low cover fires over it.
 func first_from(owner: FcActor, mouth: Vector3, to: Vector3, spares: Callable) -> Dictionary:
 	var middle := FcInSpace.place_of(owner)
-	var found := first(Vector3(middle.x, mouth.y, middle.z), mouth, spares)
+	var beside := Vector3(middle.x, mouth.y, middle.z)
+	var between := first(middle, beside, spares)
+	var is_below: bool = not between.is_empty() and between["normal"] != Vector3.ZERO       # the mouth is under the floor. Without a normal, the middle itself is in a wall
+	var found := first(middle if is_below else beside, mouth, spares)
 	return found if found else first(mouth, to, spares)
 
 
@@ -151,7 +154,9 @@ func stop_shots(sim: FcSimulation) -> void:
 			continue
 		var spares := _spares.bind(shot)
 		var owner := sim.world.actor(shot.owner) if it.born == sim.world.step - 1 and shot.generation == 0 else null
-		var found := first_from(owner, it.was(), it.place(), spares) if owner else first(it.was(), it.place(), spares)
+		# A shot can appear some way ahead of the gun, see [param head_start] in [FcGunnery].
+		var found := first_from(owner, it.was() - it.motion() * (shot.age - FcSpaceShots.STEP), it.place(), spares) if owner \
+				else first(it.was(), it.place(), spares)
 		if found:
 			_put(it, found["position"])
 			_stopped[shot] = found
@@ -182,7 +187,7 @@ func strike(sim: FcSimulation) -> void:
 		var way := it.motion().normalized()
 		event.way = Vector2(way.x, way.z)
 		event.rise = Vector2(it.height, way.y)
-		event.normal = found["normal"]
+		event.normal = found["normal"] if found["normal"] else -way
 		_put(it, found["position"] - way * OFF)
 		shot.spent = true
 		if shot.weapon.blast_radius > 0.0:
