@@ -43,7 +43,7 @@ func enter(the_main: Node) -> void:
 	words.add_theme_constant_override(&"outline_size", 6)
 	add_child(words)
 	if "--script" in OS.get_cmdline_user_args():
-		main.add_child(load("res://games/outpost/outpost_steps.gd").new(main, self))
+		main.add_child(load(FcModeRegistry.path("outpost_steps.gd")).new(main, self))
 	begin()
 
 

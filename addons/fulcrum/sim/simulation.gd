@@ -834,13 +834,14 @@ func come_out(ship: FcShipState, gate: StringName) -> void:
 	FcTravel.come_out(self, ship as FcLiveShip, stellar(gate))
 
 
-## Sends the player's own ship through the gate or wormhole where it is.
+## Sends the player's own ship through a gate or wormhole. Call it when the ship is close to the
+## gate, right after [method step], so that the view sees the gate open.
 ## [constant FcSimEvent.GATE_PASSED] ends the visit once it is through. Returns [code]false[/code]
-## if gates take no time, see the rule [member FcCampaignRules.gate_pace], or if the player controls
-## something else.
+## if gates take no time, see the rule [member FcCampaignRules.gate_pace], if the ship is already in
+## a gate, or if the player controls something else.
 func go_through(gate: StringName) -> bool:
 	var me := world.player_ship() as FcLiveShip
-	return me != null and me.is_own and FcTravel.go_in(self, me, stellar(gate))
+	return me != null and me.is_own and not me.passage and FcTravel.go_in(self, me, stellar(gate))
 
 
 ## Returns [code]true[/code] if others cannot see the ship because it is cloaked or still inside a

@@ -71,7 +71,7 @@ func enter(the_main: Node) -> void:
 	FcBindings.add(FcSpaceHelm.TABLE)
 	FcBindings.add(BATTLE_KEYS)
 	campaign = FcCampaigns.load(FcCampaigns.info(FcModeRegistry.path("campaign")))
-	sound.folder = "res://games/battle_3d/audio/"
+	sound.folder = FcModeRegistry.path("audio/")
 	sound.effects = BATTLE_EFFECTS
 	sound.media = FcCampaignMedia.new(campaign)
 	add_child(view)

@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/fulcrum/sim/actor_body.gd" id="1_172fb"]
-[ext_resource type="Script" path="res://games/outpost/tank.gd" id="2_tj2il"]
-[ext_resource type="Script" path="res://games/outpost/soldier.gd" id="3_qbcjk"]
+[ext_resource type="Script" path="tank.gd" id="2_tj2il"]
+[ext_resource type="Script" path="soldier.gd" id="3_qbcjk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tfja5"]
 ground_bottom_color = Color(0.56078434, 0.41568628, 0.20784314, 1)
