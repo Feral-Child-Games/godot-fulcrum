@@ -205,6 +205,61 @@ func _unhandled_input(event: InputEvent) -> void:
 
 Play it with `godot --path . -- --game res://games/tanks`. The arrow keys drive, the mouse aims and Space fires.
 
+## Waves
+
+A body that you add to the level later joins the fight by itself. This sends another raider:
+
+```gdscript
+var raider := level.get_node("Raider").duplicate()      # or a scene of your own
+
+
+func send(at: Vector3) -> void:
+	var one := raider.duplicate() as Node3D
+	one.position = at
+	level.add_child(one)
+```
+
+## An AI of your own
+
+`hunter` goes to the nearest enemy, and `sentry` stays where it is. To give a body another goal, extend `FcSentry`, which aims and fires, or `FcHunter`. The level is `s.world.level`:
+
+`games/tanks/holder.gd`
+
+```gdscript
+class_name Holder
+extends FcSentry
+
+
+func think(one: FcActor, s: FcSituation) -> void:
+	super(one, s)
+	var wall := s.world.level.get_node("Ground/Wall") as Node3D
+	one.intent.station_at = Vector2(wall.position.x + 14.0, wall.position.z)
+	one.intent.station = 0          # go there; -1 stops
+```
+
+[Register it](extending.md#register-a-type) as a `pilot` named `holder`, and use it with `"pilot": { "type": "holder" }`.
+
+## First person
+
+Put a `Camera3D` at the eyes of your body, and let the camera of the view follow it:
+
+```gdscript
+class Eyes extends FcSpaceCamera:
+	var eyes: Camera3D
+
+	func _init(of: Camera3D) -> void:
+		super()
+		eyes = of
+		fov = of.fov
+		near = 0.05
+
+	func stand(_seconds: float, _is_new: bool) -> void:
+		if is_instance_valid(eyes):     # not once the body is gone
+			global_transform = eyes.global_transform
+```
+
+Pass it with `view.use_camera(Eyes.new(level.get_node("Tank/Camera")))`, and aim at what is under the middle of the screen. Shots start at the gun, so place its slot close to the eyes, or a corner next to you stops them.
+
 ## The node
 
 | `FcActorBody` | |

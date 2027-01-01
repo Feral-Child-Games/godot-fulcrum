@@ -1,6 +1,6 @@
 # Special looks
 
-Surfaces, explosions, beams, and ships that are not solid hulls. All of it is data. The larger shaders load only in games that use them.
+Surfaces, explosions, beams, and ships that are not solid hulls. All of it is data.
 
 ![A gunship made of boxes, a ship of light, a vortex and a sprite](images/looks.jpg)
 

@@ -2,15 +2,19 @@
 
 ## 0.2.0 (not released yet)
 
-Everything of 0.1.0 is still there, and games made with it run unchanged.
+Everything of 0.1.0 is still there.
 
-- The first start takes less than half the processor time: shaders for special looks are only prepared if the campaign uses them
 - Docs for features that no page showed: [gates and wormholes](docs/gameplay.md#gates-and-wormholes), [moving parts](docs/data.md#moving-parts), [models from boxes](docs/data.md#models-from-boxes), and [special looks](docs/looks.md): explosions, surfaces, beams, ships of light, a vortex and sprites
 - [Squad orders](docs/gameplay.md#squad-orders) with a complete example
 - FOR_AGENTS.md: the commands to copy, check and play a sample, and no questions if the user has said what to make
 - The samples can be copied without changing paths in them
 - `FcSimulation.go_through()` no longer starts again while the ship is already in the gate
-- If a view is closed before its shaders are ready, the next view prepares them. Before, the game could wait forever
+- Shaders are prepared once for all views. Before, a view that closed during the first start stopped the work: the next one waited forever, or the fight froze later
+- Shots from a body in a level no longer pass through a thin floor, and no longer stop at low cover that the gun is aimed over. Shots from behind a wall no longer print an error
+- Turrets on a body in a level can aim at the ground next to it, wherever they are mounted
+- Flashes and tracers start at the height given in `muzzles` if the actor has no model
+- A camera inside the actor that blows up, as in first person, no longer sees only fire
+- Docs: waves of soldiers, an AI of your own and a first-person camera in [Characters and vehicles](docs/ground.md), and [choosing a weapon](docs/gameplay.md#weapons)
 
 ## 0.1.0
 

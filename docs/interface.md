@@ -23,7 +23,7 @@ func step() -> void:
 	armor.text = "Armor %d" % player.armor if player else ""
 ```
 
-To place text next to an object in the scene, convert its position: `view.camera.to_screen(ship.position)`.
+`FcKit.fill(control)` makes a control as large as its parent, for a title or a crosshair in the middle of the screen. To place text next to an object in the scene, convert its position: `view.camera.to_screen(ship.position)`.
 
 ## Sound
 

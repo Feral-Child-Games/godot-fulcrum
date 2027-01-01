@@ -120,6 +120,14 @@ A homing missile with splash damage:
 
 To mount it on a ship with eight rounds, add `"mounts": [{ "weapon": "missile", "count": 1, "rounds": 8 }]`. Weapons fire from the ship's `slots`, or from empties in its model named `gun_1`, `turret_1` or `missile_1`.
 
+`intent.fire_primary` fires all weapons except those tagged `secondary`. To let the player choose one, name it. The rounds left are in `banks`:
+
+```gdscript
+player.intent.primary_weapon = &"missile"      # &"" for all of them
+for bank in player.banks:
+	print(bank.weapon.name, " ", bank.rounds)
+```
+
 ## Damage
 
 `energy_damage` wears down the shield, `mass_damage` the armor behind it. To replace that model, see [Extending Fulcrum](extending.md#damage).
@@ -223,7 +231,7 @@ var raider := sim.spawn(&"raider", &"raiders", Vector2(0, -1200), 180.0)
 
 The first name is the ship and the second is the faction it fights for, followed by position and heading. In 3D, set its position and orientation with `raider.space.stand(raider, Vector3(0, 60, -1200), Basis(Vector3.UP, PI))`.
 
-Entries in `fleets/` arrive at times that the simulation picks. For a wave when you want it, call `spawn()` for each ship.
+Entries in `fleets/` arrive at times that the simulation picks. For a wave when you want it, call `spawn()` for each ship. Soldiers and vehicles [join by being added to the level](ground.md#waves).
 
 To repair a ship, for example when it picks something up, set its `armor` and `shield`, up to `max_armor` and `max_shield`.
 

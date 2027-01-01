@@ -38,7 +38,7 @@ godot --path . --fixed-fps 60 -- --script games/skirmish/play.json --game res://
 | `press`, `hold` | Presses the key of an `action`, or a plain key: `"action": "Enter"`. `hold` keeps it down for `seconds` |
 | `keep` | Holds a `key` until a later `keep` with `"up": true` |
 | `click` | Clicks a `button` by its text, or a point: `"at": [0.5, 0.5]` |
-| `point`, `drag` | Moves the mouse to `at`, or drags it `from` one point `to` another |
+| `point`, `drag` | Moves the mouse to `at`, or drags it `from` one point `to` another. `relative` in the event is always the same, so a game that looks around with the mouse needs a step of its own |
 | `wait` | Waits for `seconds`, or `until` something: `"says Victory"` waits for that text on screen. Fails after 60 seconds, or after `limit` |
 | `expect` | Compares the value of `what` with a number: `is`, `above` or `below`. `shots` is the number of shots the player has fired |
 | `note` | Stores the value of `what` under the name `as`, for a later `expect`: `"above": "that name"` |
