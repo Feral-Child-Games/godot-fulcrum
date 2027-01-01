@@ -139,7 +139,7 @@ static var rule_help: Dictionary[String, String] = {
 	"gate_dive_length": "Extra ticks for `gate_dive` per unit of the ship's length.",
 	"gate_pace": "Speed of ships through a gate, in units per tick. 0 for instant gates.",
 	"gate_rests": "Ticks the player sees the gate after entering and before leaving.",
-	"world_edge": "Distance from the system's middle to its edge, in units. Ships beyond it are turned back, at most 256 units past it. 0 for no edge.",
+	"world_edge": "Distance from the system's middle to its edge, in units. Ships beyond it are turned back, at most 256 units past it. The player's `directional` ship is only stopped there. 0 for no edge.",
 	"min_turn": "Lowest turn rate of any ship, in degrees per tick, before its class changes it.",
 	"turn_weight": "Seconds a ship of 1,000 tons takes to reach its full turn rate, and to stop turning. Lighter ships take less, heavier ones more; `turn_time` overrides it. 0 for instant turns.",
 	"class_turning": "The `turning` of a class applies to its ships.",

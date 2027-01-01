@@ -768,7 +768,7 @@
         },
         "world_edge": {
           "type": "number",
-          "description": "Distance from the system's middle to its edge, in units. Ships beyond it are turned back, at most 256 units past it. 0 for no edge.",
+          "description": "Distance from the system's middle to its edge, in units. Ships beyond it are turned back, at most 256 units past it. The player's `directional` ship is only stopped there. 0 for no edge.",
           "minimum": 0.0
         },
         "min_turn": {
