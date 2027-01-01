@@ -89,17 +89,12 @@ func _meshes() -> Array:
 func know() -> void:
 	for its: Mesh in _meshes():
 		FcRehearsal.know_mesh(its)
-	for part in skeleton:
-		for surface: Array in part:
-			FcRehearsal.know((surface[1] as ShaderMaterial).shader, FcRehearsal.RICH)
 
 
 ## Returns what an [FcCloseUp] of the model needs: pairs of a shader and the format of a surface,
-## for [method FcRehearsal.know]. Empty while nothing shows close views.
+## for [method FcRehearsal.know].
 func seen_close() -> Array[Array]:
 	var made: Array[Array] = []
-	if FcRehearsal.leaves_out(preload("shaders/hull_close.gdshader")):
-		return made
 	for its: Mesh in _meshes():
 		var worn := FcViewMaterials.beside(its)
 		for i in worn.size():

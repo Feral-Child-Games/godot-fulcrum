@@ -47,11 +47,6 @@ func tell_engine() -> bool:
 	return true
 
 
-## Lets the next [method tell_engine] return [code]true[/code] even if nothing has changed.
-static func tell_again() -> void:
-	_told = []
-
-
 ## Returns the settings for a level.
 static func of(chosen: FcViewSettings.Level) -> FcViewSettings:
 	var s := FcViewSettings.new()

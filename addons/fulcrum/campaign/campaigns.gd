@@ -2,9 +2,6 @@ class_name FcCampaigns
 extends Object
 ## Finds, loads and validates campaigns and plug-ins.
 
-## The campaign that [method load] returned last. [FcWorldView] prepares the shaders it needs.
-static var loaded: FcLoadedCampaign
-
 static var _has_asked := false
 static var _problem := ""             ## What is wrong with the modules or the data script of the game.
 
@@ -76,8 +73,7 @@ static func default_order(plugins: Array[FcCampaignInfo]) -> Array[FcCampaignInf
 ## their class, and stations by the rule [member FcCampaignRules.built_scale]. 0 keeps the sizes in
 ## the files.
 static func load(campaign: FcCampaignInfo, plugins: Array[FcCampaignInfo] = [], share := 1.0) -> FcLoadedCampaign:
-	loaded = FcCampaignLoader.new().load_layers(campaign, plugins, share)
-	return loaded
+	return FcCampaignLoader.new().load_layers(campaign, plugins, share)
 
 
 ## Applies plug-ins to a campaign that did not come from [method load]. Returns what was found

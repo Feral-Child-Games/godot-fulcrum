@@ -529,11 +529,6 @@ func order_of_close_up(record: FcActorRecord) -> FcModelOrder:
 	return made if made and made.path else null
 
 
-## Returns [code]true[/code] if the campaign has a model for [method order_of_close_up].
-static func has_close_up(campaign: FcCampaignDb, record: FcActorRecord) -> bool:
-	return _files(record).any(func(path: String) -> bool: return path and campaign.file("close-up/" + path.get_file()))
-
-
 ## Hands over the model of [method order_of_close_up] once [method is_there] returns
 ## [code]true[/code]. It is not kept here.
 func pick_up(wanted: FcModelOrder) -> FcHullModel:

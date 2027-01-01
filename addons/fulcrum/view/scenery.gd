@@ -201,17 +201,12 @@ static func look_ahead(record: FcStellarRecord, shop: FcHullShop) -> FcPlanetLoo
 ## model of its own.
 static func _is_planet(place: FcPlace, shop: FcHullShop) -> bool:
 	var record := place.record
-	if not may_be_planet(record) or shop.has_model(_models(record)):
+	if record.gate != FcStellarRecord.Gate.NONE or record.has(&"station") or "station" in record.type_name.to_lower() \
+			or shop.has_model(_models(record)):
 		return false
 	var pictures := shop.sprites(record.look)
 	place.seen = pictures.world() if pictures else null
 	return not place.seen or place.seen.is_ball or not record.planet.is_empty()
-
-
-## Returns [code]true[/code] if a stellar is drawn as a planet unless it has a model: it is no gate
-## and no station.
-static func may_be_planet(record: FcStellarRecord) -> bool:
-	return record.gate == FcStellarRecord.Gate.NONE and not record.has(&"station") and "station" not in record.type_name.to_lower()
 
 
 static func _models(record: FcStellarRecord) -> Array[String]:

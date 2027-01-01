@@ -1,8 +1,7 @@
 class_name FcCloseUp
 extends RefCounted
 ## Gives a ship that is seen from a few meters away, for example in a menu, materials with more
-## detail. The first one prepares the shaders, unless a campaign with [code]close-up/[/code] models
-## has done so. The larger textures belong to a model of its own for this, see
+## detail. The larger textures belong to a model of its own for this, see
 ## [method FcHullShop.order_of_close_up].
 
 ## The detailed shader for each shader of a hull.
@@ -23,7 +22,6 @@ var _made: Dictionary[ShaderMaterial, ShaderMaterial] = {}
 
 func _init(record: FcActorRecord, shop: FcHullShop) -> void:
 	_is_grown = shop.is_grown(record)
-	FcRehearsal.need(preload("shaders/hull_close.gdshader"))
 
 
 ## Returns the materials for a mesh, one for each surface. [param worn] holds the materials that
