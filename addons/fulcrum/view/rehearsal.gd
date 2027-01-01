@@ -1,7 +1,7 @@
 class_name FcRehearsal
 extends Object
-## Compiles all shaders of the view and creates their pipelines before they are needed. Godot does
-## this when something with the shader first appears, and the game stands still meanwhile.
+## Compiles the shaders that a campaign needs and creates their pipelines before something uses them.
+## Godot does this when something with the shader first appears, and the game stands still meanwhile.
 ## [FcWorldView] runs it at the start, on other threads. It has three steps:
 ## [codeblock lang=text]
 ## first_things()   Draws a few small pictures with all rendering features that the view uses.
@@ -11,7 +11,8 @@ extends Object
 ## Pipelines        Creates a mesh with one triangle for each shader and vertex format, because
 ##                  Godot creates the pipelines on the thread that creates the mesh.
 ## [/codeblock]
-## Godot keeps the results on disk. The first start takes about ten seconds, later ones about one.
+## Godot keeps the results on disk, so only the first start takes long. Shaders of [constant SPECIAL]
+## that the campaign does not need are left out.
 
 ## Vertex format of the primitive meshes of Godot.
 const PLAIN := Mesh.ARRAY_FORMAT_VERTEX | Mesh.ARRAY_FORMAT_NORMAL | Mesh.ARRAY_FORMAT_TANGENT | Mesh.ARRAY_FORMAT_TEX_UV \
@@ -19,9 +20,26 @@ const PLAIN := Mesh.ARRAY_FORMAT_VERTEX | Mesh.ARRAY_FORMAT_NORMAL | Mesh.ARRAY_
 const COLOURED := PLAIN | Mesh.ARRAY_FORMAT_COLOR ## Vertex format of models with vertex colors.
 ## Vertex format of models with vertex colors and a second set of texture coordinates.
 const RICH := COLOURED | Mesh.ARRAY_FORMAT_TEX_UV2
+const VIEW := "res://addons/fulcrum/view/" ## The folder of the view.
 const COMPUTE: Dictionary[String, int] = { ## The compute shaders, and the number of variants of each.
-	"res://addons/fulcrum/view/shaders/scene_depth.glsl": 1, "res://addons/fulcrum/view/shaders/pull.glsl": 1, "res://addons/fulcrum/view/shaders/nebula_paint.glsl": 1,
-	"res://addons/fulcrum/view/shaders/planet_paint.glsl": 6,
+	VIEW + "shaders/scene_depth.glsl": 1, VIEW + "shaders/pull.glsl": 1, VIEW + "shaders/nebula_paint.glsl": 1,
+	VIEW + "shaders/planet_paint.glsl": 6,
+}
+## Shaders that only some campaigns need, by what they draw. [method _needs] says which campaigns.
+const SPECIAL: Dictionary[StringName, Array] = {
+	&"finishes": [VIEW + "shaders/hull_finish.gdshader", VIEW + "shaders/hull_finish_thin.gdshader", VIEW + "shaders/part_finish.gdshader",
+			VIEW + "shaders/part_finish_thin.gdshader", VIEW + "shaders/wreck_finish.gdshader", VIEW + "shaders/rift.gdshader"],
+	&"skeletons": [VIEW + "shaders/skeleton.gdshader"],
+	&"close views": [VIEW + "shaders/hull_close.gdshader", VIEW + "shaders/part_close.gdshader", VIEW + "shaders/hull_finish_close.gdshader",
+			VIEW + "shaders/part_finish_close.gdshader"],
+	&"planets": [VIEW + "shaders/planet.gdshader", VIEW + "shaders/planet_paint.glsl", VIEW + "shaders/port_lamps.gdshader"],
+	&"rings": [VIEW + "shaders/planet_rings.gdshader", VIEW + "shaders/ring_rock.gdshader"],
+	&"asteroids": [VIEW + "shaders/rock.gdshader"],
+	&"wormholes": [VIEW + "shaders/black_hole.gdshader"],
+	&"ethers": [VIEW + "ether/ether_core.gdshader", VIEW + "ether/ether_flow.gdshader"],
+	&"whirls": [VIEW + "whirl/whirl_arm.gdshader", VIEW + "whirl/whirl_throat.gdshader", VIEW + "whirl/whirl_burst.gdshader"],
+	&"wound lances": [VIEW + "whirl/lance.gdshader"],
+	&"sprites": [VIEW + "flat/flat.gdshader", VIEW + "flat/flat_wreck.gdshader", VIEW + "flat/flat_place.gdshader"],
 }
 const LONGEST := 10000              ## Longest wait for Godot's threads, in milliseconds.
 ## Features that are drawn together with a sky, each with those before it: none, a reflection probe,
@@ -29,7 +47,7 @@ const LONGEST := 10000              ## Longest wait for Godot's threads, in mill
 enum Air { SPACE, ROOM, MISTY, GLOSSY }
 
 ## Folders with shaders. A game adds its own before it creates its view.
-static var folders: Array[String] = ["res://addons/fulcrum/view/shaders/", "res://addons/fulcrum/view/flat/", "res://addons/fulcrum/view/ether/", "res://addons/fulcrum/view/whirl/"]
+static var folders: Array[String] = [VIEW + "shaders/", VIEW + "flat/", VIEW + "ether/", VIEW + "whirl/"]
 ## Vertex formats of the shaders that do not use [constant PLAIN], by file name without extension.
 static var forms: Dictionary[String, int] = {
 	"skeleton": RICH, "rock": RICH, "hull_close": RICH, "hull_finish_close": RICH, "part_close": RICH, "part_finish_close": RICH,
@@ -37,7 +55,7 @@ static var forms: Dictionary[String, int] = {
 			| Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT | RenderingServer.ARRAY_FLAG_FORMAT_CURRENT_VERSION,
 }
 ## Sky shaders, which Godot compiles only when it draws them, and the features of their scene.
-static var skies: Dictionary[String, FcRehearsal.Air] = {"res://addons/fulcrum/view/shaders/surroundings.gdshader": FcRehearsal.Air.SPACE}
+static var skies: Dictionary[String, FcRehearsal.Air] = {VIEW + "shaders/surroundings.gdshader": FcRehearsal.Air.SPACE}
 ## Canvas shaders of the game's interface, and whether they are drawn in HDR. A game fills this
 ## list.
 static var flat: Dictionary[String, bool] = {}
@@ -48,11 +66,15 @@ static var are_read := DisplayServer.get_name() == "headless"
 static var is_ready := are_read     ## If [code]true[/code], all pipelines have been created at least once.
 
 static var _is_over := false
+static var _for := 0                ## Instance id of the campaign that the shaders were prepared for.
+static var _next: FcCampaignDb      ## The campaign that was asked for while the last one was being read.
+static var _left_out: Array[String] = [] ## The files of [constant SPECIAL] that are not prepared yet.
 static var _shaders: Array[Shader] = [] ## The loaded shaders. They are kept, so that they stay compiled.
 ## One material for each shader, for the meshes with one triangle.
 static var _worn: Dictionary[Shader, ShaderMaterial] = {}
 static var _known: Dictionary[Array, bool] = {}
 static var _to_do: Array[Callable] = []
+static var _later: Array[Callable] = [] ## What models asked for before the materials existed.
 static var _at_work := 0
 static var _making := 0             ## Number of threads that are creating a pipeline.
 static var _is_held := false        ## If [code]true[/code], no thread may start to create one.
@@ -62,24 +84,110 @@ static var _threads: Array[Thread] = []
 
 ## Starts the work on other threads. The first time it uses half of the processor cores, later two
 ## threads. Call it again after a change to the antialiasing in the project settings, because
-## pipelines are created only for that number of samples.
-static func begin() -> void:
-	if DisplayServer.get_name() == "headless" or _at_work and not are_read:
+## pipelines are created only for that number of samples. Without a [param campaign], it prepares all
+## shaders.
+static func begin(campaign: FcCampaignDb = null) -> void:
+	if DisplayServer.get_name() == "headless":
 		return
-	var many := 2 if is_ready else maxi(OS.get_processor_count() / 2, 2)
+	if _at_work and not are_read:
+		_next = campaign
+		return
+	var is_first := _shaders.is_empty()
+	var lacking := lacks(campaign)
 	_lock.lock()
+	_is_over = false
+	if is_first or lacking:
+		are_read = false
+		is_ready = false
+		var unused := _unused(campaign)
+		_left_out = unused if is_first else _left_out.filter(func(path: String) -> bool: return path in unused)
+	_for = campaign.get_instance_id() if campaign else 0
 	_known.clear()
-	_at_work += many
 	if are_read:
 		_to_do.clear()
 		_go_through()
 	else:
 		_to_do.append(_read)
 		_to_do.append_array(_compute())
+	_start(2 if is_ready else maxi(OS.get_processor_count() / 2, 2))
 	_lock.unlock()
+
+
+static func _start(many: int) -> void:
+	_at_work += many
 	for i in many:
 		_threads.append(Thread.new())
 		_threads[-1].start(_work)
+
+
+## Returns [code]true[/code] if a campaign needs shaders that are not prepared yet. Then call
+## [method begin].
+static func lacks(campaign: FcCampaignDb) -> bool:
+	if _left_out.is_empty() or campaign and campaign.get_instance_id() == _for:
+		return false
+	var unused := _unused(campaign)
+	return _left_out.any(func(path: String) -> bool: return path not in unused)
+
+
+## Returns the files of [constant SPECIAL] that a campaign does not need.
+static func _unused(campaign: FcCampaignDb) -> Array[String]:
+	var files: Array[String] = []
+	if campaign:
+		var needs := _needs(campaign)
+		for what in SPECIAL:
+			if not needs[what]:
+				files.append_array(SPECIAL[what])
+	return files
+
+
+## Returns what of [constant SPECIAL] a campaign needs. What only a model can name, such as a
+## skeleton, is prepared by [method know] when that model is loaded.
+static func _needs(campaign: FcCampaignDb) -> Dictionary[StringName, bool]:
+	var actors: Array = campaign.all(FcRecord.SHIP) + campaign.all(FcRecord.ACTOR)
+	var stellars := campaign.all(FcRecord.STELLAR)
+	var planets := stellars.filter(FcScenery.may_be_planet)
+	return {
+		&"finishes": actors.any(func(one: FcActorRecord) -> bool: return FcFinishRecord.of(campaign, one) != null),
+		&"skeletons": false,
+		&"close views": actors.any(func(one: FcActorRecord) -> bool: return FcHullShop.has_close_up(campaign, one)),
+		&"planets": not planets.is_empty(),
+		&"rings": planets.any(func(one: FcStellarRecord) -> bool: return FcPlanetLook.of_stellar(one, null, false).ring_amount > 0.0),
+		&"asteroids": campaign.count(FcRecord.ASTEROID) > 0,
+		&"wormholes": stellars.any(func(one: FcStellarRecord) -> bool: return one.gate == FcStellarRecord.Gate.WORMHOLE),
+		&"ethers": actors.any(func(one: FcActorRecord) -> bool: return not one.ether.is_empty()),
+		&"whirls": actors.any(func(one: FcActorRecord) -> bool: return not one.whirl.is_empty()),
+		&"wound lances": campaign.all(FcRecord.WEAPON).any(func(one: FcWeaponRecord) -> bool: return not one.beam_strands.is_empty()),
+		&"sprites": (actors + stellars).any(func(one: FcRecord) -> bool: return one.look or one is FcStellarRecord and one.destroyed_look),
+	}
+
+
+## Prepares a shader of [constant SPECIAL] that the campaign did not ask for, and those that go with
+## it. Any thread may call it.
+static func need(shader: Shader) -> void:
+	_lock.lock()
+	_bring_in(shader)
+	_lock.unlock()
+
+
+## Returns [code]true[/code] if a shader of [constant SPECIAL] is not prepared.
+static func leaves_out(shader: Shader) -> bool:
+	_lock.lock()
+	var is_out := shader.resource_path in _left_out
+	_lock.unlock()
+	return is_out
+
+
+static func _bring_in(shader: Shader) -> void:
+	if shader.resource_path not in _left_out or _is_over:
+		return
+	for files: Array in SPECIAL.values():
+		for path: String in files if shader.resource_path in files else []:
+			var its: Shader = load(path)
+			_left_out.erase(path)
+			_worn[its] = FcViewMaterials.make(its)
+			_to_do.append(know.bind(its, _form_of(its)))
+	if not _at_work:
+		_start(2)
 
 
 ## Returns [code]true[/code] while threads are working.
@@ -106,6 +214,7 @@ static func while_none_is_made(change: Callable) -> void:
 static func close() -> void:
 	_lock.lock()
 	_is_over = true
+	_next = null
 	_to_do.clear()
 	_lock.unlock()
 	for thread in _threads:
@@ -132,11 +241,12 @@ static func _work() -> void:
 
 
 static func _read() -> void:
+	_shaders.clear()
 	FcViewMaterials.noise()           # textures of the first planet
 	FcViewMaterials.solid_noise(false)
 	for folder in folders:
 		for file in ResourceLoader.list_directory(folder):
-			if file.get_extension() == "gdshader":
+			if file.get_extension() == "gdshader" and folder + file not in _left_out:
 				_shaders.append(load(folder + file))
 	for shader in _shaders:
 		shader.get_rid()            # starts to compile it
@@ -150,25 +260,34 @@ static func _read() -> void:
 static func _dress() -> void:
 	_lock.lock()
 	for shader in _shaders if not _is_over else [] as Array[Shader]:
-		if shader.get_mode() == Shader.MODE_SPATIAL:
+		if shader.get_mode() == Shader.MODE_SPATIAL and not _worn.has(shader):
 			_worn[shader] = FcViewMaterials.make(shader)
 			_worn[shader].get_rid()
 	_go_through()
+	_to_do.append_array(_later)
+	_later.clear()
 	are_read = true
 	_lock.unlock()
+	if _next and lacks(_next):
+		begin(_next)
+	_next = null
 
 
 static func _compute() -> Array[Callable]:
 	var all: Array[Callable] = []
 	for path in COMPUTE:
-		for kind in COMPUTE[path]:
+		for kind in COMPUTE[path] if path not in _left_out else 0:
 			all.append(FcCompute.know.bind(load(path), kind))
 	return all
 
 
 static func _go_through() -> void:
 	for shader in _worn:
-		_to_do.append(know.bind(shader, forms.get(shader.resource_path.get_file().get_basename(), PLAIN)))
+		_to_do.append(know.bind(shader, _form_of(shader)))
+
+
+static func _form_of(shader: Shader) -> int:
+	return forms.get(shader.resource_path.get_file().get_basename(), PLAIN)
 
 
 ## Waits until Godot's threads have finished what they were given. Godot has no call for this, so it
@@ -280,6 +399,10 @@ static func know(shader: Shader, format: int) -> void:
 		_lock.unlock()
 		OS.delay_msec(1)
 		_lock.lock()
+	if not are_read:
+		_later.append(know.bind(shader, format))
+	else:
+		_bring_in(shader)
 	var is_done := _known.has([shader, format]) or not _worn.has(shader)     # nothing is drawn before the materials exist
 	_making += 0 if is_done else 1
 	_lock.unlock()

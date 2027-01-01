@@ -230,7 +230,11 @@ func _rehearse() -> void:
 		add_child(thing)
 		await get_tree().process_frame
 		thing.queue_free()
-	FcRehearsal.begin()
+	FcRehearsal.begin(_campaign())
+
+
+func _campaign() -> FcCampaignDb:
+	return _world.campaign if _world else FcCampaigns.loaded
 
 
 ## Chooses the resolution of the 3D picture. It starts low and rises while there is time to spare.
@@ -247,7 +251,8 @@ func _fit_resolution() -> void:
 	# whenever something is drawn for the first time.
 	if ProjectSettings.get_setting(FcViewSettings.SAMPLES) != _samples:
 		ProjectSettings.set_setting(FcViewSettings.SAMPLES, _samples)
-		FcRehearsal.begin()
+		if FcRehearsal.are_read:
+			FcRehearsal.begin(_campaign())
 	var screen := get_viewport()
 	if _samples < screen.msaa_3d or not FcRehearsal.is_ready:
 		screen.msaa_3d = _samples       # before the scale changes, to avoid a large picture with many samples in between
@@ -295,6 +300,8 @@ func _show(world: FcWorldState, stands_still := false) -> void:
 	_scenery.visible = not has_own_sky
 	_surroundings.environment = null if has_own_sky else _space.environment
 	shop.use(world.campaign)
+	if FcRehearsal.lacks(world.campaign):
+		FcRehearsal.begin(world.campaign)
 	_clear_flight()
 	if world.has_space != _shots is FcSpaceShotLayer:
 		_shots.queue_free()
