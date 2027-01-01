@@ -2,7 +2,7 @@
 
 Making a game? Follow [FOR_AGENTS.md](FOR_AGENTS.md). These notes are for changing Fulcrum itself.
 
-Read [Concepts](docs/concepts.md) first, then [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and checks.
+Read [Concepts](docs/concepts.md) first, then [CONTRIBUTING.md](CONTRIBUTING.md) for the checks, the guidelines and [what belongs in Fulcrum](CONTRIBUTING.md#what-belongs-in-fulcrum).
 
 ## Where things are
 
