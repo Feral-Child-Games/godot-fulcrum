@@ -226,8 +226,9 @@ func apply_settings(chosen: FcViewSettings) -> void:
 ## Applies settings for which Godot compiles all shaders again. It waits until none is being
 ## compiled.
 func _tell_engine() -> void:
+	var tree := Engine.get_main_loop() as SceneTree    # the view may leave the tree while it waits
 	while FcRehearsal.is_at_work():
-		await get_tree().process_frame
+		await tree.process_frame
 	if settings.tell_engine():      # true if the settings for shadows have changed
 		FcRehearsal.run(settings)
 
@@ -746,7 +747,8 @@ func _destroyed(event: FcSimEvent, at: Vector3, view: FcActorView) -> void:
 	if view:
 		var scene := view.scene_at(view.position, view.length)
 		_send_off(event.subject, FcActorView.Exit.GONE)
-		if camera.global_position.distance_to(view.position) > view.length * 0.5:       # from inside, as in first person, one would see only fire
+		var is_inside := event.subject == _world.player and camera.global_position.distance_to(view.position) < view.length * 0.5
+		if not is_inside:           # in first person, one's own explosion would fill the whole screen
 			view.ending.blow(_effects, scene)
 	else:
 		_effects.play(&"small_death", _loose(at, 40.0 * FcStage.grain))
