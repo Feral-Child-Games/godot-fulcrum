@@ -10,7 +10,7 @@ Fulcrum's goal is a gameplay framework for any 3D game in Godot. For what works 
 4. **Saves during a fight.** Store and restore a running simulation.
 5. **Screens and settings.** Menus, pages and dialogs for keyboard, mouse and gamepad, with ready-made pages for settings and key bindings.
 6. **Factions that remember.** Reputation that changes with what the player does.
-7. **Quests, shops and inventory.** Optional modules, defined in data.
+7. **Quests and equipment.** Goals, rewards and consequences defined in data. Outfits that work on any ship, vehicle or character. A sample village with a shop.
 8. **Mods for players.** A list to add, switch and order mods.
 9. **Characters.** Walking, jumping, navigation, cover and ground AI.
 10. **Multiplayer.** Built on the fixed-step simulation and `FcIntent`.
