@@ -1,0 +1,6 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/fleets.schema.json",
+	"like": "raiders",
+	"leader": "raider_3d",
+	"escorts": [{ "ship": "raider_3d", "min": 2, "max": 2 }]
+}

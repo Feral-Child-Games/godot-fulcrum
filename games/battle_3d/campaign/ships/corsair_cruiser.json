@@ -1,0 +1,15 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"like": "vanguard_frigate",
+	"name": "Corsair Cruiser",
+	"model": "models/cruiser.glb",
+	"fights_for": "corsairs",
+	"behaves_as": "corsairs",
+	"play_size": 170,
+	"mass": 760,
+	"shield": 1150,
+	"shield_regen": 14,
+	"armor": 820,
+	"strength": 220,
+	"death_delay": 2.5
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/systems.schema.json",
+	"name": "Bastion Orbit",
+	"map_position": [0, 0],
+	"stellars": ["bastion_world"],
+	"sky": {
+		"hues": [215, 245],
+		"clouds": 0.45,
+		"stars": 0.85,
+		"dust": 0.35
+	},
+	"actors": [
+		{ "actor": "defense_turret", "at": [-145, -190], "facing": 0, "faction": "vanguard" },
+		{ "actor": "defense_turret", "at": [145, -190], "facing": 0, "faction": "vanguard" },
+		{ "actor": "defense_turret", "at": [-175, -450], "facing": 180, "faction": "corsairs" },
+		{ "actor": "defense_turret", "at": [175, -450], "facing": 180, "faction": "corsairs" }
+	],
+	"traffic": [
+		{ "fleet": "corsair_fleet", "weight": 1 }
+	],
+	"average_ships": 1
+}

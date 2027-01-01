@@ -1,0 +1,1226 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "stellar",
+  "description": "A planet, moon, station or gate. It appears in the systems that list it.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "landable",
+          "station",
+          "uninhabited",
+          "landable_when_destroyed",
+          "alternate_first_frame",
+          "random_frames",
+          "starts_destroyed",
+          "animates_when_destroyed",
+          "deadly",
+          "fires_if_provoked",
+          "passed_by"
+        ],
+        "enumDescriptions": [
+          "Ships can land or dock here.",
+          "Is a station, not a planet.",
+          "Nobody lives here: no services, no city lights, and few ships visit.",
+          "Can only be landed on after it is destroyed.",
+          "Its animation shows the first frame between all others. No effect yet.",
+          "Its animation shows frames in random order. No effect yet.",
+          "Is destroyed when the game begins.",
+          "Is animated only once destroyed.",
+          "Destroys any ship that touches it.",
+          "Its weapon fires only after it is attacked.",
+          "AI ships never land here."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Position from the middle of the system in units, [right, down]. A planet's size is its radius, and a screen is about 690 units wide."
+    },
+    "faction": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Who owns it. Defaults to nobody."
+    },
+    "landing_places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Position from the middle of the planet or station in units, [right, down]."
+          },
+          "reach": {
+            "type": "number",
+            "minimum": 10.0,
+            "maximum": 5000.0,
+            "description": "How close a ship must come, in units. Defaults to 1.75 times the width of its look, or 224 without one. On a planet that is at most a third of its radius, and at least 80."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown to the player when there are several."
+          },
+          "deep": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 5000.0,
+            "description": "How far below the ships it lies, in units, for a port on a model around a planet. The planet's middle is 950 below. Defaults to the ground."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Where ships land. Defaults to one place: the middle, or the day side of a planet with a radius of 250 or more."
+    },
+    "gate": {
+      "enum": [
+        "none",
+        "hypergate",
+        "wormhole"
+      ],
+      "enumDescriptions": [
+        "Not a gate.",
+        "The player chooses one of its `gate_links`.",
+        "Leads to one of its `gate_links` at random."
+      ],
+      "description": "Kind of gate, if it is one. Default `none`."
+    },
+    "gate_links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Gates it leads to. A wormhole without links leads to any other wormhole without links."
+    },
+    "gate_angle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "description": "Direction ships leave it in, in degrees. Defaults to any direction."
+    },
+    "gravity": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "description": "Pull on ships. Negative pushes. Slow ships cannot escape from more than about 2. Default 0."
+    },
+    "weapon": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Weapon it fires at enemies, from the turrets of its model if it has any. Its range counts from the edge. Beams do not work."
+    },
+    "strength": {
+      "type": "integer",
+      "minimum": 0.0,
+      "description": "Damage from `planet_class` weapons that destroys it. 0 cannot be destroyed. Default 0."
+    },
+    "explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Explosion when it is destroyed."
+    },
+    "look": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sprites, used when there is no model."
+    },
+    "destroyed_look": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sprites once it is destroyed."
+    },
+    "model": {
+      "type": "string",
+      "description": "3D model. `models/stellars/<id>.glb` is used instead if it exists."
+    },
+    "play_size": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "description": "Width in the game, in units, of a station or gate with a model. Ships can land anywhere over it and up to 60 units beside it. Defaults to the width of its picture."
+    },
+    "moves": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "move": {
+            "enum": [
+              "turn",
+              "swing",
+              "slide",
+              "breathe"
+            ],
+            "enumDescriptions": [
+              "Rotates.",
+              "Swings out and back.",
+              "Slides out and back.",
+              "Grows and shrinks."
+            ],
+            "description": "Kind of movement."
+          },
+          "axis": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1.0,
+              "maximum": 1.0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Axis it moves around or along, through its own origin: [port, up, nose]."
+          },
+          "by": {
+            "type": "number",
+            "minimum": -3600.0,
+            "maximum": 3600.0,
+            "description": "How far: degrees for `turn` and `swing`, shares of the ship's length for `slide`, shares of its own size for `breathe`. A `turn` of 360 never ends."
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "always",
+                "wander",
+                "random",
+                "landing",
+                "jump",
+                "thrust",
+                "fire",
+                "open",
+                "cloak"
+              ],
+              "enumDescriptions": [
+                "All the time.",
+                "Back and forth all the time, never the same way twice.",
+                "At random moments.",
+                "Landing, and just after takeoff.",
+                "Preparing to jump, and just after.",
+                "Engines firing.",
+                "Weapons firing.",
+                "A gate opening for a ship.",
+                "Cloaking, until it starts to reappear."
+              ]
+            },
+            "description": "What starts it. `always`, `wander` and `random` run by themselves, the others while the ship does that."
+          },
+          "leans": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "speed": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Speed, as a share of its top speed."
+              },
+              "brake": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Slowing down."
+              },
+              "turn": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning either way."
+              },
+              "port": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning to port."
+              },
+              "starboard": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning to starboard."
+              },
+              "dying": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Exploding with the nature `fold`. Defaults to 2.5 times the value for `cloak`."
+              },
+              "landing": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Landing, and just after takeoff."
+              },
+              "jump": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Preparing to jump, and just after."
+              },
+              "thrust": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Engines firing."
+              },
+              "fire": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Weapons firing."
+              },
+              "open": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "A gate opening for a ship."
+              },
+              "cloak": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Cloaking, until it starts to reappear."
+              }
+            },
+            "description": "Offsets added while the ship does something, in the units of `by`, such as {\"speed\": -14, \"turn\": 6, \"brake\": 20}. Several add up."
+          },
+          "settles": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds to follow a change of `leans`. Default 0.6."
+          },
+          "lingers": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Seconds it keeps an offset after the cause ends, and seconds it takes to return, such as [8, 4]. Speed, turning and braking are always followed at once. Defaults to no delay."
+          },
+          "falls": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Ships only: when it breaks off while the ship is breaking up, from 0 for the start to 1 for the final explosion. A part nearly as long as the ship breaks up with it. Defaults to 1."
+          },
+          "on": {
+            "type": "string",
+            "description": "Name of another part it rides on. That one can ride on a third, but no further. Child nodes in the model need no entry."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds for one cycle, or to get there. Defaults to 2."
+          },
+          "gathers": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For an endless `turn`: seconds to reach full speed, and seconds to run down when the ship is disabled or `when` ends, such as [4, 9]. Defaults to at once."
+          },
+          "phase": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1000.0,
+            "description": "Where in its cycle it starts, or how much later than others it sets off, in cycles."
+          },
+          "pause": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Shortest and longest pause between two `random` moves, in seconds."
+          },
+          "disabled": {
+            "enum": [
+              "stop",
+              "slow",
+              "sag",
+              "run"
+            ],
+            "enumDescriptions": [
+              "Stops where it is.",
+              "Slows down.",
+              "Hangs limp.",
+              "Keeps going."
+            ],
+            "description": "What it does when the ship is disabled."
+          },
+          "light": {
+            "enum": [
+              "blink",
+              "pulse",
+              "run",
+              "signal",
+              "follow"
+            ],
+            "enumDescriptions": [
+              "Turn on and off.",
+              "Fade up and down.",
+              "Light up one after another, from nose to tail.",
+              "Stay dark, except for a light that now and then runs from the part's far end to where it is attached. Works along the nose-to-tail axis.",
+              "Get brighter the farther the part has moved."
+            ],
+            "description": "What its lamps do."
+          },
+          "light_seconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds from one light to the next. Defaults to `seconds`."
+          },
+          "light_stirred": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "`light_seconds` while its `leans` are at their fullest. Defaults to no change."
+          },
+          "light_share": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "`blink`: share of the time it is lit. `pulse`: how far it fades. `run`: distance between two lights, in ship lengths. `signal`: share of cycles that have a light."
+          },
+          "light_shut": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "description": "`follow`: brightness while the part is at rest. 1 is as painted."
+          },
+          "light_open": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "description": "`follow`: brightness at the far end of its movement."
+          },
+          "exhaust": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Stations and planets only: an exhaust that streams from the part's stern all the time, as wide as the part. Such a part needs no `move`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "How parts of its model move, by part name. \"*\" covers every part that has no entry here or in the model."
+    },
+    "planet": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "gas",
+            "living",
+            "desert",
+            "ice",
+            "barren",
+            "molten"
+          ],
+          "enumDescriptions": [
+            "A giant with bands and storms.",
+            "Seas, green land and clouds.",
+            "Dry plateaus and canyons.",
+            "Cracked ice.",
+            "Craters and no air.",
+            "Dark crust over glowing cracks."
+          ],
+          "description": "Kind of planet. Defaults to one that matches `type_name`."
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "description": "Any number. Another number gives another planet of the same kind."
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Five colors, from low ground to high, or from dark bands to light on a gas giant."
+        },
+        "clouds": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of the sky covered by clouds."
+        },
+        "cloud_colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the clouds."
+        },
+        "air": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the air around its edge."
+        },
+        "air_amount": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "description": "Thickness of the air. 0 is none, 1 is a living planet's."
+        },
+        "sky": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Daytime sky seen from its ports: colors overhead and at the horizon. Defaults to colors based on its air."
+        },
+        "lamps": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of city lights at night. Uninhabited planets show none unless this is set."
+        },
+        "ring": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 5.0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Inner and outer edge of its rings, as multiples of its radius, such as [1.4, 2.2]."
+        },
+        "ring_colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the rings."
+        },
+        "ring_amount": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How solid the rings look."
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": -90.0,
+          "maximum": 90.0,
+          "description": "Tilt of its poles, in degrees."
+        },
+        "size": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 900.0,
+          "description": "Radius in units. Living planets are 330 to 430, giants up to 800, moons 105 to 145. Defaults to its kind's."
+        },
+        "day": {
+          "type": "number",
+          "minimum": 60.0,
+          "maximum": 100000.0,
+          "description": "Seconds for one rotation, seen from space."
+        },
+        "sun_high": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 5.0,
+            "maximum": 80.0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Range for the height of the sun over its ports, in degrees. Each planet gets a fixed value in it."
+        },
+        "nights": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of such planets where ships land at night. 1 is always, 0 is never."
+        },
+        "land": {
+          "type": "boolean",
+          "description": "There is land to stand on. Without it, ports stand in open sea."
+        },
+        "shore": {
+          "type": "boolean",
+          "description": "There is water around its ports, or floating plates on a molten world. Without `land` there always is. Default false."
+        },
+        "woods": {
+          "type": "boolean",
+          "description": "Trees grow around the ports of a living planet. Default true."
+        },
+        "ground": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "living",
+                "desert",
+                "ice",
+                "barren",
+                "molten"
+              ],
+              "description": "Kind of ground."
+            },
+            "colours": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "minItems": 5,
+              "maxItems": 5,
+              "description": "Five colors, from low ground to high."
+            },
+            "clouds": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Share of the sky covered by clouds."
+            },
+            "cloud_colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Color of the clouds."
+            },
+            "air": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Color of the air."
+            },
+            "air_amount": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "description": "Thickness of the air. 0 is none, 1 is a living planet's."
+            },
+            "sky": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Daytime sky seen from its ports: colors overhead and at the horizon. Defaults to colors based on its air."
+            },
+            "land": {
+              "type": "boolean",
+              "description": "There is land to stand on."
+            },
+            "shore": {
+              "type": "boolean",
+              "description": "There is water around its ports, or floating plates on a molten world. Without `land` there always is. Default false."
+            },
+            "woods": {
+              "type": "boolean",
+              "description": "Trees grow there."
+            },
+            "rock": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Ground around its ports: two colors of rock and one of soil. Defaults to colors based on `colours`."
+            },
+            "daylight": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Color of sunlight at its ports. Defaults to one based on its air: thicker air makes it warmer."
+            },
+            "glow": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Color of molten ground and volcanoes."
+            },
+            "water": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Color of the water around its ports. Defaults to one based on its lowest ground."
+            },
+            "water_glows": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "How brightly that water glows by itself. 0 for not at all."
+            },
+            "volcanoes": {
+              "type": "integer",
+              "minimum": 0.0,
+              "maximum": 4.0,
+              "description": "Volcanoes on the horizon around its ports."
+            },
+            "overhead": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]+$",
+              "description": "Another planet of the same system that hangs large in the sky over its ports. Suits thin air, because no cloud passes in front of it."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Ground around its ports, when it differs from how the planet looks from space. What you leave out stays the planet's, or follows from this `kind`."
+        },
+        "winds": {
+          "type": "number",
+          "minimum": 60.0,
+          "maximum": 100000.0,
+          "description": "Seconds in which its clouds circle it once. Defaults to a little faster than the ground."
+        },
+        "phenomena": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "storm",
+                  "lightning"
+                ],
+                "enumDescriptions": [
+                  "A round storm between the bands of a gas giant.",
+                  "Flashes in the clouds of the night side."
+                ],
+                "description": "Kind of phenomenon. **Needed.**"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Position in degrees: [east of the side that faces arriving ships, north of the equator]."
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 40.0,
+                "description": "Radius in degrees."
+              },
+              "colour": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Color of the phenomenon."
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10000.0,
+                "description": "Seconds for one turn, or between two flashes."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ]
+          },
+          "description": "What happens on it, seen from space. Defaults to a few that suit its kind."
+        },
+        "around": {
+          "type": "string",
+          "description": "3D model around it, such as an inhabited ring: centered on the planet, lying flat, up toward its north pole. It turns with the ground, and can have turrets and moving parts like a station."
+        },
+        "around_size": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 6.0,
+          "description": "Outer radius of that model, as a multiple of the planet's radius."
+        },
+        "rock": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Ground around its ports: two colors of rock and one of soil. Defaults to colors based on `colours`."
+        },
+        "daylight": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of sunlight at its ports. Defaults to one based on its air: thicker air makes it warmer."
+        },
+        "glow": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of molten ground and volcanoes."
+        },
+        "water": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the water around its ports. Defaults to one based on its lowest ground."
+        },
+        "water_glows": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How brightly that water glows by itself. 0 for not at all."
+        },
+        "volcanoes": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "description": "Volcanoes on the horizon around its ports."
+        },
+        "overhead": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$",
+          "description": "Another planet of the same system that hangs large in the sky over its ports. Suits thin air, because no cloud passes in front of it."
+        }
+      },
+      "additionalProperties": false,
+      "description": "How it looks if it is a planet or moon. What you leave out follows from its `kind`."
+    },
+    "frame_time": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Time each picture of its animation shows (seconds). Default 0."
+    },
+    "type_name": {
+      "type": "string",
+      "description": "What it is, such as \"ice moon\"."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "landable",
+              "station",
+              "uninhabited",
+              "landable_when_destroyed",
+              "alternate_first_frame",
+              "random_frames",
+              "starts_destroyed",
+              "animates_when_destroyed",
+              "deadly",
+              "fires_if_provoked",
+              "passed_by"
+            ],
+            "enumDescriptions": [
+              "Ships can land or dock here.",
+              "Is a station, not a planet.",
+              "Nobody lives here: no services, no city lights, and few ships visit.",
+              "Can only be landed on after it is destroyed.",
+              "Its animation shows the first frame between all others. No effect yet.",
+              "Its animation shows frames in random order. No effect yet.",
+              "Is destroyed when the game begins.",
+              "Is animated only once destroyed.",
+              "Destroys any ship that touches it.",
+              "Its weapon fires only after it is attacked.",
+              "AI ships never land here."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "landing_places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Position from the middle of the planet or station in units, [right, down]."
+              },
+              "reach": {
+                "type": "number",
+                "minimum": 10.0,
+                "maximum": 5000.0,
+                "description": "How close a ship must come, in units. Defaults to 1.75 times the width of its look, or 224 without one. On a planet that is at most a third of its radius, and at least 80."
+              },
+              "name": {
+                "type": "string",
+                "description": "Name shown to the player when there are several."
+              },
+              "deep": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 5000.0,
+                "description": "How far below the ships it lies, in units, for a port on a model around a planet. The planet's middle is 950 below. Defaults to the ground."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Where ships land. Defaults to one place: the middle, or the day side of a planet with a radius of 250 or more."
+        },
+        "gate_links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Gates it leads to. A wormhole without links leads to any other wormhole without links."
+        },
+        "moves": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "enum": [
+                  "turn",
+                  "swing",
+                  "slide",
+                  "breathe"
+                ],
+                "enumDescriptions": [
+                  "Rotates.",
+                  "Swings out and back.",
+                  "Slides out and back.",
+                  "Grows and shrinks."
+                ],
+                "description": "Kind of movement."
+              },
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1.0,
+                  "maximum": 1.0
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Axis it moves around or along, through its own origin: [port, up, nose]."
+              },
+              "by": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "How far: degrees for `turn` and `swing`, shares of the ship's length for `slide`, shares of its own size for `breathe`. A `turn` of 360 never ends."
+              },
+              "when": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "always",
+                    "wander",
+                    "random",
+                    "landing",
+                    "jump",
+                    "thrust",
+                    "fire",
+                    "open",
+                    "cloak"
+                  ],
+                  "enumDescriptions": [
+                    "All the time.",
+                    "Back and forth all the time, never the same way twice.",
+                    "At random moments.",
+                    "Landing, and just after takeoff.",
+                    "Preparing to jump, and just after.",
+                    "Engines firing.",
+                    "Weapons firing.",
+                    "A gate opening for a ship.",
+                    "Cloaking, until it starts to reappear."
+                  ]
+                },
+                "description": "What starts it. `always`, `wander` and `random` run by themselves, the others while the ship does that."
+              },
+              "leans": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "speed": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Speed, as a share of its top speed."
+                  },
+                  "brake": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Slowing down."
+                  },
+                  "turn": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning either way."
+                  },
+                  "port": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning to port."
+                  },
+                  "starboard": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning to starboard."
+                  },
+                  "dying": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Exploding with the nature `fold`. Defaults to 2.5 times the value for `cloak`."
+                  },
+                  "landing": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Landing, and just after takeoff."
+                  },
+                  "jump": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Preparing to jump, and just after."
+                  },
+                  "thrust": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Engines firing."
+                  },
+                  "fire": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Weapons firing."
+                  },
+                  "open": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "A gate opening for a ship."
+                  },
+                  "cloak": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Cloaking, until it starts to reappear."
+                  }
+                },
+                "description": "Offsets added while the ship does something, in the units of `by`, such as {\"speed\": -14, \"turn\": 6, \"brake\": 20}. Several add up."
+              },
+              "settles": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds to follow a change of `leans`. Default 0.6."
+              },
+              "lingers": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Seconds it keeps an offset after the cause ends, and seconds it takes to return, such as [8, 4]. Speed, turning and braking are always followed at once. Defaults to no delay."
+              },
+              "falls": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Ships only: when it breaks off while the ship is breaking up, from 0 for the start to 1 for the final explosion. A part nearly as long as the ship breaks up with it. Defaults to 1."
+              },
+              "on": {
+                "type": "string",
+                "description": "Name of another part it rides on. That one can ride on a third, but no further. Child nodes in the model need no entry."
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds for one cycle, or to get there. Defaults to 2."
+              },
+              "gathers": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "For an endless `turn`: seconds to reach full speed, and seconds to run down when the ship is disabled or `when` ends, such as [4, 9]. Defaults to at once."
+              },
+              "phase": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1000.0,
+                "description": "Where in its cycle it starts, or how much later than others it sets off, in cycles."
+              },
+              "pause": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Shortest and longest pause between two `random` moves, in seconds."
+              },
+              "disabled": {
+                "enum": [
+                  "stop",
+                  "slow",
+                  "sag",
+                  "run"
+                ],
+                "enumDescriptions": [
+                  "Stops where it is.",
+                  "Slows down.",
+                  "Hangs limp.",
+                  "Keeps going."
+                ],
+                "description": "What it does when the ship is disabled."
+              },
+              "light": {
+                "enum": [
+                  "blink",
+                  "pulse",
+                  "run",
+                  "signal",
+                  "follow"
+                ],
+                "enumDescriptions": [
+                  "Turn on and off.",
+                  "Fade up and down.",
+                  "Light up one after another, from nose to tail.",
+                  "Stay dark, except for a light that now and then runs from the part's far end to where it is attached. Works along the nose-to-tail axis.",
+                  "Get brighter the farther the part has moved."
+                ],
+                "description": "What its lamps do."
+              },
+              "light_seconds": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds from one light to the next. Defaults to `seconds`."
+              },
+              "light_stirred": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "`light_seconds` while its `leans` are at their fullest. Defaults to no change."
+              },
+              "light_share": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "`blink`: share of the time it is lit. `pulse`: how far it fades. `run`: distance between two lights, in ship lengths. `signal`: share of cycles that have a light."
+              },
+              "light_shut": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "description": "`follow`: brightness while the part is at rest. 1 is as painted."
+              },
+              "light_open": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "description": "`follow`: brightness at the far end of its movement."
+              },
+              "exhaust": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Stations and planets only: an exhaust that streams from the part's stern all the time, as wide as the part. Such a part needs no `move`."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "How parts of its model move, by part name. \"*\" covers every part that has no entry here or in the model."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "landing_places": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gate_links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "moves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,21 @@
+[
+	{"do": "wait", "until": "says Enter begins"},
+	{"do": "press", "action": "3"},
+	{"do": "wait", "until": "says Raiders 3"},
+	{"do": "picture", "file": "start_3d.png"},
+	{"do": "hold", "action": "faster", "seconds": 0.6},
+	{"do": "hold", "action": "nose_up", "seconds": 0.4},
+	{"do": "hold", "action": "roll_right", "seconds": 0.3},
+	{"do": "hold", "action": "slide_up", "seconds": 0.3},
+	{"do": "keep", "key": "fire_primary"},
+	{"do": "picture", "file": "flight_3d.png"},
+	{"do": "hold", "action": "nose_down", "seconds": 0.4},
+	{"do": "wait", "until": "says Raiders 2", "limit": 60},
+	{"do": "picture", "file": "combat_3d.png"},
+	{"do": "wait", "until": "says Enter begins", "limit": 60},
+	{"do": "keep", "key": "fire_primary", "up": true},
+	{"do": "expect", "what": "shots", "above": 0},
+	{"do": "picture", "file": "end_3d.png"},
+	{"do": "press", "action": "Escape"},
+	{"do": "wait", "until": "says SMALL FIGHT"}
+]

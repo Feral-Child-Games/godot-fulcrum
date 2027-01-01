@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://2cv8ypvne0fe"
+path="res://.godot/imported/nebula_paint.glsl-638e5327682f1bcde8f2330cb14ed40a.res"
+
+[deps]
+
+source_file="res://addons/fulcrum/view/shaders/nebula_paint.glsl"
+dest_files=["res://.godot/imported/nebula_paint.glsl-638e5327682f1bcde8f2330cb14ed40a.res"]
+
+[params]
+

@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "explosion",
+  "description": "An explosion or flash.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "look": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sprites, played once. No effect yet."
+    },
+    "frame_rate": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 240.0,
+      "description": "Speed of those sprites (frames per second). No effect yet. Default 30."
+    },
+    "sound": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sound of the explosion."
+    },
+    "nature": {
+      "enum": [
+        "fire",
+        "breach",
+        "magazine",
+        "husk",
+        "pulse",
+        "collapse",
+        "cloud",
+        "bubble",
+        "burnout",
+        "spill",
+        "smoulder",
+        "glare",
+        "plasma",
+        "fold"
+      ],
+      "enumDescriptions": [
+        "A flash, a short fireball, sparks and flying debris. Large ships burn in several places first.",
+        "A reactor failure: cold light in the seams, a hard blast, and a blue ring that pulls the debris back in.",
+        "Ammunition cooks off: jets of fire from the hatches, then the hull breaks in two and shells burst all around.",
+        "An organic ship bursts without fire into clear fluid, ice and shell.",
+        "No fire: threads of light run out, and lamps nearby go dark. For ion warheads.",
+        "A small, quick implosion in violet with a blue ring. For field warheads.",
+        "A slow reactor failure: a white cloud that cools through blue in a skin of light.",
+        "A dark ball that shrinks to a point of light, then one thin wave.",
+        "Ammunition burns out slowly: long white jets, brown smoke, and two halves that drift apart.",
+        "An organic ship comes apart gently: clear fluid pulls out into ropes and freezes.",
+        "A slow fire with black smoke, and a ring of burning gas from large ships.",
+        "An organic ship goes dark, then bursts into rays of light and leaves nothing.",
+        "An organic ship with a metal frame: light strains out of its cracks, then bursts out in long tongues. The hull plates and the bare frame are left.",
+        "The ship folds in on itself: its arms close, its light runs to the center (`part_heart` in its model, or the middle), and nothing is left."
+      ],
+      "description": "How the explosion looks. A ship's final explosion without one takes the look from its class, its faction or the `explosion` rule."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of the light, ring, rays or threads, for a `nature` that has them."
+    },
+    "wave": {
+      "enum": [
+        "out",
+        "in",
+        "none"
+      ],
+      "enumDescriptions": [
+        "Pushes them away.",
+        "Pulls them in.",
+        "Does not move them."
+      ],
+      "description": "What the final explosion of a ship of 100 tons or more does to ships, asteroids and cargo nearby. The damage is the same either way. Defaults to `in` for `breach` and `fold`, else to `out`."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

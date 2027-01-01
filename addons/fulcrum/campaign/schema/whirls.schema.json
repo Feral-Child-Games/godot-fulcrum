@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "whirl",
+  "description": "A creature drawn as dark pods that circle a dark seed, each trailing an arm of light. Ships name one in `whirl`. `{}` is a complete one.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "arms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "near_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of the arm at the pod."
+          },
+          "far_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of the arm at its end."
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "Arms of light, one for each pod, 6 at most. Defaults to three: ember, gold and blue-white."
+    },
+    "winds_for": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Time its pods take to speed up before it fires (seconds). Default 4."
+    },
+    "feeds_within": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "description": "Distance from the system's middle, in units, within which it glows. Farther out it is nearly dark. 0 glows everywhere. Default 2500."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "arms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "near_color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Color of the arm at the pod."
+              },
+              "far_color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Color of the arm at its end."
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 6,
+          "description": "Arms of light, one for each pod, 6 at most. Defaults to three: ember, gold and blue-white."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "arms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

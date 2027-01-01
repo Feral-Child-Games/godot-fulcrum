@@ -1,0 +1,966 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "weapon",
+  "description": "Anything that fires, and its shots.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "spins",
+          "secondary",
+          "starts_first_frame",
+          "ai_avoids_agile",
+          "sound_loops",
+          "pierces_shield",
+          "fires_together",
+          "ignored_by_point_defense",
+          "blast_spares_player",
+          "small_smoke",
+          "big_smoke",
+          "long_smoke",
+          "blind_front",
+          "blind_sides",
+          "blind_rear",
+          "explodes_at_end",
+          "passes_rocks",
+          "decoyed_by_rocks",
+          "confused_by_static",
+          "flees_when_jammed",
+          "blocked_by_ion",
+          "needs_target_ahead",
+          "may_turn_on_owner",
+          "still_until_armed",
+          "stops_last_frame",
+          "fuse_ignores_rocks",
+          "fuse_any_ship",
+          "subs_seek_nearest",
+          "no_subs_at_end",
+          "needs_key_fighter",
+          "ai_never",
+          "glows",
+          "planet_class",
+          "cannot_kill",
+          "under_ships",
+          "fires_cloaked",
+          "breaks_rocks",
+          "ammo_per_burst",
+          "translucent",
+          "one_in_flight",
+          "nearest_exit",
+          "exclusive",
+          "decoy",
+          "decoyed_by_shots"
+        ],
+        "enumDescriptions": [
+          "The shot's picture is animated. No effect yet.",
+          "Fires with the secondary trigger, one selected weapon at a time.",
+          "The shot's animation starts on its first frame, not a random one. No effect yet.",
+          "The AI does not fire it at very agile ships (rule `agile_turn`).",
+          "Its sound loops while it fires.",
+          "Damages armor even while the shield is up.",
+          "All mounts fire at once instead of in turn.",
+          "Point defense cannot shoot it down.",
+          "Its blast never hurts the player who fired it.",
+          "Leaves a small smoke trail. No effect yet.",
+          "Leaves a large smoke trail. No effect yet.",
+          "Its smoke lasts longer. No effect yet.",
+          "Cannot fire forward.",
+          "Cannot fire to the sides.",
+          "Cannot fire backward.",
+          "Explodes when its life runs out.",
+          "Passes over asteroids.",
+          "Homing shots may chase an asteroid instead.",
+          "Homes worse in systems with `interference`.",
+          "Turns away when jammed.",
+          "Cannot fire while the ship is fully ionized. The player's is blocked by any ion charge.",
+          "Loses a target that is no longer in front.",
+          "May chase the ship that fired it when jammed.",
+          "Its picture holds still until the fuse arms. No effect yet.",
+          "Its animation plays once and stops. No effect yet.",
+          "Asteroids do not set off the fuse.",
+          "Any ship sets off the fuse, not only the target.",
+          "What it splits into aims at the nearest enemy.",
+          "Does not split when its life runs out.",
+          "Fires only while the ship's `key_fighter` is aboard.",
+          "The AI never fires it.",
+          "Lights the `weapon` sheet of the ship's look when it fires.",
+          "Hits only `planet_class` ships and stellars that can be destroyed.",
+          "Disables ships but never destroys them.",
+          "The beam is drawn under ships. No effect yet.",
+          "Can fire while cloaked.",
+          "Does ten times the damage to asteroids (rule `mining`).",
+          "Uses one round per burst instead of per shot.",
+          "The shot is see-through. No effect yet.",
+          "Does not reload while one of its shots is still flying.",
+          "Fires from the exit nearest the target, on a ship without slots.",
+          "Nothing else can fire while it fires or reloads.",
+          "Draws off homing shots of others that are tagged `decoyed_by_shots`.",
+          "Homing shots may chase a shot tagged `decoy` that is near."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "guidance": {
+      "enum": [
+        "gun",
+        "fixed_beam",
+        "homing",
+        "turret_beam",
+        "turret",
+        "bomb",
+        "rocket",
+        "front_arc",
+        "rear_arc",
+        "point_defense",
+        "point_defense_beam",
+        "bay"
+      ],
+      "enumDescriptions": [
+        "Fires straight ahead.",
+        "A beam straight ahead.",
+        "Chases its target.",
+        "A beam aimed at the target.",
+        "Leads the target in any direction.",
+        "Drops free and drifts. AI ships never use it.",
+        "Flies straight and speeds up.",
+        "Leads targets within 45 degrees of the bow (rule `quarter`).",
+        "Leads targets within 45 degrees of the stern (rule `quarter`).",
+        "Shoots down missiles by itself, and ships tagged `point_defense_target`.",
+        "Point defense with a beam.",
+        "Launches the ship named in `carried_ship`. Its rounds are the ships aboard."
+      ],
+      "description": "How it aims and flies. **Needed.**"
+    },
+    "reload": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Time between shots of one mount (seconds). **Needed.**"
+    },
+    "burst_count": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "Shots before the pause of `burst_reload`. 0 for no bursts. Default 0."
+    },
+    "burst_reload": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Pause after a burst (seconds). Default 0."
+    },
+    "life": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "How long a shot flies or a beam lasts (seconds). Default 0."
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30000.0,
+      "description": "Speed of a shot (units per second). Default 0."
+    },
+    "turn_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Turn rate of a homing shot (degrees per second). Default 0."
+    },
+    "movement": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "arcade",
+              "description": "Moves as its `guidance` says. The default."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "drift",
+              "description": "Newtonian. It keeps the speed it has, so it swings wide and can overshoot. Only for `homing` and `rocket`."
+            },
+            "gathers": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 60.0,
+              "description": "Time to reach the weapon's `speed` (seconds)."
+            },
+            "max_speed": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 30000.0,
+              "description": "Fastest it can go (units per second). 0 for the weapon's `speed`, or for its speed when fired if that is higher."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "directional",
+              "description": "Flies straight at its target, without a turning circle. Only for `homing`."
+            },
+            "gathers": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 60.0,
+              "description": "Time to reach the weapon's `speed` (seconds)."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "godot_rigid",
+              "description": "Bounces off `godot_rigid` ships and asteroids until it hits something in its `collision_mask` or its life ends. It does not push them. For a grenade, make `arm_delay` as long as `life` and add the tag `explodes_at_end`."
+            },
+            "bounce": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Share of the impact speed with which it parts from another body. The values of both add up, to 1 at most."
+            },
+            "friction": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Friction against other bodies. The lower value of the two counts."
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "How its shots move. Defaults to what its `guidance` says."
+    },
+    "mass_damage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Damage to armor. A beam deals it 30 times a second. Default 0."
+    },
+    "energy_damage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Damage to shields. A beam deals it 30 times a second. Default 0."
+    },
+    "ion_damage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Ion charge added to the target, which slows it. Default 0."
+    },
+    "damage_decay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Flight time after which a shot loses one point of each damage, again and again (seconds). 0 for never. Default 0."
+    },
+    "impact": {
+      "type": "number",
+      "minimum": -10000000.0,
+      "maximum": 10000000.0,
+      "description": "Push on the target (tons times units per second). 3000 moves a 100-ton ship at 30 units per second. Negative on a beam pulls. Default 0."
+    },
+    "recoil": {
+      "type": "number",
+      "minimum": -10000000.0,
+      "maximum": 10000000.0,
+      "description": "Push back on the shooter (tons times units per second). Negative pushes forward, on AI ships only. Default 0."
+    },
+    "inaccuracy": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "description": "Largest random deviation of a shot, in whole degrees. Default 0."
+    },
+    "side_angle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "description": "How far shots are turned outward, to the side of the ship their gun stands on, in degrees. Default 0."
+    },
+    "fuse_radius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "Distance from a target at which it explodes, in units. 0 needs contact. Default 0."
+    },
+    "arm_delay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Time before it can hit a ship or explode (seconds). Asteroids can stop it sooner. Default 0."
+    },
+    "blast_radius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "Radius of its blast in units. 0 for no blast. The blast also hurts friendly ships, but not asteroids. Default 0."
+    },
+    "durability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Damage point defense must do to stop it, energy damage counting half. Below 1, any hit does. Default 0."
+    },
+    "jam_weakness": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "How well each of the four jamming channels works against it, in percent."
+    },
+    "ammo": {
+      "enum": [
+        "free",
+        "rounds",
+        "fuel",
+        "sacrifice"
+      ],
+      "enumDescriptions": [
+        "Unlimited.",
+        "Uses rounds, which come with the mount or from outfits with the `rounds` effect.",
+        "Burns `fuel_per_shot` of the ship's fuel.",
+        "Firing destroys the ship."
+      ],
+      "description": "What firing uses. Default `free`."
+    },
+    "ammo_weapon": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Weapon whose rounds it shares. Defaults to its own."
+    },
+    "fuel_per_shot": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Fuel each shot burns when `ammo` is `fuel`. Default 0."
+    },
+    "max_rounds": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "description": "Most rounds one mount holds. 0 for no limit of its own. Default 0."
+    },
+    "carried_ship": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Ship a bay launches."
+    },
+    "takes_rank": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Highest class rank of other ships from its group that a bay also takes aboard, while `max_rounds` has room. 0 for only its own. Default 0."
+    },
+    "least_rank": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Smallest class rank it is meant for. The AI picks weapons and targets by it, and saves homing weapons for such ships. 0 for any. Default 0."
+    },
+    "most_rank": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Largest class rank it is meant for. 0 for any. Default 0."
+    },
+    "harm_by_rank": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "description": "Share of its damage done to ships of class rank 1, 2, 3 and so on, such as [0.2, 0.5, 1]. The last number covers all higher ranks. Defaults to full damage."
+    },
+    "follow_by_rank": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "description": "How well turrets track ships of class rank 1, 2, 3 and so on: 1 leads them, 0 aims where they were a third of a second ago. The last number covers all higher ranks. Defaults to 1."
+    },
+    "collision_mask": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "description": "Collision layers its shots, blasts and beams hit. Defaults to `ships` and `rocks`, unless the tags `planet_class` or `passes_rocks` say otherwise."
+    },
+    "exit": {
+      "enum": [
+        "center",
+        "gun",
+        "turret",
+        "guided",
+        "beam"
+      ],
+      "enumDescriptions": [
+        "Middle of the ship.",
+        "Gun points.",
+        "Turret points.",
+        "Missile points.",
+        "Beam points."
+      ],
+      "description": "Which of the look's `exits` it fires from, on a ship without slots. Default `center`."
+    },
+    "sub_weapon": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Weapon it splits into when its fuse goes off or its life ends."
+    },
+    "sub_count": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "description": "How many shots it splits into. Default 0."
+    },
+    "sub_spread": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "description": "How far split shots scatter, in degrees. With `sub_fan`, the angle between them. Default 0."
+    },
+    "sub_fan": {
+      "type": "boolean",
+      "description": "Split shots leave in an even fan instead of at random angles. Default false."
+    },
+    "sub_limit": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "description": "How often a weapon that splits into itself can do so. 0 stops after 8 times. Default 0."
+    },
+    "mounts_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Mount kinds it fits, best first. Defaults by guidance: turret or gun for turrets, launcher or gun for missiles, rockets and bombs, bay for bays, gun or launcher for the rest."
+    },
+    "family": {
+      "enum": [
+        "none",
+        "blaster",
+        "cannon",
+        "chain",
+        "rail",
+        "fusion",
+        "beam",
+        "rocket",
+        "missile",
+        "torpedo",
+        "defence",
+        "shed"
+      ],
+      "enumDescriptions": [
+        "Chosen by guidance.",
+        "Ringed energy gun.",
+        "Long barrel with a magazine.",
+        "Rotary gun.",
+        "Two open rails.",
+        "Wide barrel wrapped in coils.",
+        "Lens in a hoop.",
+        "Round pod.",
+        "Box of tubes.",
+        "One large tube.",
+        "Rapid-fire barrels around a mast.",
+        "Bay standing on the deck."
+      ],
+      "description": "Built-in weapon model shown on the ship. Default `none`."
+    },
+    "make": {
+      "enum": [
+        "any",
+        "forged",
+        "patched",
+        "grown"
+      ],
+      "enumDescriptions": [
+        "The standard model.",
+        "Heavy castings with large bolts.",
+        "Scrap, welded together.",
+        "Organic."
+      ],
+      "description": "Style of its built-in model. Default `any`."
+    },
+    "size": {
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "description": "Size of its built-in model, never larger than its slot allows. Defaults to one based on its damage."
+    },
+    "model": {
+      "type": "string",
+      "description": "Model of its own instead of a built-in one, with the barrel toward +Z and an empty `muzzle_1` at its mouth."
+    },
+    "look": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sprites of the shot. Only their color and size are used."
+    },
+    "frame_time": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Time each picture of an animated shot shows (seconds). No effect yet. Default 0."
+    },
+    "fade": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "How fast a shot fades at the end. 0 for not at all, 1 for about a second, higher is faster. No effect yet. Default 0."
+    },
+    "sound": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Firing sound."
+    },
+    "explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Explosion where it hits."
+    },
+    "explosion_sparks": {
+      "type": "boolean",
+      "description": "Throws sparks where it hits. No effect yet. Default false."
+    },
+    "beam_nature": {
+      "enum": [
+        "auto",
+        "laser",
+        "pulse",
+        "stream",
+        "graviton",
+        "weave",
+        "lance",
+        "arc",
+        "hammer",
+        "cutter",
+        "tether"
+      ],
+      "enumDescriptions": [
+        "Chosen from its damage, duration and lightning.",
+        "Steady, straight light.",
+        "Strongest at first, then fading.",
+        "A stream of charged particles.",
+        "Bends the picture behind it and hardly glows.",
+        "Twisted space with light in its folds. A `beam_width` of 1, 2 or 3 picks the pattern.",
+        "A column of burning gas.",
+        "Lightning for as long as it fires.",
+        "A trail of vapor, then one large discharge along it.",
+        "A laser that throws sparks where it hits.",
+        "Rings that run along it, for beams that pull or push."
+      ],
+      "description": "Kind of beam, which sets its look. Default `auto`."
+    },
+    "beam_strands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "description": "Colors of light wound around a white core, for a `lance`. Defaults to burning gas."
+    },
+    "beam_length": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "Range of a beam, in units. Default 0."
+    },
+    "beam_width": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "description": "Half the width of a beam, in units. Default 0."
+    },
+    "beam_falloff": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 16.0,
+      "description": "How tight its glow is, from 2 for wide to 16 for tight. Default 16."
+    },
+    "beam_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of the beam. Default `#ffffff`."
+    },
+    "halo_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of the glow around the beam. Default `#ffffff`."
+    },
+    "lightning_density": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Bends per 100 units, for a beam that looks like lightning. 0 is straight. Default 0."
+    },
+    "lightning_size": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "description": "How far each bend strays, in units. Default 0."
+    },
+    "trail": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "description": "Number of particles. For a trail, per 1/30 second."
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3000.0,
+          "description": "Speed at which they fly apart (units per second)."
+        },
+        "life_min": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "Shortest lifetime (seconds)."
+        },
+        "life_max": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "Longest lifetime (seconds)."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the particles."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Particles left behind the shot. No effect yet."
+    },
+    "hit": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "description": "Number of particles. For a trail, per 1/30 second."
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3000.0,
+          "description": "Speed at which they fly apart (units per second)."
+        },
+        "life_min": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "Shortest lifetime (seconds)."
+        },
+        "life_max": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "Longest lifetime (seconds)."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the particles."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Particles thrown where it hits. No effect yet."
+    },
+    "ion_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Tint of ships it has ionized. Default `#6699ff`."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "spins",
+              "secondary",
+              "starts_first_frame",
+              "ai_avoids_agile",
+              "sound_loops",
+              "pierces_shield",
+              "fires_together",
+              "ignored_by_point_defense",
+              "blast_spares_player",
+              "small_smoke",
+              "big_smoke",
+              "long_smoke",
+              "blind_front",
+              "blind_sides",
+              "blind_rear",
+              "explodes_at_end",
+              "passes_rocks",
+              "decoyed_by_rocks",
+              "confused_by_static",
+              "flees_when_jammed",
+              "blocked_by_ion",
+              "needs_target_ahead",
+              "may_turn_on_owner",
+              "still_until_armed",
+              "stops_last_frame",
+              "fuse_ignores_rocks",
+              "fuse_any_ship",
+              "subs_seek_nearest",
+              "no_subs_at_end",
+              "needs_key_fighter",
+              "ai_never",
+              "glows",
+              "planet_class",
+              "cannot_kill",
+              "under_ships",
+              "fires_cloaked",
+              "breaks_rocks",
+              "ammo_per_burst",
+              "translucent",
+              "one_in_flight",
+              "nearest_exit",
+              "exclusive",
+              "decoy",
+              "decoyed_by_shots"
+            ],
+            "enumDescriptions": [
+              "The shot's picture is animated. No effect yet.",
+              "Fires with the secondary trigger, one selected weapon at a time.",
+              "The shot's animation starts on its first frame, not a random one. No effect yet.",
+              "The AI does not fire it at very agile ships (rule `agile_turn`).",
+              "Its sound loops while it fires.",
+              "Damages armor even while the shield is up.",
+              "All mounts fire at once instead of in turn.",
+              "Point defense cannot shoot it down.",
+              "Its blast never hurts the player who fired it.",
+              "Leaves a small smoke trail. No effect yet.",
+              "Leaves a large smoke trail. No effect yet.",
+              "Its smoke lasts longer. No effect yet.",
+              "Cannot fire forward.",
+              "Cannot fire to the sides.",
+              "Cannot fire backward.",
+              "Explodes when its life runs out.",
+              "Passes over asteroids.",
+              "Homing shots may chase an asteroid instead.",
+              "Homes worse in systems with `interference`.",
+              "Turns away when jammed.",
+              "Cannot fire while the ship is fully ionized. The player's is blocked by any ion charge.",
+              "Loses a target that is no longer in front.",
+              "May chase the ship that fired it when jammed.",
+              "Its picture holds still until the fuse arms. No effect yet.",
+              "Its animation plays once and stops. No effect yet.",
+              "Asteroids do not set off the fuse.",
+              "Any ship sets off the fuse, not only the target.",
+              "What it splits into aims at the nearest enemy.",
+              "Does not split when its life runs out.",
+              "Fires only while the ship's `key_fighter` is aboard.",
+              "The AI never fires it.",
+              "Lights the `weapon` sheet of the ship's look when it fires.",
+              "Hits only `planet_class` ships and stellars that can be destroyed.",
+              "Disables ships but never destroys them.",
+              "The beam is drawn under ships. No effect yet.",
+              "Can fire while cloaked.",
+              "Does ten times the damage to asteroids (rule `mining`).",
+              "Uses one round per burst instead of per shot.",
+              "The shot is see-through. No effect yet.",
+              "Does not reload while one of its shots is still flying.",
+              "Fires from the exit nearest the target, on a ship without slots.",
+              "Nothing else can fire while it fires or reloads.",
+              "Draws off homing shots of others that are tagged `decoyed_by_shots`.",
+              "Homing shots may chase a shot tagged `decoy` that is near."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "jam_weakness": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "maxItems": 4,
+          "description": "How well each of the four jamming channels works against it, in percent."
+        },
+        "harm_by_rank": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "description": "Share of its damage done to ships of class rank 1, 2, 3 and so on, such as [0.2, 0.5, 1]. The last number covers all higher ranks. Defaults to full damage."
+        },
+        "follow_by_rank": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "description": "How well turrets track ships of class rank 1, 2, 3 and so on: 1 leads them, 0 aims where they were a third of a second ago. The last number covers all higher ranks. Defaults to 1."
+        },
+        "collision_mask": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "maxItems": 64,
+          "description": "Collision layers its shots, blasts and beams hit. Defaults to `ships` and `rocks`, unless the tags `planet_class` or `passes_rocks` say otherwise."
+        },
+        "mounts_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Mount kinds it fits, best first. Defaults by guidance: turret or gun for turrets, launcher or gun for missiles, rockets and bombs, bay for bays, gun or launcher for the rest."
+        },
+        "beam_strands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "description": "Colors of light wound around a white core, for a `lance`. Defaults to burning gas."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "jam_weakness": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "harm_by_rank": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "follow_by_rank": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collision_mask": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mounts_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "beam_strands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "guidance",
+      "reload"
+    ]
+  }
+}

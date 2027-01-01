@@ -1,0 +1,1 @@
+{ "$schema": "../../../../addons/fulcrum/campaign/schema/factions.schema.json", "name": "Raiders", "tags": ["always_attacks_player"], "map_color": "#c8452f" }

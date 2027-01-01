@@ -1,0 +1,751 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ship class",
+  "description": "Shared size, handling and rules for a group of ships, such as corvettes. Optional.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "description": "Place in the order of size, 1 for the smallest. Classes can share a rank. **Needed.**"
+    },
+    "least_length": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "description": "Shortest ship of this class, in units. Default 0."
+    },
+    "most_length": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "description": "Longest ship of this class, in units. 0 for no limit. The validator reports ships that name the class but fall outside. Default 0."
+    },
+    "play_lengths": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4000.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Resizes its ships from `least_length` and `most_length` to this [shortest, longest], in units. A longest of 0 scales all of them like the shortest. Defaults to no resizing."
+    },
+    "zoom": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 20.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Camera zoom for its pilots, as [closest, usual, farthest]. 1 shows one unit per pixel on a screen 1080 pixels tall, 2 is twice as close. Defaults to the same view for every ship."
+    },
+    "least_mass": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Least mass, in tons, at which a ship that names no class can get this one. Default 0."
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "fighter",
+          "gunship",
+          "warship",
+          "carrier",
+          "scout",
+          "freighter",
+          "courier",
+          "liner",
+          "miner",
+          "lifeboat",
+          "creature"
+        ],
+        "enumDescriptions": [
+          "Small, fast combat ship.",
+          "Small ship with heavy guns.",
+          "Combat ship.",
+          "Carries fighters.",
+          "Reconnaissance.",
+          "Carries cargo.",
+          "Small, fast transport.",
+          "Carries passengers.",
+          "Mines asteroids.",
+          "Escape craft.",
+          "A living creature."
+        ]
+      },
+      "description": "A ship that names no class gets this one only with one of these roles. Defaults to any role."
+    },
+    "explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Final explosion of its fighters, gunships, warships and carriers, for ships whose own `final_explosion` has no `nature`. Defaults to their faction's."
+    },
+    "civil_name": {
+      "type": "string",
+      "description": "Name for ships of this class that only carry goods, such as \"Light freighter\". Defaults to `name`."
+    },
+    "turning": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "description": "Multiplies its ships' `turn_rate`. Default 1."
+    },
+    "turn_time": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Time its ships take to reach the full turn rate, and to stop turning (seconds). Defaults to one based on their mass."
+    },
+    "shot_size": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Multiplies the drawn size of shots, missiles, muzzle flashes and hits: in full on large mounts, less on medium and small ones. Default 1."
+    },
+    "beam_width": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Multiplies the drawn width of its beams. Default 1."
+    },
+    "beam_growth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How much wider several beams drawn as one get: their number to this power. 0 is no wider, 1 is as many times as there are beams. Default 0.5."
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "min_turn": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Lowest turn rate of any ship, in degrees per tick, before its class changes it."
+        },
+        "turn_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Seconds a ship of 1,000 tons takes to reach its full turn rate, and to stop turning. Lighter ships take less, heavier ones more; `turn_time` overrides it. 0 for instant turns."
+        },
+        "class_turning": {
+          "type": "boolean",
+          "description": "The `turning` of a class applies to its ships."
+        },
+        "relaxed_speed_bonus": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Multiplies the top speed of the player and escorts, unless strict play is on."
+        },
+        "each_axis": {
+          "type": "boolean",
+          "description": "The player's top speed applies to each axis separately, so diagonal flight is up to 1.4 times as fast, and AI ships only slow down to theirs when hit. Otherwise one top speed holds in every direction."
+        },
+        "whole_degrees": {
+          "type": "boolean",
+          "description": "The player's ship turns in whole degrees per tick, rounded down."
+        },
+        "burner_push": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Afterburner thrust, as a multiple of the ship's thrust. The player's is added every turn, an AI ship's replaces its thrust every tick."
+        },
+        "burner_cap": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Top speed with an afterburner, as a multiple of the ship's top speed."
+        },
+        "burner_fall": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How fast a ship loses the extra speed of its afterburner after the burn, as a multiple of its thrust per turn."
+        },
+        "burner_keeps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed the player's ship keeps each step while it is faster than its afterburner allows."
+        },
+        "brake_keeps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed a ship keeps each step while it brakes and has almost stopped. Lower stops harder."
+        },
+        "call_keeps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed a ship keeps each step while it brakes at a destination, on top of `brake_keeps`."
+        },
+        "stand_keeps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed a ship keeps each step while it stands still and shoots."
+        },
+        "crippled_drift": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed a disabled ship keeps each step."
+        },
+        "crippled_glide": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed the player's disabled ship keeps each step if it is `inertialess`."
+        },
+        "arrival_slows": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Speed an AI ship loses each tick after jumping in, in units per tick, until it is down to its top speed."
+        },
+        "ion_most": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Largest share of its thrust and turn rate a ship loses to ion charge."
+        },
+        "ion_slows": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Speed an ionized ship loses each tick, in units per tick, while it is faster than its charge allows."
+        },
+        "gravity_near": {
+          "type": "number",
+          "minimum": 0.01,
+          "description": "Square of the distance, in hundreds of units, within which gravity grows no stronger. 25 is 500 units."
+        },
+        "held_speed": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed and turn rate left to a ship held by a tractor beam."
+        },
+        "held_thrust": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its thrust left to a ship held by a tractor beam."
+        },
+        "held_tug": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How hard a tractor beam brings a ship to its holder's motion, as a multiple of the thrust of the player's ship per turn."
+        },
+        "held_mass": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How heavy a ship a tractor beam can hold, as a multiple of its own ship's mass. Toward a heavier one, it pulls its own ship instead."
+        },
+        "pull_from": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Distance along each axis, in units, below which a tractor beam stops pulling and only holds."
+        },
+        "hold_ticks": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Ticks a ship stays held after the tractor beam lets go."
+        },
+        "jump_spin_up": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Time AI ships take to enter a jump, in 1/60 seconds."
+        },
+        "jump_lasts": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Time the player's ship takes to enter a jump, in 1/60 seconds."
+        },
+        "jump_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How fast every ship enters a jump. Higher is faster."
+        },
+        "jump_ramp_divisor": {
+          "type": "number",
+          "minimum": 0.5,
+          "description": "How gently a ship accelerates into a jump. Higher is gentler."
+        },
+        "jump_holds": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How long the jump drive charges before it moves the ship. Higher is later."
+        },
+        "jump_holds_followers": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How long the jump drive of ships that jump with the player charges before it moves them. Higher is later."
+        },
+        "jump_fastest": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Top speed during a jump, in units per tick."
+        },
+        "jump_aligned": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "How far off course the player's ship may point for its drive to move it, in degrees."
+        },
+        "jump_stopped": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Speed along each axis, in units per tick, below which the player's ship counts as stopped, so its drive starts."
+        },
+        "jump_brakes": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed the player's ship keeps each step while it stops for a jump."
+        },
+        "jump_settles": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed the player's ship keeps each step while its jump drive runs."
+        },
+        "jump_settles_others": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of its speed an AI ship keeps each step while its jump drive runs."
+        },
+        "jump_lines_up": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Share of the time to enter a jump in which the player's ship must turn onto its course. If its class makes it need longer, the drive waits. 0 never waits."
+        },
+        "landing_speed": {
+          "type": "number",
+          "minimum": 0.01,
+          "description": "Highest speed at which a ship can land, along each axis, in units per tick."
+        },
+        "cloak_fades": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1.0,
+          "description": "Share of the fade a cloak completes each tick. `quick_fade` doubles it."
+        },
+        "cloak_slips": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of the fade that an interrupted cloak loses each tick."
+        },
+        "cloak_hides": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How far a cloaking ship must have faded to be hidden, 0 to 1."
+        },
+        "cloak_shows": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How far faded a reappearing ship may still be when it is seen again, 0 to 1."
+        },
+        "cloak_needs_fuel": {
+          "type": "boolean",
+          "description": "Cloaks need fuel in the tank even if they use none, and never end for lack of shield. Otherwise a cloak ends when what it uses runs out."
+        },
+        "movement": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "arcade",
+                  "description": "Turns, thrusts along its nose up to its top speed, and drifts in between. The default."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "drift",
+                  "description": "Newtonian. Speed stays until the ship thrusts the other way. AI ships still keep to their top speed, or to their leader's."
+                },
+                "max_speed": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 30000.0,
+                  "description": "Fastest it can go (units per second). 0 for no limit."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "directional",
+                  "description": "Twin-stick. Moves where the stick points and faces the pointer or right stick, else its target, else the way it goes. The player's ship stops when the stick is released, AI ships glide on. Its engines work against pushes and gravity."
+                },
+                "grip": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 100.0,
+                  "description": "How fast it changes its motion, as a multiple of its thrust. Held by a tractor beam, it has only its thrust."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "space_6dof",
+                  "description": "Full 3D flight with pitch, yaw, roll and strafe."
+                },
+                "roll": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10.0,
+                  "description": "Roll rate, as a multiple of the turn rate."
+                },
+                "slide": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 2.0,
+                  "description": "Share of its thrust and top speed available sideways, up and backward."
+                },
+                "grip": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 100.0,
+                  "description": "How fast it loses sideways motion, as a multiple of its thrust. With 0, or its engines off, it drifts on."
+                },
+                "level": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10.0,
+                  "description": "How fast it levels itself when nobody rolls it, as a multiple of the turn rate. 0 for never."
+                },
+                "climbs": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 90.0,
+                  "description": "Steepest angle its nose can point up or down (degrees). 0 keeps it on the plane."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "godot_rigid",
+                  "description": "A Godot rigid body. Such ships bounce off each other and roll, where `collisions/` makes them solid."
+                },
+                "bounce": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0,
+                  "description": "Share of the impact speed with which it parts from another body. The values of both add up, to 1 at most."
+                },
+                "friction": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0,
+                  "description": "Friction against other bodies. The lower value of the two counts."
+                },
+                "tumbles": {
+                  "type": "boolean",
+                  "description": "It can turn around any axis. Otherwise it only turns on the plane."
+                },
+                "max_speed": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 30000.0,
+                  "description": "Fastest it can go (units per second). 0 for no limit."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "How ships move. Gates, jumps, gravity, tractor beams and wrecks work the same for all types."
+        },
+        "physics": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "plain",
+                  "description": "The engine's own. The default."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "How hits, recoil and tractor beams push ships. How hits push asteroids, how missiles turn and how wide shots are to small ships always follow the campaign's rule."
+        },
+        "damage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "shield_and_armor",
+                  "description": "`energy_damage` wears down the shield, `mass_damage` the armor behind it. The default."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "How a ship takes a hit."
+        },
+        "single_pool": {
+          "type": "boolean",
+          "description": "Shield and armor drain as one total."
+        },
+        "shield_mass_share": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of `mass_damage` that also hurts shields."
+        },
+        "armor_energy_share": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of `energy_damage` that also hurts armor."
+        },
+        "shield_floor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How far a shield can be beaten below zero, as a share of its maximum. It must recover that before it holds again."
+        },
+        "disable_below": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of armor left at which a ship is disabled."
+        },
+        "tough_disable_below": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of armor left at which a ship tagged `tough` is disabled."
+        },
+        "repair_chance": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Chance per tick that a disabled ship with the `repair` effect recovers."
+        },
+        "armor_pause": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Ticks after being disabled in which the player's armor does not regenerate and `repair` does not work."
+        },
+        "npc_shield_regen": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Multiplies the shield regeneration of AI ships outside the player's group."
+        },
+        "blast_from": {
+          "type": "integer",
+          "minimum": 0.0,
+          "description": "Mass, in tons, from which a ship's final blast damages and pushes what is near: ships and actors on the layer `ships`, asteroids and cargo."
+        },
+        "blast_reach": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Base radius of a ship's final blast, in units."
+        },
+        "blast_radius_per_ton": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Radius added to a ship's final blast per ton of its mass, in units."
+        },
+        "blast_harm": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Base damage of a ship's final blast."
+        },
+        "blast_damage_per_ton": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Damage added to a ship's final blast per ton of its mass."
+        },
+        "blast_push": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Push of a ship's final blast, like the `impact` of a weapon. The explosion's `wave` sets its direction."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Movement, damage and blast rules for its ships, such as { \"disable_below\": 0 }."
+    },
+    "collision_layer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "description": "Collision layers its ships are on, words of your own. The `collision_mask` of weapons and the files in `collisions/` name them. Defaults to `ships`, or `planet_class` for a ship with that tag."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "play_lengths": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 4000.0
+          },
+          "maxItems": 2,
+          "description": "Resizes its ships from `least_length` and `most_length` to this [shortest, longest], in units. A longest of 0 scales all of them like the shortest. Defaults to no resizing."
+        },
+        "zoom": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20.0
+          },
+          "maxItems": 3,
+          "description": "Camera zoom for its pilots, as [closest, usual, farthest]. 1 shows one unit per pixel on a screen 1080 pixels tall, 2 is twice as close. Defaults to the same view for every ship."
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fighter",
+              "gunship",
+              "warship",
+              "carrier",
+              "scout",
+              "freighter",
+              "courier",
+              "liner",
+              "miner",
+              "lifeboat",
+              "creature"
+            ],
+            "enumDescriptions": [
+              "Small, fast combat ship.",
+              "Small ship with heavy guns.",
+              "Combat ship.",
+              "Carries fighters.",
+              "Reconnaissance.",
+              "Carries cargo.",
+              "Small, fast transport.",
+              "Carries passengers.",
+              "Mines asteroids.",
+              "Escape craft.",
+              "A living creature."
+            ]
+          },
+          "description": "A ship that names no class gets this one only with one of these roles. Defaults to any role."
+        },
+        "collision_layer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "maxItems": 64,
+          "description": "Collision layers its ships are on, words of your own. The `collision_mask` of weapons and the files in `collisions/` name them. Defaults to `ships`, or `planet_class` for a ship with that tag."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "play_lengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "zoom": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collision_layer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "rank"
+    ]
+  }
+}

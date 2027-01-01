@@ -1,0 +1,16 @@
+[
+	{"do": "wait", "until": "says Enter begins"},
+	{"do": "picture", "file": "title.png"},
+	{"do": "press", "action": "Enter"},
+	{"do": "wait", "until": "says Raiders 3"},
+	{"do": "hold", "action": "thrust", "seconds": 0.3},
+	{"do": "keep", "key": "Space"},
+	{"do": "wait", "until": "says Raiders 2", "limit": 60},
+	{"do": "picture", "file": "fight.png"},
+	{"do": "wait", "until": "says Enter begins", "limit": 60},
+	{"do": "keep", "key": "Space", "up": true},
+	{"do": "expect", "what": "shots", "above": 0},
+	{"do": "picture", "file": "end.png"},
+	{"do": "press", "action": "Escape"},
+	{"do": "wait", "until": "says SMALL FIGHT"}
+]

@@ -1,0 +1,641 @@
+{
+	"_about": "Every colour and lighting value the view uses. Colours are as seen on screen (sRGB). Change the look here, not in code.",
+	"skies": {
+		"_about": "Each system draws one pair of hues, in degrees: its clouds, and the thin gas between them. Where a campaign gives a system a colour, the nearest pair is used. over_ships is how much of a cloud drifts in front of the ships, from 0, all behind them, to 1. paces: how fast things pass by against the ships, 0 would keep to the ship and 1 to the ground: stars from the farthest, faint and many, to the few near ones; the clouds in front of them; dust nearer still. Below about 0.1 the stars seem to follow the ship; specks that rush by are dust, which only some systems have. stars: how bright they are, from the dimmest system to the brightest; each has its own. dust: how bright the dust is where there is most. star_colours: of the stars themselves, as ships are lit by them at a berth in orbit; one for each system, where it does not say its own. dusty_rocks: dust begins above so many asteroid fields and is full at so many, where the system does not say itself.",
+		"pairs": [[212, 262], [264, 224], [187, 216], [322, 268], [350, 292], [168, 200], [236, 192], [292, 334], [18, 336], [152, 188], [200, 250], [24, 352]],
+		"sun": "#FFF9F1", "star_colours": ["#FFF6E8", "#FFEFD6", "#FFE2B8", "#FFD09A", "#E4ECFF", "#CFDCFF", "#FFF9F2", "#FFC184"], "sun_height": 29, "sun_bearing": 312,
+		"deep": 0.004, "cloud": 0.075, "other": 0.05, "bright": 0.76, "ember": 0.66,
+		"least": 0.06, "most": 0.50,
+		"in_nebula": 0.14, "nebula_thick": 0.55,
+		"over_ships": 0.0,
+		"paces": {"stars": [0.16, 0.22, 0.30, 0.40], "clouds": 0.88, "dust": [0.42, 0.58, 0.74, 0.90]},
+		"stars": [0.26, 0.58],
+		"dust": 2.0, "dusty_rocks": [4, 10]
+	},
+	"light": {
+		"exposure": 1.80,
+		"white": 5.0, "contrast": 1.3,
+		"backdrop": 0.68, "backdrop_depth": 0.52,
+		"haze": 0.16,
+		"sunward": 0.10,
+		"sun_on_hulls": 3.7,
+		"sun_on_planets": 0.78,
+		"fill": 0.78,
+		"night": 0.036,
+		"planet_shine": 1.0,
+		"events": 0.62,
+		"glow": 0.36
+	},
+	"planets": {
+		"living": {"sun_high": [16, 42], "nights": 0.12, "size": 380, "colours": ["#061B33", "#14506B", "#3F5B34", "#8C7650", "#EDF2F4"], "clouds": 0.5, "air": "#5FA8FF", "air_amount": 1.0, "sea": 0.43, "lamps": "#FFC27A", "relief": 1.0},
+		"desert": {"sun_high": [30, 56], "nights": 0.12, "size": 360, "colours": ["#2A1712", "#6B3520", "#A9633A", "#D09A64", "#EBD3AE"], "clouds": 0.12, "cloud_colour": "#F3DCC0", "air": "#E0A070", "air_amount": 0.55, "lamps": "#FFB765", "relief": 0.6},
+		"ice": {"sun_high": [12, 22], "nights": 0.12, "size": 350, "colours": ["#3A2A30", "#6E5A5E", "#6F96B4", "#A9D0E8", "#EAF7FF"], "clouds": 0.06, "air": "#8FC8FF", "air_amount": 0.4, "lamps": "#BFE4FF", "relief": 0.8},
+		"barren": {"sun_high": [20, 50], "size": 330, "colours": ["#26231F", "#4C473F", "#79736A", "#A29B8F", "#D6CFC2"], "relief": 0.85, "lamps": "#FFD49A"},
+		"molten": {"sun_high": [12, 24], "size": 340, "colours": ["#150A0A", "#2A1613", "#43302B", "#5B4B45", "#7C6B62"], "clouds": 0.15, "cloud_colour": "#6B5248", "air": "#FF7A3A", "air_amount": 0.6, "glow": "#FF5A1C", "lamps": "#FFB765", "relief": 1.2},
+		"gas": {"sun_high": [16, 36], "size": 560, "colours": ["#4B2A22", "#9B5F3F", "#CF9F6E", "#EAD3AC", "#F8EFDC"], "air": "#FFC890", "air_amount": 0.7, "relief": 0.0, "tilt": 24, "ring": [1.35, 2.25], "ring_colour": "#CDB48F", "ring_amount": 0.8}
+	},
+	"wormhole": {
+		"_about": "A hole that bends light, with a disk of gas. `size`: the disk beside the width the campaign gives. `tilt`: degrees the eye stands above the disk; `roll`: how it leans on screen. `beams` 0 to 1: how much brighter the side that comes nearer. `bends`: how far what lies beside it is seen moved, 1 as light round a mass would show it.",
+		"hot": "#F2F7FF", "cool": "#3F8CFF", "bright": 3.0, "beams": 0.45, "bends": 1.0, "size": 1.8, "tilt": 8, "roll": 17
+	},
+	"gates": {
+		"_about": "How a gate answers a ship that goes through. `levels_off`: seconds from out of the mouth into level flight; `hurry`: how much faster it is at the far end, 0 to 1. `sparks`: how many strike in a second round a gate that begins to open, round one with a ship at its mouth, and onto the hull, which they jump to within `reaches` of the mouth, against its radius; `most` at a time; `lasts`: seconds; `strays` and `bow`: how far they wander and bend, against their length; `thick`: units; `small`: a hull narrower than this gets fewer and thinner ones, down to this share. `crumbs`: hot ones off the plating in a second; `light`: what falls on hull and gate; `settles`: seconds.",
+		"colour": "#A9D2FF", "levels_off": 1.4, "hurry": 0.35, "reaches": 0.32,
+		"sparks": [2, 20, 14], "most": 26, "small": [60, 0.42], "lasts": [0.35, 0.95], "strays": 0.10, "bow": 0.24, "thick": 0.30, "bright": 3.4,
+		"crumbs": 60, "light": 0.55, "settles": 0.55
+	},
+	"phenomena": {
+		"_about": "What happens on worlds of each kind, drawn from the world's own number. Sizes and places in degrees; seconds are for one turn, or between two flashes.",
+		"gas": [
+			{"kind": "storm", "count": [1, 1], "size": [4.5, 7], "north": [14, 34], "seconds": [60, 90], "colours": ["#B06A48", "#D8B48A", "#8E5A46"]},
+			{"kind": "storm", "count": [1, 3], "size": [1.3, 2.4], "north": [20, 52], "seconds": [30, 50], "colours": ["#F2E6D2", "#E4CDAF"]},
+			{"kind": "lightning", "count": [1, 1], "size": [8, 14], "north": [10, 45], "seconds": [3, 6], "colours": ["#CFE0FF"]}],
+		"living": [
+			{"kind": "lightning", "count": [2, 3], "size": [6, 11], "north": [4, 42], "seconds": [2.5, 6], "colours": ["#BFD4FF"]}]
+	},
+	"planet_words": {"gas": "gas", "giant": "gas", "ice": "ice", "frozen": "ice", "snow": "ice", "ocean": "living", "farm": "living", "bog": "living", "harbor": "living", "jungle": "living", "mining": "barren", "moon": "barren", "rock": "barren", "desert": "desert", "dust": "desert", "volcan": "molten", "molten": "molten"},
+	"colours": {
+		"paints": ["#8E3B2C", "#2F5D62", "#C99A2E", "#5B5F86", "#5F7A4C"],
+		"lamp_port": "#FF3F30",
+		"lamp_starboard": "#38FF8A",
+		"lamp_stern": "#FFF7E6",
+		"shot_energy": "#7FF2D0",
+		"shot_mass": "#FFB64E",
+		"shot_mixed": "#FFCB6B",
+		"mount_mark": "#8FD8FF",
+		"mount_full": "#FFB347",
+		"crate": "#B9AE9A"
+	},
+	"motors": {
+		"_about": "How a missile, a torpedo and a rocket burn: colour of the flame, then of the smoke, how dense it is, how wide it gets against the round's own length, seconds it hangs.",
+		"vapour": {"flame": "#FFB066", "smoke": "#A3A0A8", "dense": 0.42, "wide": 0.50, "life": 1.3},
+		"torpedo": {"flame": "#8FC4FF", "smoke": "#7F93B0", "dense": 0.34, "wide": 0.70, "life": 1.8},
+		"soot": {"flame": "#FF9A42", "smoke": "#5A4C44", "dense": 0.55, "wide": 0.80, "life": 0.95}
+	},
+	"shields": {
+		"_about": "Each look a shield may have: its colour, and what it turns to near its end, where the campaign names none; by_ship: how far and how long a blow shows goes by the ship as well as by the blow; reach: times that. blows: what differs for it from the table below.",
+		"glass": {"color": "#69BCFF", "blows": {
+			"bolt": {"reach": 1, "lasts": 0.6, "bright": 1.4, "throws": "shield"},
+			"slug": {"reach": 0.9, "lasts": 0.45, "bright": 1.25, "throws": "ping"},
+			"ion": {"reach": 1, "lasts": 1.45, "bright": 0.9, "throws": "crackle"},
+			"plasma": {"reach": 0.75, "lasts": 1.2, "bright": 1.0, "throws": "shield"},
+			"beam": {"reach": 0.6, "lasts": 0.14, "bright": 1.0, "throws": "sizzle"},
+			"trail": {"reach": 0.5, "lasts": 0.55, "bright": 0.7, "throws": ""},
+			"missile": {"reach": 0.8, "lasts": 0.7, "bright": 1.3, "throws": "shield"},
+			"torpedo": {"reach": 0.75, "lasts": 0.8, "bright": 1.3, "throws": "shield"},
+			"rocket": {"reach": 0.8, "lasts": 0.62, "bright": 1.2, "throws": "shield"},
+			"flak": {"reach": 1.2, "lasts": 0.72, "bright": 1.1, "throws": ""},
+			"point": {"reach": 0.45, "lasts": 0.3, "bright": 0.7, "throws": ""},
+			"hole": {"reach": 0.5, "lasts": 0.6, "bright": 0.5, "throws": ""},
+			"tractor": {"reach": 0.6, "lasts": 0.75, "bright": 0.35, "throws": ""}
+		}},
+		"lattice": {"like": "glass"},
+		"smooth": {"color": "#58AFF0", "by_ship": true},
+		"threads": {"color": "#58AFF0", "reach": 0.45},
+		"hexagons": {"color": "#58AFF0", "reach": 0.45}
+	},
+	"blows": {
+		"_about": "Each kind of blow: how far its light runs on a shield against what its harm gives, seconds it lasts, how bright the skin gets, how hard it rocks the ship, the lists below of what it throws off a shield and off plating, and for the wound in the plating how wide it is times the root of the harm and the seconds it glows.",
+		"bolt": {"reach": 0.72, "lasts": 0.42, "bright": 0.9, "knock": 0.7, "throws": "splash", "tears": "melt", "wide": 0.7, "glows": 1.6},
+		"slug": {"reach": 1.0, "lasts": 0.95, "bright": 0.85, "knock": 1.3, "throws": "ping", "tears": "punch", "wide": 0.52, "glows": 4.5},
+		"ion": {"reach": 1.1, "lasts": 1.7, "bright": 0.35, "knock": 0.5, "throws": "crackle", "tears": "crackle", "wide": 1.9, "glows": 1.6},
+		"plasma": {"reach": 0.8, "lasts": 1.3, "bright": 0.5, "knock": 0.6, "throws": "splash", "tears": "melt", "wide": 1.05, "glows": 3.5},
+		"beam": {"reach": 0.55, "lasts": 0.14, "bright": 0.5, "knock": 0.12, "throws": "sizzle", "tears": "cut", "wide": 0.55, "glows": 3.0},
+		"trail": {"reach": 0.4, "lasts": 1.1, "bright": 0.4, "knock": 0.0},
+		"missile": {"reach": 1.1, "lasts": 1.0, "bright": 0.9, "knock": 1.2, "throws": "burst", "tears": "wound", "wide": 0.8, "glows": 3.5},
+		"torpedo": {"reach": 1.0, "lasts": 1.4, "bright": 0.8, "knock": 1.6, "throws": "burst", "tears": "wound", "wide": 0.7, "glows": 4.5},
+		"rocket": {"reach": 0.9, "lasts": 0.8, "bright": 0.7, "knock": 1.0, "throws": "burst", "tears": "wound", "wide": 0.8, "glows": 3.0},
+		"flak": {"reach": 1.6, "lasts": 0.8, "bright": 0.4, "knock": 0.8, "throws": "", "tears": "pepper", "wide": 5.0, "glows": 2.4},
+		"point": {"reach": 0.35, "lasts": 0.22, "bright": 0.4, "knock": 0.1, "throws": "", "tears": "tick", "wide": 0.35, "glows": 0.6},
+		"hole": {"reach": 0.45, "lasts": 0.7, "bright": 0.3, "knock": 0.0, "throws": "", "tears": ""},
+		"tractor": {"reach": 0.8, "lasts": 0.9, "bright": 0.3, "knock": 0.0, "throws": "", "tears": ""},
+		"surge": {"reach": 1.0, "lasts": 0.8, "bright": 1.0, "knock": 0.0, "throws": "shreds", "tears": ""}
+	},
+	"beams": {
+		"_about": "How one weapon's beam differs with the ship it leaves: how wide, by the ship's length in units; to what power several of them count once they have run together; how wide pulses, streams and lances are at most, their glow and all, in shares of the ship's length, to either side; and how far to the side of their common way, against the ship's length, they may stand to do so. thread: for how many seconds a thin glow hangs where a beam was; vapour: the same for what the pellet of a hammer burns off on its way; 0 for none.",
+		"wide": [[16, 0.42], [32, 0.62], [60, 1.0], [130, 1.75], [220, 2.6]],
+		"together": 0.5,
+		"slim": 0.105,
+		"apart": 0.75, "thread": 0, "vapour": 0.35
+	},
+	"explosions": {
+		"_about": "How each nature of an explosion looks: the effects below for a small and a large ship, and for the time before. One with a vent beats with light instead of cooking off; one with a pace, seconds at first and at last, opens hatch after hatch along the hull; one with a wane beats slower and bleeds. A burst is the same for a warhead, with no hull round it; darkens is how many seconds lamps near it are out. Whirl is the tint of what a collapse draws back in, edges the two colors along the streaks of a glare. One with a strain is pressed apart from within, crack by crack. Leaks: the light that gets out of a hurt ship where others burn; cracks, 0 to 1, how many of its cracks shafts of it stand out of, or none and only its seams glow. Shell: it was grown round a metal frame, and peels off that in plates. Grown: all of it is horn, hide and flesh, so nothing on it shines like lacquer. Clench: what arms it has close as it dies, and its light runs into its eye.",
+		"fire": {"small": "small_death", "large": "big_death", "fuse": "cook", "burst": "blast", "color": "#FFFFFF"},
+		"breach": {"small": "breach", "large": "breach", "vent": "breach_vent", "burst": "breach_burst", "color": "#3E8CFF"},
+		"cloud": {"small": "cloud", "large": "cloud", "vent": "breach_vent", "burst": "cloud_burst", "color": "#7088F2"},
+		"magazine": {"small": "magazine_small", "large": "magazine", "fuse": "hatch", "pace": [0.62, 0.20], "burst": "magazine_burst", "color": "#FFFFFF"},
+		"husk": {"small": "husk", "large": "husk", "wane": "husk_bleeds", "burst": "husk_burst", "color": "#F06CC0", "grown": true},
+		"glare": {"small": "glare_ship", "large": "glare_ship", "wane": "", "burst": "glare", "color": "#F06CC0", "leaks": "#B44AF6", "edges": ["#9A5CFF", "#48FFA4"], "grown": true},
+		"plasma": {"small": "plasma", "large": "plasma", "strain": "plasma_crack", "burst": "plasma_burst", "color": "#B44AF6", "leaks": "#B44AF6", "shell": true, "grown": true},
+		"fold": {"small": "fold", "large": "fold", "clench": true, "burst": "fold_eye", "color": "#8E5CFF", "leaks": "#9A5CFF", "cracks": 0, "grown": true},
+		"pulse": {"small": "pulse_ship", "large": "pulse_ship", "fuse": "pulse_cook", "burst": "pulse", "darkens": 1.6, "color": "#FF2E48"},
+		"collapse": {"small": "collapse_ship", "large": "collapse_ship", "fuse": "collapse_cook", "burst": "collapse", "color": "#3E8CFF", "whirl": "#A45CFF"},
+		"burnout": {"small": "burnout_small", "large": "burnout_large", "fuse": "burnout_hatch", "pace": [0.62, 0.20], "burst": "burnout_burst", "color": "#FFFFFF"},
+		"smoulder": {"small": "smoulder_small", "large": "smoulder_large", "fuse": "smoulder_cook", "burst": "smoulder_burst", "color": "#FFFFFF"},
+		"spill": {"small": "spill_small", "large": "spill_large", "wane": "spill_bleeds", "burst": "spill_burst", "color": "#F06CC0", "grown": true},
+		"bubble": {"small": "bubble_ship", "large": "bubble_ship", "fuse": "bubble_cook", "burst": "bubble", "color": "#9A5CFF"}
+	},
+	"dip": {
+		"_about": "The dip to black between flight and port, both ways, and when a game is loaded or a pilot rescued. Seconds: to black, up again, and until the camera rests. 0 for the first two is a plain cut. While it goes dark the camera in flight comes closer by this share of its distance.",
+		"fall": 0.18, "rise": 0.3, "settle": 0.6, "closer": 0.05
+	},
+	"effects": {
+		"glare": [
+			{"draw": "glare", "life": 380, "size_l": 1.0, "data": true},
+			{"draw": "light", "life": 90, "rise": 1, "hold": 30, "size_l": [2.4, 0.0], "bright": 1.0, "colour": "#FFEAF6"}
+		],
+		"glare_ship": [
+			{"draw": "glare", "timed": true, "life": 460, "size_l": 1.5, "data": true, "ride": true, "swallows": true},
+			{"draw": "light", "timed": true, "life": 110, "rise": 1, "hold": 50, "size": [60.0, 0.0], "size_l": [4.0, 0.0], "lift": 0.7, "hard": true, "bright": 32.0, "colour": "#FFEAF6", "ride": true},
+			{"draw": "spark", "timed": true, "count": [80, 120], "life": [240, 560], "size": [0.85, 0.25], "speed_l": [2.0, 6.5], "cone": 360, "lift": 0.8, "drag": 1.4, "stretch": 0.04, "bright": 9.0, "data": true, "scatter": 0.15, "ride": true}
+		],
+		"husk_burst": [
+			{"draw": "flash", "life": 50, "size_l": [0.24, 0.32], "bright": 14.0, "data": true},
+			{"draw": "splash", "life": [560, 680], "size_l": 1.1, "alpha": 1.0, "data": true},
+			{"draw": "light", "life": 160, "rise": 5, "hold": 40, "size_l": [1.8, 0.0], "bright": 0.4, "data": true},
+			{"draw": "spark", "count": [14, 22], "life": [160, 460], "size": [0.6, 0.2], "speed_l": [2.5, 8.0], "cone": 360, "lift": 0.8, "drag": 2.4, "stretch": 0.035, "bright": 7.0, "data": true},
+			{"draw": "glint", "count": [14, 22], "life": [500, 1500], "size": [1.8, 1.3], "speed_l": [0.8, 3.6], "cone": 360, "lift": 0.8, "drag": 1.4, "bright": 7.0, "colour": "#DCE8FF", "scatter": 0.1}
+		],
+		"husk_bleeds": [
+			{"draw": "fluid", "timed": true, "life": [500, 700], "size_l": 0.20, "speed_l": [0.0, 0.34], "cone": 50, "lift": 0.3, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "spark", "count": [12, 18], "over": 120, "life": [200, 560], "size": [0.6, 0.2], "speed_l": [0.8, 2.8], "cone": 44, "lift": 0.4, "drag": 1.6, "stretch": 0.04, "bright": 7.0, "data": true, "ride": true},
+			{"draw": "glint", "count": [9, 14], "over": 160, "life": [600, 1700], "size": [2.0, 1.5], "speed_l": [0.3, 1.6], "cone": 60, "lift": 0.5, "drag": 1.2, "bright": 8.0, "colour": "#DCE8FF", "ride": true}
+		],
+		"husk": [
+			{"draw": "flash", "life": 60, "size_l": [0.34, 0.46], "bright": 20.0, "data": true, "ride": true},
+			{"draw": "splash", "timed": true, "life": 1000, "size_l": 1.45, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "light", "timed": true, "life": 200, "rise": 5, "hold": 40, "size_l": [3.0, 0.0], "bright": 0.80, "data": true, "ride": true},
+			{"draw": "spark", "timed": true, "count": [80, 120], "life": [280, 900], "size": [0.85, 0.25], "speed_l": [2.0, 6.5], "cone": 360, "lift": 0.8, "drag": 1.4, "stretch": 0.04, "bright": 9.0, "data": true, "scatter": 0.15, "ride": true},
+			{"draw": "glint", "timed": true, "count": [110, 150], "over": 60, "life": [700, 2000], "size": [2.6, 1.8], "speed_l": [0.5, 3.2], "cone": 360, "lift": 0.8, "drag": 1.3, "bright": 9.0, "colour": "#DCE8FF", "scatter": 0.2, "ride": true},
+			{"draw": "chip", "count": [30, 46], "life": [5000, 9000], "size": [1.1, 1.1], "scatter": 0.3, "speed_l": [0.4, 2.2], "cone": 360, "lift": 0.5, "drag": 0.5, "colour": "#5A4A50", "ride": true},
+			{"draw": "pieces", "speed_l": 3.4, "bright": 1.0, "data": true, "alpha": -1.0}
+		],
+		"shell": [
+			{"draw": "flash", "life": 50, "size_l": [0.50, 0.65], "bright": 16.0, "colour": "#FFF3D6", "ride": true},
+			{"draw": "blast", "life": 280, "size_l": 0.85, "arms": 3, "alpha": -1.0, "ride": true},
+			{"draw": "spark", "count": [16, 24], "life": [140, 420], "size": [0.62, 0.2], "speed": [90.0, 330.0], "cone": 360, "lift": 0.8, "drag": 2.6, "stretch": 0.05, "bright": 8.0, "colour": "#FFC060", "ride": true},
+			{"draw": "light", "life": 90, "rise": 5, "hold": 20, "size": [60.0, 0.0], "bright": 0.30, "colour": "#FFC078", "ride": true}
+		],
+		"hatch": [
+			{"draw": "flash", "life": 50, "size_l": [0.07, 0.10], "bright": 16.0, "colour": "#FFF3D6", "ride": true},
+			{"draw": "spout", "timed": true, "life": [420, 560], "size_l": 0.72, "cone": 40, "lift": 0.45, "alpha": -1.0, "ride": true},
+			{"draw": "light", "timed": true, "life": 200, "rise": 10, "hold": 120, "size_l": [1.0, 0.0], "bright": 0.42, "colour": "#FFC078", "ride": true},
+			{"draw": "spark", "timed": true, "count": [18, 26], "over": 160, "life": [240, 620], "size": [0.55, 0.2], "speed_l": [1.2, 4.0], "cone": 44, "lift": 0.4, "drag": 1.6, "stretch": 0.04, "bright": 7.0, "colour": "#FFD080", "ride": true},
+			{"draw": "streamer", "count": [1, 2], "life": [320, 620], "speed_l": [1.2, 2.4], "size": [1.5, 1.0], "cone": 80, "lift": 0.4, "alpha": 0.0, "then": "shell", "ride": true}
+		],
+		"magazine": [
+			{"draw": "flash", "life": 60, "size_l": [0.34, 0.46], "bright": 24.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "timed": true, "life": 520, "size_l": 0.80, "arms": 6, "alpha": -1.0, "colour": "#FFF0D8", "ride": true},
+			{"draw": "spout", "timed": true, "count": [2, 2], "life": [640, 760], "size_l": 1.70, "scatter": 0.05, "cone": 26, "lift": 0.35, "alpha": -1.0},
+			{"draw": "spout", "timed": true, "start": 40, "count": [5, 7], "over": 300, "life": [380, 560], "size_l": 0.95, "scatter": 0.42, "cone": 50, "lift": 0.5, "alpha": -1.0},
+			{"draw": "light", "timed": true, "life": 130, "rise": 5, "hold": 40, "size_l": [3.0, 0.0], "bright": 0.85, "colour": "#FFE6C0", "ride": true},
+			{"draw": "spark", "timed": true, "count": [90, 130], "life": [320, 1000], "size": [0.65, 0.2], "speed_l": [2.0, 6.5], "cone": 360, "lift": 0.8, "drag": 1.4, "stretch": 0.04, "bright": 7.0, "colour": "#FFD080", "scatter": 0.2, "ride": true},
+			{"draw": "streamer", "timed": true, "count": [10, 13], "over": 60, "life": [160, 420], "speed_l": [1.3, 2.6], "size": [2.4, 1.0], "scatter": 0.15, "cone": 360, "lift": 0.4, "alpha": 0.0, "then": "shell", "ride": true},
+			{"draw": "streamer", "timed": true, "start": 120, "count": [15, 19], "over": 560, "life": [180, 460], "speed_l": [1.0, 2.2], "size": [2.2, 1.0], "scatter": 0.3, "cone": 360, "lift": 0.4, "alpha": 0.0, "then": "shell", "ride": true},
+			{"draw": "chip", "count": [30, 46], "life": [5000, 9000], "size": [1.1, 1.1], "scatter": 0.3, "speed_l": [0.4, 2.2], "cone": 360, "lift": 0.5, "drag": 0.5, "colour": "#7C746A", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "count": [2, 2], "speed_l": 4.0, "alpha": 0.0, "colour": "#FF9E59"}
+		],
+		"magazine_small": [
+			{"draw": "flash", "life": 60, "size_l": [0.34, 0.46], "bright": 24.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "timed": true, "life": 520, "size_l": 0.90, "arms": 6, "alpha": -1.0, "colour": "#FFF0D8", "ride": true},
+			{"draw": "spout", "timed": true, "count": [2, 3], "life": [560, 700], "size_l": 1.9, "scatter": 0.05, "cone": 50, "lift": 0.35, "alpha": -1.0},
+			{"draw": "light", "timed": true, "life": 130, "rise": 5, "hold": 40, "size": [16.0, 0.0], "size_l": [3.0, 0.0], "bright": 0.6, "colour": "#FFE6C0", "ride": true},
+			{"draw": "spark", "count": [40, 60], "life": [240, 700], "size": [0.6, 0.2], "speed_l": [3.0, 9.0], "cone": 360, "lift": 0.8, "drag": 2.0, "stretch": 0.04, "bright": 7.0, "colour": "#FFD080", "ride": true},
+			{"draw": "streamer", "count": [5, 7], "over": 120, "life": [140, 420], "speed_l": [2.4, 5.0], "size": [1.3, 1.0], "cone": 360, "lift": 0.4, "alpha": 0.0, "then": "shell", "ride": true},
+			{"draw": "chip", "count": [12, 20], "life": [3500, 8000], "size": [0.9, 0.9], "speed_l": [0.6, 4.0], "cone": 360, "lift": 0.5, "drag": 0.6, "colour": "#7C746A", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "count": [2, 2], "speed_l": 3.0, "alpha": 0.0, "colour": "#FF9E59"}
+		],
+		"magazine_burst": [
+			{"draw": "flash", "life": 45, "size_l": [0.24, 0.32], "bright": 18.0, "colour": "#FFFBEA"},
+			{"draw": "blast", "life": 380, "size_l": 0.62, "arms": 5, "alpha": -1.0, "colour": "#FFF0D8"},
+			{"draw": "spout", "count": [2, 3], "life": [320, 440], "size_l": 1.3, "cone": 360, "lift": 0.3, "alpha": -1.0},
+			{"draw": "streamer", "count": [5, 7], "life": [160, 340], "speed_l": [2.0, 4.0], "size": [1.3, 1.0], "cone": 360, "lift": 0.4, "alpha": 0.0, "then": "shell"},
+			{"draw": "light", "life": 160, "rise": 5, "hold": 50, "size_l": [1.8, 0.0], "bright": 0.4, "colour": "#FFC078"}
+		],
+		"pulse": [
+			{"draw": "pulse", "life": [1150, 1300], "size_l": 1.15, "data": true},
+			{"draw": "light", "gas": true, "life": 520, "rise": 60, "hold": 60, "size_l": [1.5, 0.0], "bright": 0.13, "data": true},
+			{"draw": "light", "life": 160, "rise": 5, "hold": 30, "size_l": [1.3, 0.0], "bright": 0.30, "colour": "#FFC8D8"}
+		],
+		"pulse_cook": [
+			{"draw": "pulse", "life": [450, 650], "size": 5.0, "size_l": 0.22, "data": true, "ride": true}
+		],
+		"pulse_ship": [
+			{"draw": "pulse", "timed": true, "life": 1300, "size_l": 1.3, "data": true, "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "life": 600, "rise": 60, "hold": 80, "size_l": [1.6, 0.0], "bright": 0.16, "data": true, "ride": true},
+			{"draw": "spark", "timed": true, "count": [14, 22], "life": [240, 800], "size": [0.5, 0.2], "speed_l": [0.8, 3.0], "cone": 360, "lift": 0.8, "drag": 1.6, "stretch": 0.04, "bright": 6.0, "colour": "#FFB0C0", "scatter": 0.2, "ride": true},
+			{"draw": "pieces", "data": true, "alpha": 0.0}
+		],
+		"collapse": [
+			{"draw": "collapse", "life": 430, "size_l": 1.5, "alpha": 0.0, "data": true},
+			{"draw": "light", "life": 80, "rise": 5, "hold": 15, "size_l": [2.2, 0.0], "bright": 0.5, "colour": "#E6F0FF"},
+			{"draw": "light", "start": 344, "life": 60, "rise": 12, "hold": 8, "size_l": [1.6, 0.0], "bright": 0.3, "colour": "#9A5CFF"},
+			{"draw": "spark", "count": [16, 24], "back": 0.40, "life": 361, "size": [0.36, 0.20], "speed_l": [0.25, 1.1], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#CFE0FF"},
+			{"draw": "spark", "count": [10, 16], "life": [160, 420], "size": [0.36, 0.12], "speed_l": [2.5, 6.0], "cone": 360, "lift": 0.8, "drag": 1.6, "stretch": 0.035, "bright": 6.0, "colour": "#CFE0FF"}
+		],
+		"collapse_cook": [
+			{"draw": "collapse", "life": [340, 430], "size": 3.0, "size_l": 0.22, "alpha": 0.0, "data": true, "ride": true}
+		],
+		"collapse_ship": [
+			{"draw": "collapse", "timed": true, "life": 560, "size_l": 1.5, "alpha": 0.0, "data": true, "ride": true, "swallows": true},
+			{"draw": "light", "timed": true, "life": 130, "rise": 5, "hold": 30, "size_l": [3.0, 0.0], "bright": 0.7, "colour": "#E6F0FF", "ride": true},
+			{"draw": "spark", "timed": true, "count": [90, 130], "back": 0.40, "life": 470, "size": [0.55, 0.30], "speed_l": [0.25, 1.15], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#CFE0FF", "ride": true},
+			{"draw": "pieces", "timed": true, "back": 0.40, "life": 470, "speed_l": 0.5, "alpha": -1.0, "colour": "#9A5CFF"}
+		],
+		"bubble": [
+			{"draw": "bubble", "life": 820, "size_l": 1.5, "data": true},
+			{"draw": "light", "start": 345, "life": 170, "rise": 25, "hold": 20, "size_l": [2.0, 0.0], "bright": 0.42, "data": true},
+			{"draw": "spark", "start": 377, "count": [8, 12], "life": [160, 420], "size": [0.35, 0.12], "speed_l": [1.4, 4.0], "cone": 360, "lift": 0.8, "drag": 2.2, "stretch": 0.04, "bright": 5.0, "colour": "#D8C4FF"}
+		],
+		"bubble_cook": [
+			{"draw": "bubble", "life": [420, 560], "size": 3.0, "size_l": 0.20, "data": true, "ride": true}
+		],
+		"bubble_ship": [
+			{"draw": "bubble", "timed": true, "life": 1300, "size_l": 1.35, "data": true, "ride": true},
+			{"draw": "light", "timed": true, "start": 575, "life": 260, "rise": 30, "hold": 40, "size_l": [1.8, 0.0], "bright": 0.42, "data": true, "ride": true},
+			{"draw": "spark", "timed": true, "start": 598, "count": [14, 22], "life": [240, 800], "size": [0.5, 0.2], "speed_l": [0.8, 3.0], "cone": 360, "lift": 0.8, "drag": 1.6, "stretch": 0.04, "bright": 6.0, "colour": "#D8C4FF", "scatter": 0.1, "ride": true},
+			{"draw": "pieces", "data": true, "alpha": 0.0}
+		],
+		"breach_burst": [
+			{"draw": "breach", "life": 520, "size_l": 1.3, "alpha": 1.0, "data": true},
+			{"draw": "light", "life": 110, "rise": 5, "hold": 20, "size_l": [2.4, 0.0], "bright": 0.7, "colour": "#FFF2E0"},
+			{"draw": "spark", "count": [30, 44], "back": 0.42, "life": 437, "size": [0.45, 0.25], "speed_l": [0.25, 1.0], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#CFE0FF"}
+		],
+		"cloud_burst": [
+			{"draw": "cloud", "life": 1100, "size_l": 1.0, "alpha": 1.0, "data": true},
+			{"draw": "light", "gas": true, "life": 420, "rise": 30, "hold": 60, "size_l": [1.4, 0.0], "bright": 0.20, "data": true}
+		],
+		"smoulder_burst": [
+			{"draw": "flash", "life": 45, "size_l": [0.20, 0.26], "bright": 16.0, "colour": "#FFFBEA"},
+			{"draw": "blast", "life": [900, 1250], "size_l": 0.85, "arms": 5, "alpha": 1.0},
+			{"draw": "light", "gas": true, "life": 200, "rise": 6, "hold": 50, "size": [8.0, 0.0], "size_l": [0.85, 0.0], "bright": 0.24, "colour": "#FFA04E"},
+			{"draw": "light", "life": 200, "rise": 6, "hold": 50, "size": [14.0, 0.0], "size_l": [1.7, 0.0], "bright": 0.34, "colour": "#FFB066"},
+			{"draw": "spark", "count": [8, 14], "life": [180, 520], "size": [0.5, 0.18], "speed_l": [2.5, 9.0], "cone": 360, "lift": 0.8, "drag": 2.6, "stretch": 0.035, "bright": 6.0, "colour": "#FFB45E"},
+			{"draw": "ember", "count": [5, 9], "life": [600, 1500], "size": [0.9, 0.4], "speed_l": [0.6, 2.4], "cone": 360, "lift": 0.6, "drag": 1.4, "bright": 3.0, "colour": "#FF7A30"},
+			{"draw": "chip", "count": [3, 6], "life": [1500, 3500], "size": [0.8, 0.8], "speed_l": [0.4, 1.6], "cone": 360, "lift": 0.5, "drag": 0.4, "colour": "#6F6A60", "bright": 1.0}
+		],
+		"smoulder_cook": [
+			{"draw": "flash", "life": 45, "size": [2.0, 3.0], "size_l": [0.03, 0.04], "bright": 14.0, "colour": "#FFF3D6", "ride": true},
+			{"draw": "blast", "life": [900, 1300], "size": 4.0, "size_l": 0.15, "arms": 2, "alpha": 1.0, "ride": true},
+			{"draw": "light", "life": 150, "rise": 8, "hold": 50, "size": [26.0, 0.0], "size_l": [0.9, 0.0], "bright": 0.32, "colour": "#FF9A4A", "ride": true},
+			{"draw": "spark", "count": [5, 10], "life": [150, 460], "size": [0.43, 0.18], "speed": [70.0, 260.0], "cone": 360, "lift": 0.9, "drag": 2.4, "stretch": 0.035, "bright": 6.0, "colour": "#FFB45E", "ride": true}
+		],
+		"smoulder_small": [
+			{"draw": "flash", "life": 60, "size_l": [0.30, 0.42], "bright": 22.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "life": [1500, 1900], "size_l": 1.05, "arms": 5, "alpha": 1.0, "ride": true},
+			{"draw": "blast", "start": 110, "over": 160, "count": [2, 3], "life": [900, 1300], "size_l": 0.52, "scatter": 0.34, "speed_l": [0.6, 1.3], "arms": 3, "alpha": 1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 420, "rise": 25, "hold": 110, "size": [16.0, 0.0], "size_l": [1.5, 0.0], "bright": 0.32, "colour": "#FFA860", "ride": true},
+			{"draw": "light", "gas": true, "start": 260, "life": 900, "rise": 280, "hold": 160, "size": [20.0, 0.0], "size_l": [1.7, 0.0], "bright": 0.24, "colour": "#FF9040", "ride": true},
+			{"draw": "flare", "start": 60, "life": 340, "size_l": [2.0, 3.0], "bright": 3.0, "colour": "#FFC070", "ride": true},
+			{"draw": "spark", "count": [16, 24], "life": [250, 800], "size": [0.56, 0.21], "speed": [110.0, 470.0], "cone": 360, "lift": 0.9, "drag": 2.0, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "ride": true},
+			{"draw": "ember", "count": [14, 22], "life": [900, 2600], "size": [0.62, 0.31], "speed": [20.0, 130.0], "cone": 360, "lift": 0.8, "drag": 0.9, "bright": 3.0, "colour": "#FF7A30", "ride": true},
+			{"draw": "chip", "count": [12, 20], "life": [3500, 9000], "size": [0.9, 0.9], "speed": [12.0, 90.0], "cone": 360, "lift": 0.7, "drag": 0.3, "colour": "#77736C", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "colour": "#FF9E59"}
+		],
+		"smoulder_large": [
+			{"draw": "flash", "life": 60, "size_l": [0.16, 0.22], "bright": 22.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "over": 620, "count": [5, 6], "life": [1300, 2000], "size_l": 0.34, "scatter": 0.42, "speed_l": [0.10, 0.35], "arms": 3, "alpha": 1.0, "ride": true},
+			{"draw": "blast", "start": 420, "life": [2400, 2800], "size_l": 0.78, "arms": 6, "alpha": 1.0, "ride": true},
+			{"draw": "blast", "start": 900, "over": 700, "count": [3, 4], "life": [1100, 1700], "size_l": 0.26, "scatter": 0.46, "speed_l": [0.15, 0.4], "arms": 2, "alpha": 1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 500, "rise": 40, "hold": 160, "size_l": [1.5, 0.0], "bright": 0.42, "colour": "#FFB878", "ride": true},
+			{"draw": "light", "gas": true, "start": 400, "life": 1300, "rise": 480, "hold": 190, "size_l": [2.4, 0.0], "bright": 0.50, "colour": "#FFA050", "ride": true},
+			{"draw": "flare", "start": 430, "life": 420, "size_l": [1.0, 1.5], "bright": 3.4, "colour": "#FFC070", "ride": true},
+			{"draw": "ring", "start": 700, "life": [950, 1150], "size_l": 1.9, "colour": "#FF8A34", "ride": true},
+			{"draw": "spark", "count": [30, 42], "life": [300, 1200], "size": [0.68, 0.24], "speed": [110.0, 620.0], "cone": 360, "lift": 0.9, "drag": 1.8, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "scatter": 0.3, "ride": true},
+			{"draw": "spark", "start": 430, "count": [24, 36], "life": [300, 1300], "size": [0.74, 0.24], "speed": [120.0, 700.0], "cone": 360, "lift": 0.9, "drag": 1.8, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "scatter": 0.2, "ride": true},
+			{"draw": "ember", "count": [40, 60], "life": [1400, 4600], "size": [0.74, 0.37], "speed": [15.0, 170.0], "cone": 360, "lift": 0.8, "drag": 0.7, "bright": 3.0, "colour": "#FF7A30", "scatter": 0.4, "ride": true},
+			{"draw": "chip", "count": [40, 60], "life": [6000, 16000], "size": [1.1, 1.1], "speed": [8.0, 120.0], "cone": 360, "lift": 0.7, "drag": 0.22, "colour": "#77736C", "bright": 1.0, "scatter": 0.4, "ride": true},
+			{"draw": "streamer", "start": 440, "count": [4, 7], "life": [1100, 1800], "speed_l": [0.8, 1.5], "size": [2.0, 1.0], "ride": true},
+			{"draw": "pieces", "colour": "#FF9E59"}
+		],
+		"burnout_burst": [
+			{"draw": "flash", "life": 45, "size_l": [0.20, 0.26], "bright": 16.0, "colour": "#FFFBEA"},
+			{"draw": "spout", "count": [2, 3], "life": [700, 1000], "size_l": 1.3, "cone": 360, "lift": 0.3, "alpha": 1.0},
+			{"draw": "light", "life": 260, "rise": 10, "hold": 90, "size_l": [1.6, 0.0], "bright": 0.32, "colour": "#FFC078"}
+		],
+		"spill_burst": [
+			{"draw": "fluid", "life": [900, 1200], "size_l": 0.9, "alpha": 1.0, "data": true},
+			{"draw": "glint", "count": [14, 22], "over": 300, "life": [700, 2200], "size": [1.8, 1.3], "speed_l": [0.2, 1.1], "cone": 360, "lift": 0.8, "drag": 0.9, "bright": 7.0, "colour": "#DCE8FF", "scatter": 0.2}
+		],
+		"spill_bleeds": [
+			{"draw": "fluid", "timed": true, "life": [900, 1300], "size_l": 0.20, "speed_l": [0.0, 0.14], "cone": 50, "lift": 0.3, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "glint", "count": [7, 11], "over": 400, "life": [900, 2400], "size": [2.0, 1.5], "speed_l": [0.05, 0.42], "cone": 80, "lift": 0.5, "drag": 0.7, "bright": 8.0, "colour": "#DCE8FF", "ride": true},
+			{"draw": "vapour", "count": [2, 3], "life": [700, 1500], "size_l": [0.02, 0.12], "speed_l": [0.10, 0.30], "cone": 60, "lift": 0.4, "drag": 1.4, "alpha": 0.30, "bright": 0.0, "colour": "#CDBFD2", "ride": true}
+		],
+		"spill_small": [
+			{"draw": "fluid", "life": [1500, 1900], "size_l": 1.15, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "light", "gas": true, "life": 700, "rise": 120, "hold": 120, "size": [12.0, 0.0], "size_l": [1.0, 0.0], "bright": 0.14, "data": true, "ride": true},
+			{"draw": "glint", "count": [26, 38], "over": 500, "life": [1200, 3600], "size": [2.0, 1.5], "speed_l": [0.10, 0.95], "cone": 360, "lift": 0.8, "drag": 0.7, "bright": 8.0, "colour": "#DCE8FF", "scatter": 0.25, "ride": true},
+			{"draw": "vapour", "count": [3, 5], "life": [900, 1900], "size_l": [0.14, 0.55], "speed_l": [0.05, 0.30], "cone": 360, "lift": 0.4, "drag": 1.2, "alpha": 0.26, "bright": 0.0, "colour": "#CDBFD2", "scatter": 0.2, "ride": true},
+			{"draw": "pieces", "speed_l": 0.7, "bright": 1.0, "data": true, "alpha": -1.0}
+		],
+		"spill_large": [
+			{"draw": "fluid", "timed": true, "life": 2600, "size_l": 1.05, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "life": 1100, "rise": 240, "hold": 200, "size_l": [1.3, 0.0], "bright": 0.12, "data": true, "ride": true},
+			{"draw": "glint", "timed": true, "count": [150, 190], "over": 1500, "life": [1600, 4200], "size": [2.7, 1.9], "speed_l": [0.03, 0.42], "cone": 360, "lift": 0.8, "drag": 0.5, "bright": 9.0, "colour": "#DCE8FF", "scatter": 0.42, "ride": true},
+			{"draw": "vapour", "timed": true, "count": [7, 10], "over": 500, "life": [1200, 2400], "size_l": [0.10, 0.42], "speed_l": [0.02, 0.16], "cone": 360, "lift": 0.4, "drag": 0.9, "alpha": 0.24, "bright": 0.0, "colour": "#CDBFD2", "scatter": 0.35, "ride": true},
+			{"draw": "pieces", "speed_l": 0.55, "bright": 1.0, "data": true, "alpha": -1.0}
+		],
+		"burnout_hatch": [
+			{"draw": "flash", "life": 50, "size_l": [0.05, 0.07], "bright": 16.0, "colour": "#FFF3D6", "ride": true},
+			{"draw": "spout", "timed": true, "life": [1150, 1500], "size_l": 0.62, "cone": 40, "lift": 0.45, "alpha": 1.0, "ride": true},
+			{"draw": "light", "timed": true, "life": 500, "rise": 40, "hold": 260, "size_l": [1.0, 0.0], "bright": 0.42, "colour": "#FFC078", "ride": true},
+			{"draw": "spark", "timed": true, "count": [10, 16], "over": 300, "life": [260, 700], "size": [0.5, 0.2], "speed_l": [0.8, 2.6], "cone": 36, "lift": 0.4, "drag": 1.6, "stretch": 0.035, "bright": 7.0, "colour": "#FFD080", "ride": true},
+			{"draw": "streamer", "count": [1, 1], "life": [500, 1100], "speed_l": [0.7, 1.5], "size": [1.3, 1.0], "cone": 70, "lift": 0.4, "then": "smoulder_cook", "ride": true}
+		],
+		"burnout_small": [
+			{"draw": "flash", "life": 60, "size_l": [0.34, 0.46], "bright": 24.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "spout", "count": [2, 3], "over": 90, "life": [1100, 1600], "size_l": 1.75, "scatter": 0.10, "cone": 360, "lift": 0.35, "alpha": 1.0},
+			{"draw": "blast", "life": [900, 1200], "size_l": 0.62, "arms": 0, "colour": "#FFE9C8", "alpha": 1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 420, "rise": 25, "hold": 110, "size": [16.0, 0.0], "size_l": [1.5, 0.0], "bright": 0.34, "colour": "#FFC890", "ride": true},
+			{"draw": "spark", "count": [16, 24], "life": [240, 700], "size": [0.55, 0.2], "speed_l": [2.0, 7.0], "cone": 360, "lift": 0.8, "drag": 2.0, "stretch": 0.035, "bright": 7.0, "colour": "#FFD080", "ride": true},
+			{"draw": "streamer", "count": [3, 5], "life": [450, 1000], "speed_l": [1.4, 3.2], "size": [1.2, 1.0], "cone": 360, "lift": 0.4, "then": "smoulder_cook", "ride": true},
+			{"draw": "pieces", "count": [2, 2], "colour": "#FF9E59"}
+		],
+		"burnout_large": [
+			{"draw": "flash", "life": 70, "size_l": [0.20, 0.30], "bright": 24.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "spout", "timed": true, "count": [2, 2], "over": 60, "life": [2500, 2900], "size_l": 1.45, "scatter": 0.05, "cone": 26, "lift": 0.35, "alpha": 1.0},
+			{"draw": "spout", "timed": true, "start": 160, "count": [5, 7], "over": 700, "life": [1250, 1800], "size_l": 0.70, "scatter": 0.42, "cone": 40, "lift": 0.5, "alpha": 1.0},
+			{"draw": "blast", "timed": true, "life": [1300, 1500], "size_l": 0.46, "arms": 0, "colour": "#FFE9C8", "alpha": 1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 500, "rise": 40, "hold": 160, "size_l": [1.7, 0.0], "bright": 0.44, "colour": "#FFD8A8", "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "start": 240, "life": 900, "rise": 300, "hold": 300, "size_l": [2.0, 0.0], "bright": 0.34, "colour": "#FFB060", "ride": true},
+			{"draw": "spark", "timed": true, "count": [26, 38], "life": [300, 1000], "size": [0.6, 0.2], "speed_l": [0.9, 3.4], "cone": 360, "lift": 0.8, "drag": 1.4, "stretch": 0.04, "bright": 7.0, "colour": "#FFD080", "scatter": 0.2, "ride": true},
+			{"draw": "streamer", "count": [9, 13], "over": 900, "life": [900, 2300], "speed_l": [0.45, 1.5], "size": [1.7, 1.0], "scatter": 0.3, "cone": 360, "lift": 0.4, "then": "smoulder_cook", "ride": true},
+			{"draw": "chip", "count": [22, 32], "life": [5000, 9000], "size": [1.1, 1.1], "scatter": 0.3, "speed_l": [0.10, 0.75], "cone": 360, "lift": 0.5, "drag": 0.25, "colour": "#7C746A", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "count": [2, 2], "colour": "#FF9E59"}
+		],
+		"fold": [
+			{"draw": "fold", "timed": true, "life": 960, "then": "fold_eye"}
+		],
+		"fold_eye": [
+			{"draw": "eye", "timed": true, "life": 690, "size_l": 0.62, "data": true, "ride": true},
+			{"draw": "light", "timed": true, "life": 260, "rise": 20, "hold": 380, "size_l": [2.4, 0.0], "lift": 0.35, "bright": 0.42, "data": true, "ride": true}
+		],
+		"plasma": [
+			{"draw": "tongue", "count": [6, 8], "over": 60, "life": [300, 460], "size_l": [1.25, 0.25], "lift": 0.45, "data": true, "ride": true},
+			{"draw": "glare", "life": 130, "size_l": 0.95, "data": true, "ride": true},
+			{"draw": "light", "timed": true, "life": 130, "rise": 5, "hold": 50, "size_l": [3.0, 0.0], "bright": 0.85, "colour": "#E2B4FF", "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "life": 420, "rise": 30, "hold": 130, "size_l": [1.9, 0.0], "bright": 0.26, "data": true, "ride": true},
+			{"draw": "spark", "timed": true, "count": [60, 84], "life": [260, 900], "size": [0.62, 0.22], "speed_l": [0.9, 4.2], "cone": 360, "lift": 0.8, "drag": 1.5, "stretch": 0.028, "bright": 7.0, "data": true, "scatter": 0.25, "ride": true},
+			{"draw": "chip", "count": [44, 64], "life": [5000, 14000], "size": [1.0, 1.0], "speed": [30.0, 260.0], "cone": 360, "lift": 0.7, "drag": 0.4, "colour": "#8C848A", "bright": 0.0, "scatter": 0.4, "ride": true},
+			{"draw": "pieces", "speed_l": 2.0, "alpha": -1.0, "bright": 6.0, "data": true}
+		],
+		"plasma_crack": [
+			{"draw": "flash", "life": 60, "size": [1.6, 2.4], "size_l": [0.02, 0.03], "bright": 12.0, "colour": "#F0D8FF", "ride": true},
+			{"draw": "light", "life": 160, "rise": 8, "hold": 60, "size": [24.0, 0.0], "size_l": [0.8, 0.0], "bright": 0.34, "data": true, "ride": true},
+			{"draw": "spark", "count": [6, 11], "life": [160, 480], "size": [0.40, 0.16], "speed": [80.0, 320.0], "cone": 80, "lift": 0.8, "drag": 2.0, "stretch": 0.035, "bright": 6.0, "data": true, "ride": true},
+			{"draw": "chip", "count": [2, 5], "life": [2500, 6000], "size": [0.8, 0.8], "speed": [24.0, 120.0], "cone": 120, "lift": 0.6, "drag": 0.4, "colour": "#8C848A", "bright": 0.0, "ride": true}
+		],
+		"plasma_burst": [
+			{"draw": "tongue", "count": [5, 7], "over": 40, "life": [280, 420], "size_l": [1.0, 0.25], "lift": 0.45, "data": true, "ride": true},
+			{"draw": "glare", "life": 130, "size_l": 0.75, "data": true, "ride": true},
+			{"draw": "light", "life": 420, "rise": 10, "hold": 90, "size_l": [2.6, 0.0], "bright": 0.5, "data": true, "ride": true},
+			{"draw": "spark", "count": [24, 36], "life": [200, 600], "size": [0.5, 0.2], "speed_l": [1.0, 4.0], "cone": 360, "lift": 0.8, "drag": 1.6, "stretch": 0.04, "bright": 6.0, "data": true, "ride": true}
+		],
+		"breach_vent": [
+			{"draw": "spark", "count": [1, 3], "life": [200, 520], "size": [0.40, 0.16], "speed": [70.0, 260.0], "cone": 30, "lift": 0.4, "drag": 1.4, "stretch": 0.03, "bright": 5.0, "data": true, "ride": true}
+		],
+		"breach": [
+			{"draw": "breach", "timed": true, "life": 560, "size_l": 1.5, "alpha": 1.0, "data": true, "ride": true, "swallows": true},
+			{"draw": "blast", "timed": true, "life": 330, "back": 0.45, "size_l": 0.95, "arms": 6, "alpha": 0.0, "ride": true},
+			{"draw": "flash", "life": 60, "size_l": [0.30, 0.42], "bright": 18.0, "colour": "#FFF6E6", "ride": true},
+			{"draw": "light", "timed": true, "life": 130, "rise": 5, "hold": 30, "size_l": [3.0, 0.0], "bright": 0.85, "colour": "#FFF2E0", "ride": true},
+			{"draw": "light", "timed": true, "start": 448, "life": 90, "rise": 14, "hold": 10, "size_l": [2.0, 0.0], "bright": 0.45, "data": true, "ride": true},
+			{"draw": "spark", "timed": true, "count": [110, 150], "back": 0.36, "life": 470, "size": [0.55, 0.30], "speed_l": [0.25, 1.15], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#CFE0FF", "ride": true},
+			{"draw": "spark", "timed": true, "count": [40, 60], "back": 0.42, "life": 470, "size": [0.60, 0.30], "speed_l": [0.15, 0.80], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#FFB45E", "ride": true},
+			{"draw": "spark", "timed": true, "count": [70, 100], "back": 0.46, "life": 470, "size": [0.6, 0.3], "speed_l": [0.7, 1.35], "cone": 360, "lift": 0.8, "stretch": 0.05, "bright": 7.0, "colour": "#FFB45E", "ride": true},
+			{"draw": "chip", "timed": true, "count": [30, 46], "back": 0.40, "life": 470, "size": [1.0, 1.0], "speed_l": [0.15, 0.85], "cone": 360, "lift": 0.7, "colour": "#77736C", "bright": 1.0, "ride": true},
+			{"draw": "chip", "timed": true, "count": [26, 40], "back": 0.46, "life": 470, "size": [1.0, 1.0], "speed_l": [0.5, 1.2], "cone": 360, "lift": 0.7, "colour": "#77736C", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "timed": true, "back": 0.40, "life": 470, "speed_l": 0.5, "alpha": -1.0, "colour": "#FF9A4A"}
+		],
+		"cloud": [
+			{"draw": "cloud", "life": 2700, "timed": true, "size_l": 1.2, "alpha": 1.0, "data": true, "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "life": 700, "rise": 60, "hold": 160, "size_l": [2.0, 0.0], "bright": 0.26, "data": true, "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "start": 300, "life": 1500, "rise": 300, "hold": 300, "size_l": [1.6, 0.0], "bright": 0.18, "data": true, "ride": true},
+			{"draw": "spark", "count": [18, 28], "timed": true, "life": [260, 900], "size": [0.6, 0.2], "speed_l": [1.2, 4.2], "cone": 360, "lift": 0.9, "drag": 1.2, "stretch": 0.04, "bright": 6.0, "colour": "#BFD0FF", "scatter": 0.2, "ride": true},
+			{"draw": "ember", "count": [36, 54], "timed": true, "life": [1200, 3400], "size": [0.62, 0.3], "speed_l": [0.15, 0.95], "cone": 360, "lift": 0.8, "drag": 0.5, "bright": 2.6, "data": true, "scatter": 0.3, "ride": true},
+			{"draw": "chip", "count": [34, 52], "life": [6000, 16000], "size": [1.0, 1.0], "speed": [10.0, 130.0], "cone": 360, "lift": 0.7, "drag": 0.22, "colour": "#77736C", "bright": 1.0, "scatter": 0.35, "ride": true},
+			{"draw": "pieces", "data": true, "alpha": 0.0}
+		],
+		"muzzle": [
+			{"draw": "jet", "cone": 5, "life": 45, "size_l": [0.07, 0.10], "speed_l": [14.0, 19.0], "stretch": -0.05, "bright": 7.0, "data": true, "ride": true},
+			{"draw": "flash", "life": 34, "size_l": [0.13, 0.17], "bright": 12.0, "data": true, "ride": true},
+			{"draw": "light", "life": 60, "rise": 1, "hold": 25, "size": [8.0, 0.0], "size_l": [1.7, 0.0], "bright": 0.32, "data": true, "ride": true},
+			{"draw": "spark", "count": [2, 5], "life": [70, 190], "size": [0.22, 0.12], "speed": [60.0, 210.0], "cone": 44, "lift": 0.3, "drag": 3.0, "stretch": 0.025, "bright": 6.0, "data": true, "ride": true}
+		],
+		"launch": [
+			{"draw": "jet", "cone": 6, "life": 120, "size_l": [0.035, 0.10], "speed_l": [-3.2, -4.4], "stretch": -0.13, "bright": 5.0, "colour": "#FFB066", "ride": true},
+			{"draw": "light", "life": 160, "rise": 10, "hold": 60, "size": [30.0, 0.0], "bright": 0.26, "colour": "#FFB066", "ride": true},
+			{"draw": "puff", "count": [4, 6], "life": [500, 1100], "size_l": [0.05, 0.26], "speed": [-10.0, -34.0], "cone": 70, "lift": 0.3, "drag": 2.6, "alpha": 0.34, "bright": 0.6, "colour": "#8A8790", "ride": true}
+		],
+		"shield": [
+			{"draw": "light", "life": 70, "rise": 3, "hold": 30, "size": [34.0, 0.0], "size_l": [0.12, 0.0], "bright": 0.20, "data": true, "ride": true},
+			{"draw": "ember", "count": [2, 5], "life": [120, 300], "size": [0.8, 0.3], "speed": [30.0, 110.0], "cone": 130, "lift": 0.3, "drag": 3.5, "bright": 3.0, "data": true, "ride": true}
+		],
+		"splash": [
+			{"draw": "light", "life": 70, "rise": 3, "hold": 30, "size": [30.0, 0.0], "size_l": [0.2, 0.0], "bright": 0.20, "data": true, "ride": true},
+			{"draw": "spark", "count": [2, 5], "life": [90, 240], "size": [0.30, 0.12], "speed": [40.0, 150.0], "cone": 120, "lift": 0.4, "drag": 3.5, "stretch": 0.025, "bright": 4.0, "data": true, "ride": true}
+		],
+		"ping": [
+			{"draw": "light", "life": 60, "rise": 2, "hold": 25, "size": [26.0, 0.0], "size_l": [0.2, 0.0], "bright": 0.16, "colour": "#9FD4FF", "ride": true},
+			{"draw": "spark", "count": [1, 3], "life": [120, 300], "size": [0.28, 0.12], "speed": [90.0, 260.0], "cone": 40, "lift": 0.3, "drag": 2.0, "stretch": 0.03, "bright": 5.0, "colour": "#FFD9A0", "ride": true}
+		],
+		"crackle": [
+			{"draw": "light", "life": 500, "rise": 20, "hold": 200, "size": [30.0, 0.0], "size_l": [0.3, 0.0], "bright": 0.16, "data": true, "ride": true},
+			{"draw": "ember", "count": [2, 4], "life": [250, 700], "size": [0.40, 0.16], "speed": [12.0, 50.0], "cone": 200, "lift": 0.5, "drag": 2.0, "bright": 3.0, "data": true, "ride": true}
+		],
+		"sizzle": [
+			{"draw": "ember", "count": [2, 4], "life": [150, 500], "size": [0.34, 0.14], "speed": [30.0, 120.0], "cone": 90, "lift": 0.4, "drag": 2.6, "bright": 3.4, "data": true, "ride": true}
+		],
+		"burst": [
+			{"draw": "light", "life": 160, "rise": 5, "hold": 60, "size": [40.0, 0.0], "size_l": [0.5, 0.0], "bright": 0.30, "colour": "#FFB066", "ride": true},
+			{"draw": "spark", "count": [5, 10], "life": [160, 460], "size": [0.36, 0.14], "speed": [80.0, 260.0], "cone": 150, "lift": 0.6, "drag": 2.6, "stretch": 0.03, "bright": 5.0, "colour": "#FFC078", "ride": true}
+		],
+		"shreds": [
+			{"draw": "light", "life": 260, "rise": 10, "hold": 90, "size": [30.0, 0.0], "size_l": [1.1, 0.0], "bright": 0.30, "colour": "#9FD8FF", "ride": true},
+			{"draw": "ember", "count": [16, 26], "life": [350, 1100], "size": [0.55, 0.15], "speed_l": [0.4, 1.7], "cone": 360, "lift": 0.8, "scatter": 0.45, "drag": 1.8, "bright": 3.2, "colour": "#8FD0FF", "ride": true}
+		],
+		"melt": [
+			{"draw": "flash", "life": 40, "size": [1.4, 2.0], "bright": 9.0, "data": true, "ride": true},
+			{"draw": "light", "life": 80, "rise": 1, "hold": 35, "size": [28.0, 0.0], "size_l": [0.2, 0.0], "bright": 0.22, "data": true, "ride": true},
+			{"draw": "spark", "count": [4, 7], "life": [120, 340], "size": [0.32, 0.13], "speed": [70.0, 260.0], "cone": 70, "lift": 0.6, "drag": 2.8, "stretch": 0.03, "bright": 6.0, "colour": "#FFC07A", "burns": true, "ride": true},
+			{"draw": "ember", "count": [1, 3], "life": [300, 900], "size": [0.40, 0.18], "speed": [10.0, 50.0], "cone": 120, "lift": 0.5, "drag": 1.4, "bright": 3.0, "colour": "#FF8A40", "burns": true, "ride": true}
+		],
+		"punch": [
+			{"draw": "flash", "life": 34, "size": [1.2, 1.8], "bright": 14.0, "colour": "#FFF0D0", "burns": true, "ride": true},
+			{"draw": "light", "life": 70, "rise": 1, "hold": 30, "size": [30.0, 0.0], "size_l": [0.2, 0.0], "bright": 0.24, "colour": "#FF9A4A", "burns": true, "ride": true},
+			{"draw": "spark", "count": [5, 10], "life": [140, 420], "size": [0.34, 0.13], "speed": [120.0, 420.0], "cone": 38, "lift": 0.5, "drag": 2.2, "stretch": 0.035, "bright": 7.0, "colour": "#FFC27E", "burns": true, "ride": true},
+			{"draw": "chip", "count": [1, 3], "life": [1500, 3600], "size": [0.45, 0.45], "speed": [16.0, 80.0], "cone": 90, "lift": 0.5, "drag": 0.3, "colour": "#6F6A60", "bright": 1.0, "ride": true}
+		],
+		"cut": [
+			{"draw": "flash", "life": 60, "size": [0.9, 1.4], "bright": 9.0, "data": true, "ride": true},
+			{"draw": "spark", "count": [3, 6], "life": [180, 620], "size": [0.30, 0.12], "speed": [70.0, 330.0], "cone": 64, "lift": 0.7, "drag": 1.8, "stretch": 0.028, "bright": 7.0, "colour": "#FFE0B0", "burns": true, "ride": true},
+			{"draw": "ember", "count": [0, 1], "life": [500, 1300], "size": [0.38, 0.18], "speed": [8.0, 50.0], "cone": 160, "lift": 0.5, "drag": 1.0, "bright": 3.0, "colour": "#FF7A30", "burns": true, "ride": true}
+		],
+		"wound": [
+			{"draw": "light", "life": 160, "rise": 5, "hold": 60, "size": [40.0, 0.0], "size_l": [0.5, 0.0], "bright": 0.32, "colour": "#FF9A4A", "burns": true, "ride": true},
+			{"draw": "spark", "count": [10, 18], "life": [180, 620], "size": [0.40, 0.15], "speed": [90.0, 380.0], "cone": 120, "lift": 0.8, "drag": 2.2, "stretch": 0.033, "bright": 6.5, "colour": "#FFB45E", "burns": true, "ride": true},
+			{"draw": "ember", "count": [4, 8], "life": [600, 1800], "size": [0.55, 0.25], "speed": [12.0, 90.0], "cone": 180, "lift": 0.6, "drag": 1.2, "bright": 3.0, "colour": "#FF7A30", "burns": true, "ride": true},
+			{"draw": "chip", "count": [4, 8], "life": [1800, 5000], "size": [0.6, 0.6], "speed": [14.0, 90.0], "cone": 160, "lift": 0.6, "drag": 0.3, "colour": "#6F6A60", "bright": 1.0, "ride": true},
+			{"draw": "puff", "count": [1, 2], "start": 30, "life": [260, 460], "size": [1.0, 4.0], "speed": [40.0, 110.0], "cone": 90, "lift": 0.4, "drag": 1.6, "alpha": 0.45, "bright": 1.4, "colour": "#2C2828", "ride": true}
+		],
+		"pepper": [
+			{"draw": "spark", "count": [8, 14], "over": 220, "life": [90, 260], "size": [0.28, 0.12], "speed": [50.0, 200.0], "cone": 110, "lift": 0.8, "scatter": 0.22, "drag": 3.0, "stretch": 0.028, "bright": 6.0, "colour": "#FFD9A0", "burns": true, "ride": true},
+			{"draw": "chip", "count": [2, 4], "life": [1400, 3200], "size": [0.40, 0.40], "speed": [10.0, 60.0], "cone": 160, "lift": 0.6, "scatter": 0.2, "drag": 0.3, "colour": "#6F6A60", "bright": 1.0, "ride": true}
+		],
+		"tick": [
+			{"draw": "spark", "count": [1, 2], "life": [80, 180], "size": [0.24, 0.10], "speed": [60.0, 190.0], "cone": 60, "lift": 0.5, "drag": 3.0, "stretch": 0.025, "bright": 5.0, "colour": "#FFE0B0", "burns": true, "ride": true}
+		],
+		"blast": [
+			{"draw": "flash", "life": 45, "size_l": [0.20, 0.26], "bright": 16.0, "colour": "#FFFBEA"},
+			{"draw": "blast", "life": [340, 440], "size_l": 0.85, "arms": 5, "alpha": -1.0},
+			{"draw": "light", "gas": true, "life": 200, "rise": 6, "hold": 50, "size": [8.0, 0.0], "size_l": [0.85, 0.0], "bright": 0.24, "colour": "#FFA04E"},
+			{"draw": "light", "life": 200, "rise": 6, "hold": 50, "size": [14.0, 0.0], "size_l": [1.7, 0.0], "bright": 0.34, "colour": "#FFB066"},
+			{"draw": "spark", "count": [12, 18], "life": [180, 520], "size": [0.5, 0.18], "speed_l": [3.0, 11.0], "cone": 360, "lift": 0.8, "drag": 2.6, "stretch": 0.035, "bright": 6.0, "colour": "#FFB45E"},
+			{"draw": "chip", "count": [4, 8], "life": [1500, 3500], "size": [0.8, 0.8], "speed_l": [0.8, 3.0], "cone": 360, "lift": 0.5, "drag": 0.6, "colour": "#6F6A60", "bright": 1.0}
+		],
+		"flak": [
+			{"draw": "flash", "life": 40, "size_l": [0.11, 0.15], "bright": 14.0, "colour": "#FFFBEA"},
+			{"draw": "blast", "life": [320, 420], "size_l": 0.5, "arms": 0, "alpha": -1.0},
+			{"draw": "light", "gas": true, "life": 120, "rise": 3, "hold": 40, "size": [20.0, 0.0], "size_l": [2.4, 0.0], "bright": 0.36, "colour": "#FFC58A"},
+			{"draw": "spark", "count": [18, 26], "life": [160, 340], "size": [0.37, 0.15], "speed_l": [7.0, 11.0], "cone": 360, "lift": 0.35, "drag": 3.6, "stretch": 0.03, "bright": 7.0, "colour": "#FFD9A0"},
+			{"draw": "puff", "count": [5, 8], "start": 40, "life": [280, 460], "size_l": [0.04, 0.16], "scatter": 0.2, "speed_l": [1.2, 2.8], "cone": 360, "lift": 0.4, "drag": 2.4, "alpha": 0.4, "colour": "#2A2627"}
+		],
+		"cook": [
+			{"draw": "flash", "life": 45, "size": [2.0, 3.0], "size_l": [0.03, 0.04], "bright": 14.0, "colour": "#FFF3D6", "ride": true},
+			{"draw": "blast", "life": [320, 440], "size": 4.0, "size_l": 0.15, "arms": 3, "alpha": -1.0, "ride": true},
+			{"draw": "light", "life": 150, "rise": 8, "hold": 50, "size": [26.0, 0.0], "size_l": [0.9, 0.0], "bright": 0.32, "colour": "#FF9A4A", "ride": true},
+			{"draw": "spark", "count": [8, 14], "life": [150, 460], "size": [0.43, 0.18], "speed": [90.0, 340.0], "cone": 360, "lift": 0.9, "drag": 2.4, "stretch": 0.035, "bright": 6.0, "colour": "#FFB45E", "ride": true},
+			{"draw": "chip", "count": [1, 3], "life": [1500, 3500], "size": [0.7, 0.7], "speed": [40.0, 160.0], "cone": 360, "lift": 0.5, "drag": 0.5, "colour": "#77736C", "bright": 1.0, "ride": true}
+		],
+		"small_death": [
+			{"draw": "flash", "life": 60, "size_l": [0.38, 0.52], "bright": 22.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "life": [460, 560], "size_l": 1.40, "arms": 6, "alpha": -1.0, "ride": true},
+			{"draw": "blast", "start": 70, "over": 120, "count": [2, 3], "life": [300, 400], "size_l": 0.70, "scatter": 0.34, "speed_l": [1.4, 2.6], "arms": 4, "alpha": -1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 420, "rise": 12, "hold": 110, "size": [16.0, 0.0], "size_l": [1.7, 0.0], "bright": 0.36, "colour": "#FFB070", "ride": true},
+			{"draw": "spark", "count": [34, 48], "life": [250, 800], "size": [0.56, 0.21], "speed": [140.0, 620.0], "cone": 360, "lift": 0.9, "drag": 2.0, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "ride": true},
+			{"draw": "chip", "count": [16, 24], "life": [3500, 9000], "size": [0.9, 0.9], "speed": [30.0, 210.0], "cone": 360, "lift": 0.7, "drag": 0.5, "colour": "#77736C", "bright": 1.0, "ride": true},
+			{"draw": "pieces", "speed_l": 2.6, "alpha": 0.0, "colour": "#FF9E59"}
+		],
+		"big_death": [
+			{"draw": "flash", "life": 60, "size_l": [0.16, 0.22], "bright": 22.0, "colour": "#FFFBEA", "ride": true},
+			{"draw": "blast", "timed": true, "over": 260, "count": [5, 6], "life": [320, 440], "size_l": 0.36, "scatter": 0.42, "speed_l": [0.6, 1.2], "arms": 4, "alpha": -1.0, "ride": true},
+			{"draw": "blast", "timed": true, "start": 230, "life": [500, 600], "size_l": 0.95, "arms": 6, "alpha": -1.0, "ride": true},
+			{"draw": "blast", "timed": true, "start": 360, "over": 340, "count": [4, 5], "life": [280, 400], "size_l": 0.28, "scatter": 0.46, "speed_l": [0.8, 1.6], "arms": 3, "alpha": -1.0, "ride": true},
+			{"draw": "light", "gas": true, "life": 400, "rise": 20, "hold": 160, "size_l": [1.5, 0.0], "bright": 0.42, "colour": "#FFB878", "ride": true},
+			{"draw": "light", "gas": true, "timed": true, "start": 230, "life": 500, "rise": 40, "hold": 160, "size_l": [2.4, 0.0], "bright": 0.5, "colour": "#FFA860", "ride": true},
+			{"draw": "spark", "count": [30, 42], "life": [300, 1200], "size": [0.68, 0.24], "speed": [140.0, 720.0], "cone": 360, "lift": 0.9, "drag": 1.6, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "scatter": 0.3, "ride": true},
+			{"draw": "spark", "timed": true, "start": 230, "count": [70, 100], "life": [300, 1000], "size": [0.74, 0.24], "speed_l": [1.4, 5.0], "cone": 360, "lift": 0.9, "drag": 1.4, "stretch": 0.04, "bright": 7.0, "colour": "#FFB45E", "scatter": 0.2, "ride": true},
+			{"draw": "chip", "count": [40, 60], "life": [6000, 16000], "size": [1.1, 1.1], "speed": [40.0, 300.0], "cone": 360, "lift": 0.7, "drag": 0.4, "colour": "#77736C", "bright": 1.0, "scatter": 0.4, "ride": true},
+			{"draw": "streamer", "timed": true, "start": 230, "count": [6, 9], "life": [420, 760], "speed_l": [1.2, 2.4], "size": [2.0, 1.0], "alpha": 0.0, "ride": true},
+			{"draw": "pieces", "speed_l": 2.6, "alpha": 0.0, "colour": "#FF9E59"}
+		],
+		"ether_struck": [
+			{"draw": "light", "life": 200, "rise": 20, "hold": 40, "size": [30.0, 0.0], "size_l": [0.5, 0.0], "bright": 0.16, "data": true, "ride": true},
+			{"draw": "ember", "count": [3, 6], "life": [500, 1300], "size": [0.45, 0.15], "speed": [6.0, 38.0], "cone": 150, "lift": 0.5, "drag": 1.6, "bright": 2.2, "data": true, "ride": true}
+		],
+		"ether_snapped": [
+			{"draw": "flash", "life": 60, "size_l": [0.22, 0.34], "bright": 16.0, "data": true, "ride": true},
+			{"draw": "light", "life": 320, "rise": 5, "hold": 50, "size": [20.0, 0.0], "size_l": [2.2, 0.0], "bright": 0.6, "data": true, "ride": true},
+			{"draw": "spark", "count": [46, 64], "life": [240, 760], "size": [0.72, 0.2], "speed_l": [2.0, 7.0], "cone": 360, "lift": 0.8, "drag": 1.8, "stretch": 0.05, "bright": 8.0, "data": true, "scatter": 0.12, "ride": true},
+			{"draw": "ember", "over": 160, "count": [30, 44], "life": [400, 1300], "size": [0.6, 0.15], "speed_l": [0.3, 2.2], "cone": 360, "lift": 0.8, "drag": 1.6, "bright": 3.4, "data": true, "scatter": 0.3, "ride": true}
+		],
+		"ether_loosed": [
+			{"draw": "light", "life": 1500, "rise": 220, "hold": 300, "size": [20.0, 0.0], "size_l": [1.5, 0.0], "bright": 0.26, "data": true, "ride": true},
+			{"draw": "ember", "over": 900, "count": [26, 38], "life": [1200, 3200], "size": [0.6, 0.15], "speed_l": [0.05, 0.45], "cone": 360, "lift": 0.8, "drag": 0.7, "bright": 2.4, "data": true, "scatter": 0.36, "ride": true}
+		],
+		"whirl_loosed": [
+			{"draw": "light", "life": 900, "rise": 40, "hold": 160, "size": [30.0, 0.0], "size_l": [2.4, 0.0], "bright": 0.5, "colour": "#FFF2DC", "ride": true},
+			{"draw": "ember", "count": [18, 26], "life": [900, 2600], "size": [0.5, 0.15], "speed_l": [0.3, 1.6], "cone": 360, "lift": 0.5, "drag": 1.1, "bright": 2.6, "data": true, "scatter": 0.1, "ride": true},
+			{"draw": "pieces"}
+		],
+		"disabled": [
+			{"draw": "spark", "count": [4, 6], "life": [150, 400], "size": [0.62, 0.24], "speed": [50.0, 190.0], "cone": 360, "lift": 0.8, "scatter": 0.3, "drag": 2.5, "stretch": 0.03, "bright": 5.0, "colour": "#D8E6FF", "ride": true},
+			{"draw": "vapour", "start": 300, "count": [22, 26], "over": 4200, "life": [900, 1500], "size": [1.5, 9.0], "size_l": [0.0, 0.05], "speed": [38.0, 52.0], "cone": 14, "drag": 0.8, "alpha": 0.5, "colour": "#C9CCD6", "ride": true}
+		],
+		"crumble_metal": [
+			{"draw": "crumb", "count": [1, 3], "life": [900, 2600], "size": [0.7, 0.7], "speed": [1.0, 9.0], "cone": 360, "lift": 0.4, "drag": 0.4, "bright": 0, "gleam": 0.6, "colour": "#4A3D34", "scatter": 0.4, "ride": true},
+			{"draw": "puff", "count": [1, 1], "life": [700, 1600], "size_l": [0.1, 0.45], "scatter": 0.3, "speed_l": [0.0, 0.2], "cone": 360, "drag": 1.0, "alpha": 0.16, "colour": "#57524E", "ride": true}
+		],
+		"crumble_ice": [
+			{"draw": "crumb", "count": [1, 3], "life": [900, 2600], "size": [0.7, 0.7], "speed": [1.0, 9.0], "cone": 360, "lift": 0.4, "drag": 0.4, "bright": 0, "gleam": 1.6, "colour": "#B9D2DF", "scatter": 0.4, "ride": true},
+			{"draw": "vapour", "count": [1, 1], "life": [700, 1600], "size_l": [0.1, 0.45], "scatter": 0.3, "speed_l": [0.0, 0.2], "cone": 360, "drag": 1.0, "alpha": 0.3, "colour": "#DDEBF5", "ride": true}
+		],
+		"crumble_dust": [
+			{"draw": "crumb", "count": [1, 3], "life": [900, 2600], "size": [0.7, 0.7], "speed": [1.0, 9.0], "cone": 360, "lift": 0.4, "drag": 0.4, "bright": 0, "gleam": 0.05, "colour": "#7C6F60", "scatter": 0.4, "ride": true},
+			{"draw": "puff", "count": [1, 1], "life": [700, 1600], "size_l": [0.1, 0.45], "scatter": 0.3, "speed_l": [0.0, 0.2], "cone": 360, "drag": 1.0, "alpha": 0.22, "colour": "#6F6253", "ride": true}
+		],
+		"crumble_crystal": [
+			{"draw": "crumb", "count": [1, 3], "life": [900, 2600], "size": [0.7, 0.7], "speed": [1.0, 9.0], "cone": 360, "lift": 0.4, "drag": 0.4, "bright": 0, "gleam": 0.1, "colour": "#6E5B49", "scatter": 0.4, "ride": true},
+			{"draw": "puff", "count": [1, 1], "life": [700, 1600], "size_l": [0.1, 0.45], "scatter": 0.3, "speed_l": [0.0, 0.2], "cone": 360, "drag": 1.0, "alpha": 0.18, "colour": "#6A5848", "ride": true}
+		],
+		"chip_metal": [
+			{"draw": "spark", "count": [7, 11], "life": [120, 500], "size": [0.34, 0.14], "speed": [40.0, 190.0], "cone": 130, "lift": 0.4, "drag": 2.2, "stretch": 0.05, "bright": 5.0, "colour": "#FFC27A", "ride": true},
+			{"draw": "crumb", "count": [2, 4], "life": [700, 2600], "size": [0.7, 0.7], "speed": [14.0, 80.0], "cone": 130, "lift": 0.5, "drag": 0.5, "bright": 0.35, "gleam": 0.9, "colour": "#A5A29D", "scatter": 0.05, "ride": true}
+		],
+		"chip_ice": [
+			{"draw": "vapour", "count": [2, 3], "life": [350, 900], "size": [0.8, 5.5], "speed": [6.0, 26.0], "cone": 110, "drag": 1.5, "alpha": 0.22, "colour": "#DDEBF5", "ride": true},
+			{"draw": "crumb", "count": [4, 7], "life": [700, 2600], "size": [0.7, 0.7], "speed": [14.0, 80.0], "cone": 130, "lift": 0.5, "drag": 0.5, "bright": 0, "gleam": 1.6, "colour": "#C6DCE8", "scatter": 0.05, "ride": true}
+		],
+		"chip_dust": [
+			{"draw": "puff", "count": [1, 2], "life": [350, 900], "size": [0.8, 5.5], "speed": [6.0, 26.0], "cone": 110, "drag": 1.5, "alpha": 0.36, "colour": "#6F6253", "ride": true},
+			{"draw": "crumb", "count": [4, 7], "life": [700, 2600], "size": [0.7, 0.7], "speed": [14.0, 80.0], "cone": 130, "lift": 0.5, "drag": 0.5, "bright": 0, "gleam": 0.05, "colour": "#8A7B69", "scatter": 0.05, "ride": true}
+		],
+		"chip_crystal": [
+			{"draw": "puff", "count": [1, 2], "life": [350, 900], "size": [0.8, 5.5], "speed": [6.0, 26.0], "cone": 110, "drag": 1.5, "alpha": 0.24, "colour": "#6A5848", "ride": true},
+			{"draw": "crumb", "count": [2, 4], "life": [700, 2600], "size": [0.7, 0.7], "speed": [14.0, 80.0], "cone": 130, "lift": 0.5, "drag": 0.5, "bright": 0, "gleam": 0.1, "colour": "#7C6650", "scatter": 0.05, "ride": true},
+			{"draw": "crumb", "count": [1, 3], "life": [700, 2600], "size": [0.7, 0.7], "speed": [14.0, 80.0], "cone": 130, "lift": 0.5, "drag": 0.5, "bright": 0, "gleam": 4.0, "colour": "#3E9BE0", "scatter": 0.05, "ride": true}
+		],
+		"rock_metal": [
+			{"draw": "light", "life": 420, "rise": 15, "hold": 50, "size": [40.0, 0.0], "size_l": [2.2, 0.0], "bright": 0.45, "colour": "#FFEBD6", "ride": true},
+			{"draw": "flash", "life": 120, "size": [3.0, 0.8], "size_l": [0.3, 0.05], "bright": 6.0, "colour": "#FFE9C4", "ride": true},
+			{"draw": "spark", "count": [46, 64], "life": [200, 1000], "size": [0.36, 0.14], "speed": [30.0, 260.0], "cone": 360, "lift": 0.5, "drag": 2.0, "stretch": 0.06, "bright": 5.0, "colour": "#FFC27A", "scatter": 0.25, "ride": true},
+			{"draw": "spark", "count": [18, 26], "life": [300, 1300], "size": [0.42, 0.16], "speed": [60.0, 300.0], "cone": 90, "lift": 0.4, "drag": 1.8, "stretch": 0.06, "bright": 5.0, "colour": "#FFD9A0", "scatter": 0.1, "ride": true},
+			{"draw": "puff", "count": [6, 9], "life": [700, 2000], "size_l": [0.08, 0.42], "scatter": 0.35, "speed_l": [0.2, 0.9], "cone": 360, "drag": 1.4, "alpha": 0.42, "colour": "#57524E", "ride": true},
+			{"draw": "crumb", "count": [16, 24], "life": [1800, 5000], "size": [1.0, 1.0], "speed": [25.0, 120.0], "cone": 150, "lift": 0.5, "drag": 0.35, "bright": 0.35, "gleam": 0.9, "colour": "#A5A29D", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [34, 48], "life": [7000, 20000], "size": [0.75, 0.75], "speed": [1.0, 24.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.9, "colour": "#6A645E", "scatter": 0.4, "ride": true},
+			{"draw": "crumb", "count": [7, 11], "life": [7000, 20000], "size": [1.5, 1.5], "speed": [1.0, 24.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.9, "colour": "#4F4A46", "scatter": 0.4, "ride": true}
+		],
+		"rock_ice": [
+			{"draw": "vapour", "count": [14, 18], "life": [500, 1900], "size_l": [0.05, 0.34], "scatter": 0.35, "speed_l": [0.4, 2.2], "cone": 360, "drag": 1.6, "alpha": 0.2, "colour": "#CFE6F4", "ride": true},
+			{"draw": "ember", "count": [24, 34], "life": [500, 2400], "size": [0.34, 0.16], "speed": [10.0, 120.0], "cone": 360, "lift": 0.5, "drag": 0.9, "bright": 1.1, "colour": "#BFE8FF", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [18, 26], "life": [1500, 4500], "size": [0.9, 0.9], "speed": [25.0, 120.0], "cone": 150, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 2.0, "colour": "#C6DCE8", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [34, 48], "life": [6000, 18000], "size": [1.0, 1.0], "speed": [1.0, 24.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 2.0, "colour": "#8FB9CE", "scatter": 0.4, "ride": true}
+		],
+		"rock_dust": [
+			{"draw": "puff", "count": [12, 18], "life": [1400, 4200], "size_l": [0.1, 0.66], "scatter": 0.45, "speed_l": [0.15, 0.9], "cone": 360, "drag": 1.3, "alpha": 0.34, "colour": "#6F6253", "ride": true},
+			{"draw": "crumb", "count": [18, 26], "life": [1800, 5000], "size": [0.9, 0.9], "speed": [15.0, 90.0], "cone": 170, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.05, "colour": "#8A7B69", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [44, 60], "life": [8000, 22000], "size": [1.1, 1.1], "speed": [1.0, 18.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.05, "colour": "#7C6F60", "scatter": 0.45, "ride": true}
+		],
+		"rock_crystal": [
+			{"draw": "puff", "count": [4, 7], "life": [700, 1900], "size_l": [0.08, 0.38], "scatter": 0.4, "speed_l": [0.25, 0.9], "cone": 360, "drag": 1.3, "alpha": 0.28, "colour": "#6A5848", "ride": true},
+			{"draw": "crumb", "count": [14, 20], "life": [1800, 4500], "size": [0.9, 0.9], "speed": [20.0, 100.0], "cone": 150, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.1, "colour": "#7C6650", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [14, 20], "life": [6000, 18000], "size": [1.0, 1.0], "speed": [1.0, 20.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 0.1, "colour": "#6E5B49", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [12, 18], "life": [4000, 14000], "size": [0.6, 0.6], "speed": [2.0, 60.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 4.0, "colour": "#3E9BE0", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [10, 14], "life": [4000, 14000], "size": [0.6, 0.6], "speed": [2.0, 60.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 4.0, "colour": "#43CFA0", "scatter": 0.35, "ride": true},
+			{"draw": "crumb", "count": [4, 7], "life": [4000, 14000], "size": [0.5, 0.5], "speed": [2.0, 60.0], "cone": 360, "lift": 0.5, "drag": 0.35, "bright": 0, "gleam": 4.0, "colour": "#F08A3C", "scatter": 0.35, "ride": true}
+		],
+		"leave": [
+			{"draw": "light", "life": 200, "rise": 60, "hold": 40, "size": [150.0, 0.0], "size_l": [1.6, 0.0], "bright": 0.3, "colour": "#CFE0FF"},
+			{"draw": "flash", "life": 130, "size": [5.0, 1.0], "size_l": [0.12, 0.02], "bright": 7.0, "colour": "#EAF2FF"},
+			{"draw": "ember", "count": [10, 16], "life": [300, 900], "size": [1.2, 0.5], "speed": [40.0, 420.0], "cone": 10, "drag": 2.0, "bright": 3.0, "colour": "#BFD6FF"}
+		],
+		"arrive": [
+			{"draw": "light", "life": 260, "rise": 30, "hold": 60, "size": [170.0, 0.0], "size_l": [1.6, 0.0], "bright": 0.3, "colour": "#CFE0FF", "ride": true},
+			{"draw": "flash", "life": 110, "size": [7.0, 2.0], "size_l": [0.14, 0.03], "bright": 7.0, "colour": "#EAF2FF", "ride": true},
+			{"draw": "ember", "count": [10, 16], "life": [300, 1000], "size": [1.2, 0.5], "speed": [30.0, 260.0], "cone": 24, "drag": 1.6, "bright": 3.0, "colour": "#BFD6FF"}
+		],
+		"repaired": [
+			{"draw": "spark", "count": [5, 7], "life": [200, 500], "size": [0.62, 0.24], "speed": [40.0, 130.0], "cone": 360, "lift": 0.8, "scatter": 0.35, "drag": 2.0, "stretch": 0.03, "bright": 4.0, "colour": "#CFFFF0", "ride": true},
+			{"draw": "light", "life": 200, "rise": 80, "hold": 60, "size": [40.0, 0.0], "size_l": [0.6, 0.0], "bright": 0.15, "colour": "#A8F0E4", "ride": true}
+		],
+		"collected": [
+			{"draw": "halo", "life": 240, "size": [5.0, 16.0], "bright": 1.6, "colour": "#FFE2A6"},
+			{"draw": "light", "life": 150, "rise": 30, "hold": 30, "size": [46.0, 0.0], "bright": 0.18, "colour": "#FFE2A6"}
+		],
+		"boarded": [
+			{"draw": "spark", "count": [8, 12], "over": 900, "life": [120, 300], "size": [0.62, 0.24], "speed": [40.0, 140.0], "cone": 50, "lift": 0.6, "drag": 2.5, "stretch": 0.03, "bright": 6.0, "colour": "#CFE6FF", "ride": true},
+			{"draw": "light", "life": 900, "rise": 60, "hold": 700, "size": [40.0, 0.0], "size_l": [0.2, 0.0], "bright": 0.18, "colour": "#BFD6FF", "ride": true}
+		]
+	}
+}

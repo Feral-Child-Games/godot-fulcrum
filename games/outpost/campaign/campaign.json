@@ -1,0 +1,9 @@
+{
+	"$schema": "../../../addons/fulcrum/campaign/schema/campaign.schema.json",
+	"format": 1,
+	"id": "outpost",
+	"name": "Outpost",
+	"version": "1.0.0",
+	"kind": "campaign",
+	"license": "CC0-1.0"
+}

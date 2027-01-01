@@ -1,0 +1,11 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Cannon",
+	"guidance": "turret",
+	"reload": 1.2,
+	"speed": 80,
+	"life": 0.5,
+	"mass_damage": 40,
+	"energy_damage": 10,
+	"impact": 60
+}

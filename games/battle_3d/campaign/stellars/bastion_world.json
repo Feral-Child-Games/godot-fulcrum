@@ -1,0 +1,6 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/stellars.schema.json",
+	"name": "Bastion IV",
+	"planet": { "kind": "ice", "size": 340 },
+	"position": [360, -760]
+}

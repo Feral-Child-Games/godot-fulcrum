@@ -1,0 +1,13 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Pulse Cannon",
+	"guidance": "gun",
+	"reload": 0.22,
+	"speed": 780,
+	"life": 1.35,
+	"energy_damage": 14,
+	"mass_damage": 10,
+	"family": "blaster",
+	"explosion_sparks": true,
+	"trail": { "count": 2, "speed": 15, "life_min": 0.08, "life_max": 0.16, "color": "#88d8ff" }
+}

@@ -1,0 +1,5 @@
+{
+	"name": "Outpost",
+	"first_screen": "res://addons/fulcrum/app/main.tscn",
+	"mode": "outpost.gd"
+}

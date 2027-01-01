@@ -1,0 +1,17 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/classes.schema.json",
+	"like": "fighter",
+	"name": "Gunship",
+	"rank": 2,
+	"roles": ["gunship"],
+	"turn_time": 0.25,
+	"rules": {
+		"movement": {
+			"type": "space_6dof",
+			"roll": 1.4,
+			"slide": 0.45,
+			"grip": 1.2,
+			"level": 0.2
+		}
+	}
+}

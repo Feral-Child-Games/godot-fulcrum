@@ -1,0 +1,5 @@
+{
+	"name": "Small Fight",
+	"first_screen": "res://addons/fulcrum/app/main.tscn",
+	"mode": "empty_mode.gd"
+}

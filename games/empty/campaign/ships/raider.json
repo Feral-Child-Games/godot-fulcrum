@@ -1,0 +1,18 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"name": "Raider",
+	"role": "fighter",
+	"ai": "warship",
+	"play_size": 45,
+	"mass": 50,
+	"top_speed": 160,
+	"thrust": 140,
+	"turn_rate": 140,
+	"shield": 90,
+	"shield_regen": 3,
+	"armor": 70,
+	"strength": 15,
+	"mounts": [{ "weapon": "pulse_gun", "count": 1 }],
+	"slots": [{ "kind": "gun", "at": [0, 14, 2] }],
+	"death_delay": 0.5
+}

@@ -1,0 +1,15 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Point-Defense Beam",
+	"guidance": "point_defense_beam",
+	"reload": 0.35,
+	"life": 0.2,
+	"beam_length": 340,
+	"beam_width": 3,
+	"beam_color": "#7be8ff",
+	"halo_color": "#2288ff",
+	"beam_nature": "laser",
+	"energy_damage": 8,
+	"mass_damage": 6,
+	"family": "defence"
+}

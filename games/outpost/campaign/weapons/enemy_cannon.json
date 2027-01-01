@@ -1,0 +1,1 @@
+{ "$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json", "like": "cannon", "reload": 2.5, "inaccuracy": 3, "mass_damage": 16, "energy_damage": 16 }

@@ -1,0 +1,9 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/actors.schema.json",
+	"name": "Soldier",
+	"movement": { "type": "body" },
+	"play_size": 2,
+	"mass": 1,
+	"armor": 40,
+	"mounts": [{ "weapon": "rifle", "count": 1 }]
+}

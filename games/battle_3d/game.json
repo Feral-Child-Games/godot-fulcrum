@@ -1,0 +1,6 @@
+{
+	"name": "3D Fleet Battle",
+	"first_screen": "res://addons/fulcrum/app/main.tscn",
+	"mode": "battle_mode.gd",
+	"modules": ["timed_modifiers", "squad_orders"]
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Plasma Turret",
+	"guidance": "turret",
+	"reload": 0.65,
+	"speed": 560,
+	"life": 1.6,
+	"energy_damage": 18,
+	"mass_damage": 16,
+	"family": "cannon",
+	"explosion_sparks": true,
+	"trail": { "count": 3, "speed": 22, "life_min": 0.1, "life_max": 0.22, "color": "#ffaa55" }
+}

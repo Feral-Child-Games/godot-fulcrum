@@ -1,0 +1,10 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Pulse gun",
+	"guidance": "front_arc",
+	"reload": 0.4,
+	"speed": 600,
+	"life": 1,
+	"energy_damage": 9,
+	"mass_damage": 6
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Tail turret",
+	"guidance": "turret",
+	"reload": 0.9,
+	"speed": 500,
+	"life": 1,
+	"energy_damage": 6,
+	"mass_damage": 9
+}

@@ -1,0 +1,37 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"name": "Vanguard Frigate",
+	"model": "models/frigate.glb",
+	"class": "capital",
+	"roles": ["warship"],
+	"role": "warship",
+	"ai": "warship",
+	"fights_for": "vanguard",
+	"behaves_as": "vanguard",
+	"tags": ["tough", "show_armor"],
+	"play_size": 155,
+	"mass": 650,
+	"top_speed": 62,
+	"thrust": 42,
+	"turn_rate": 32,
+	"shield": 950,
+	"shield_regen": 14,
+	"armor": 700,
+	"fuel": 400,
+	"strength": 180,
+	"death_delay": 2.2,
+	"mounts": [
+		{ "weapon": "plasma_turret", "count": 4 },
+		{ "weapon": "turret_beam", "count": 1 },
+		{ "weapon": "pd_beam", "count": 2 }
+	],
+	"slots": [
+		{ "kind": "turret", "at": [-22, 12, 0], "facing": -90, "arc": 85, "size": "large" },
+		{ "kind": "turret", "at": [22, 12, 0], "facing": 90, "arc": 85, "size": "large" },
+		{ "kind": "turret", "at": [0, 20, 15], "facing": 0, "arc": 180, "size": "large" },
+		{ "kind": "turret", "at": [0, -16, -15], "facing": 180, "arc": 180, "size": "large" },
+		{ "kind": "turret", "at": [0, -4, 17], "facing": 0, "arc": 160, "size": "medium" },
+		{ "kind": "turret", "at": [0, -28, 15], "facing": 0, "arc": 180, "size": "small" },
+		{ "kind": "turret", "at": [0, 24, -14], "facing": 0, "arc": 180, "size": "small" }
+	]
+}

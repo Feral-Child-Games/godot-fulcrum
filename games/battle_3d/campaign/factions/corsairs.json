@@ -1,0 +1,21 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/factions.schema.json",
+	"name": "Corsairs",
+	"classes": ["corsairs"],
+	"enemies": ["vanguard"],
+	"tags": ["always_attacks_player", "no_distress_calls"],
+	"max_odds": 400,
+	"skill": 1.0,
+	"map_color": "#e64935",
+	"hull_tint": "#ffd4c8",
+	"exhaust": "torch",
+	"shield_look": {
+		"type": "hexagons",
+		"color": "#ff7048",
+		"low_color": "#ffdd55"
+	},
+	"weapon_looks": [
+		{ "family": "blaster", "shot": "bolt", "shot_color": "#ff6a33" },
+		{ "family": "cannon", "shot": "orb", "shot_color": "#ff3b2f" }
+	]
+}

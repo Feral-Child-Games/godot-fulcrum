@@ -1,0 +1,1603 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "actor",
+  "description": "Something that fights but is not a ship, such as a gun platform, a turret on an asteroid, a creature, a tank or a soldier. Systems place them with `actors`, or a level built in Godot does.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "tough",
+          "show_armor",
+          "hide_condition",
+          "blind_front",
+          "blind_sides",
+          "blind_rear",
+          "untargetable",
+          "living"
+        ],
+        "enumDescriptions": [
+          "Is disabled only when its armor is nearly gone (rule `tough_disable_below`).",
+          "The target display shows its armor.",
+          "The target display hides its shield and armor.",
+          "Turrets cannot fire forward.",
+          "Turrets cannot fire to the sides.",
+          "Turrets cannot fire backward.",
+          "Cannot be targeted without a cloak scanner that allows it. Turrets do not follow it.",
+          "Is organic: its wreck shows no decks and ribs. The role `creature` implies it."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "damage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "shield_and_armor",
+                  "description": "`energy_damage` wears down the shield, `mass_damage` the armor behind it. The default."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "How a ship takes a hit."
+        },
+        "single_pool": {
+          "type": "boolean",
+          "description": "Shield and armor drain as one total."
+        },
+        "shield_mass_share": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of `mass_damage` that also hurts shields."
+        },
+        "armor_energy_share": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of `energy_damage` that also hurts armor."
+        },
+        "shield_floor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "How far a shield can be beaten below zero, as a share of its maximum. It must recover that before it holds again."
+        },
+        "disable_below": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of armor left at which a ship is disabled."
+        },
+        "tough_disable_below": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of armor left at which a ship tagged `tough` is disabled."
+        },
+        "blast_from": {
+          "type": "integer",
+          "minimum": 0.0,
+          "description": "Mass, in tons, from which a ship's final blast damages and pushes what is near: ships and actors on the layer `ships`, asteroids and cargo."
+        },
+        "blast_reach": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Base radius of a ship's final blast, in units."
+        },
+        "blast_radius_per_ton": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Radius added to a ship's final blast per ton of its mass, in units."
+        },
+        "blast_harm": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Base damage of a ship's final blast."
+        },
+        "blast_damage_per_ton": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Damage added to a ship's final blast per ton of its mass."
+        },
+        "blast_push": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Push of a ship's final blast, like the `impact` of a weapon. The explosion's `wave` sets its direction."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Damage and blast rules that replace those of its class or the campaign."
+    },
+    "movement": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "still",
+              "description": "Turns as its pilot wants and stays in place. A push sets it drifting, up to its `top_speed`, until its thrust stops it. The default."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "body",
+              "description": "Moved by the script of a `CharacterBody3D`, `VehicleBody3D` or `RigidBody3D` in your level, which has an `FcActorBody` node under it. Shots hit its collision shapes. A push reaches it only through that script, up to its `top_speed`."
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "How it moves. Defaults to `still`."
+    },
+    "pilot": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "sentry",
+              "description": "Turns to the nearest enemy in range and fires every weapon that can hit it. Enemies are those of its faction, the player and escorts if its faction is hostile to them, and anyone who shot at it in the last ten seconds. It ignores disabled and cloaked ships."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "hunter",
+              "description": "For actors with the movement `body`. Goes for the nearest enemy at any distance until it sees it within 0.6 of its guns' reach. Fires as a `sentry` does. Its goal is `intent.station_at` while `intent.station` is not -1; the script of the body goes there."
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "What controls it when the player does not. Without one, only its point defense fires."
+    },
+    "top_speed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3000.0,
+      "description": "Top speed, also when pushed by a hit (units per second). 0 makes it immovable. Default 0."
+    },
+    "thrust": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 9000.0,
+      "description": "Acceleration (units per second squared). 54 is ordinary. Default 0."
+    },
+    "turn_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Turn rate (degrees per second). 90 is ordinary. Default 0."
+    },
+    "collision_layer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "description": "Collision layers it is on. Defaults to its class's, else `ships`."
+    },
+    "mass": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "description": "Mass in tons. Heavier actors are pushed less and leave a larger blast. **Needed.**"
+    },
+    "play_size": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "description": "Length in the game, in units. Defaults to the size of its picture, else to one based on its mass."
+    },
+    "class": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Class whose rank, rules and collision layers it uses."
+    },
+    "shield": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000000.0,
+      "description": "Shield points. Default 0."
+    },
+    "shield_regen": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Shield regeneration (points per second). Default 0."
+    },
+    "armor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10000000.0,
+      "description": "Armor points. It is destroyed at 0. **Needed.**"
+    },
+    "armor_regen": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "description": "Armor regeneration (points per second). Default 0."
+    },
+    "strength": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 32767.0,
+      "description": "Combat strength, for judging odds. Default 0."
+    },
+    "mounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Weapon to mount. **Needed.**"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -100.0,
+            "maximum": 1000.0,
+            "description": "How many are mounted. **Needed.**"
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": -10000.0,
+            "maximum": 100000.0,
+            "description": "Rounds or fighters aboard for it."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "weapon",
+          "count"
+        ]
+      },
+      "description": "Weapons it carries. Bays, tractor beams, and weapons that burn fuel or need a key fighter work only on ships."
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "What fits here: `gun` for weapons that fire ahead, `turret` for those that turn, `launcher` for missiles, rockets and bombs, `bay` for fighters, or a mount kind of your own. Guns and launchers can take each other's place. **Needed.**"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3,
+            "description": "Position from the ship's middle in units, as [right, forward] or [right, forward, up]. **Needed.**"
+          },
+          "facing": {
+            "type": "number",
+            "minimum": -360.0,
+            "maximum": 360.0,
+            "description": "Direction it faces, in degrees clockwise from the nose."
+          },
+          "arc": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 180.0,
+            "description": "How far it can turn to either side of `facing`, in degrees. Defaults to all the way around. On a ring, 0 fixes it to the ring."
+          },
+          "size": {
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "Largest weapon model shown here."
+          },
+          "muzzles": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "description": "Mouth of each barrel, measured from `at` and facing forward. Barrels take turns. Defaults to one barrel that suits the `size`."
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Part of the ship's model that is its own weapon here, such as `turret_1`."
+          },
+          "built_in": {
+            "type": "boolean",
+            "description": "The barrel or opening is part of the hull, so no weapon model is added or removed."
+          },
+          "made_for": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Weapon that takes this slot before any other. With `built_in` it is the only one that can, and several of it share the slot."
+          },
+          "spins": {
+            "type": "number",
+            "minimum": -1000.0,
+            "maximum": 1000.0,
+            "description": "Seconds per turn of a rotary gun while it fires. Negative turns the other way. The `part` turns around its origin. Defaults to no spin."
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Slots with the same word fire their beams as one. Defaults to grouping the same weapon on one ring, or side by side and facing the same way."
+          },
+          "on": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "What carries this slot: the `part` of a ring, or a moving part of the model. On a ring, `at` and `facing` are relative to the ring. On a moving part, they apply while the ship fights."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "at"
+        ]
+      },
+      "description": "Where its weapons stand and fire from. Replaces the empties in its model."
+    },
+    "rings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Name of the part in the ship's model, such as `ring_1`. **Needed.**"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3,
+            "description": "Point it turns around, from the ship's middle in units, as [right, forward] or [right, forward, up]. **Needed.**"
+          },
+          "facing": {
+            "type": "number",
+            "minimum": -360.0,
+            "maximum": 360.0,
+            "description": "Direction it rests in, in degrees clockwise from the nose."
+          },
+          "arc": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 180.0,
+            "description": "How far it can turn to either side of `facing`, in degrees. Defaults to all the way around."
+          },
+          "circles": {
+            "type": "number",
+            "minimum": -10000.0,
+            "maximum": 10000.0,
+            "description": "Seconds per turn while it has no target. Negative turns the other way. Only for a ring without `arc`. Defaults to standing still."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "at"
+        ]
+      },
+      "description": "Parts that turn toward the target as one and carry slots."
+    },
+    "beam_width": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Multiplies the drawn width of its beams. Defaults to its class's value."
+    },
+    "beam_growth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How much wider several beams drawn as one get: their number to this power. Defaults to its class's value."
+    },
+    "shot_size": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Multiplies the drawn size of its shots, missiles, muzzle flashes and hits. Defaults to its class's value."
+    },
+    "zoom": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 20.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Camera zoom while the player controls it, as [closest, usual, farthest], as in `classes/`. Defaults to its class's."
+    },
+    "outline": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Outline of its shield from above: three or more points around its middle, each [right, forward] in units. Defaults to one made from the model."
+    },
+    "shield_look": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "glass",
+            "lattice",
+            "smooth",
+            "threads",
+            "hexagons"
+          ],
+          "enumDescriptions": [
+            "Not set here.",
+            "Clear, cold light where it is hit, with a small ring.",
+            "Like `glass`, with hexagonal cells in the ring.",
+            "A smooth skin that ripples across the ship.",
+            "Fine threads of light along the hull.",
+            "Hexagonal cells that light up one after another."
+          ],
+          "description": "Type of shield. An outfit's `shield_type` wins over it."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the shield."
+        },
+        "low_color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color it turns to as the shield runs out."
+        }
+      },
+      "additionalProperties": false,
+      "description": "How its shield looks when hit. Missing values come from its faction."
+    },
+    "weapon_looks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Weapon this is for. An entry with a weapon wins over one with a family."
+          },
+          "family": {
+            "enum": [
+              "none",
+              "blaster",
+              "cannon",
+              "chain",
+              "rail",
+              "fusion",
+              "beam",
+              "rocket",
+              "missile",
+              "torpedo",
+              "defence",
+              "shed"
+            ],
+            "description": "Weapon family this is for. Without `weapon` and `family` it is for every weapon except bays."
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Shows this part of the ship's own model."
+          },
+          "model": {
+            "type": "string",
+            "description": "Shows this model."
+          },
+          "shown_as": {
+            "enum": [
+              "none",
+              "blaster",
+              "cannon",
+              "chain",
+              "rail",
+              "fusion",
+              "beam",
+              "rocket",
+              "missile",
+              "torpedo",
+              "defence",
+              "shed"
+            ],
+            "description": "Shows the model of another family."
+          },
+          "make": {
+            "enum": [
+              "any",
+              "forged",
+              "patched",
+              "grown"
+            ],
+            "enumDescriptions": [
+              "The standard model.",
+              "Heavy castings with large bolts.",
+              "Scrap, welded together.",
+              "Organic."
+            ],
+            "description": "Shows the family's model in this style."
+          },
+          "shot": {
+            "enum": [
+              "bolt",
+              "slug",
+              "orb",
+              "missile",
+              "torpedo",
+              "rocket",
+              "mine",
+              "canister"
+            ],
+            "description": "How its shots look."
+          },
+          "shot_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of its shots."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "How weapons look on it. Defaults to the weapon's own look."
+    },
+    "death_delay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 600.0,
+      "description": "Time spent breaking up before the final explosion (seconds). Default 0."
+    },
+    "unfold_time": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Time its guns take to deploy before the first shot (seconds). They retract some time after the last. Default 0."
+    },
+    "break_up_explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Small explosions while it breaks up."
+    },
+    "final_explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Its final explosion. If that has no `nature`, the look comes from its class, its faction or the `explosion` rule."
+    },
+    "look": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Sprites to draw it from when it has no model, and where its weapons fire from when it has no slots."
+    },
+    "model": {
+      "type": "string",
+      "description": "3D model. `models/actors/<id>.glb` is used instead if it exists."
+    },
+    "moves": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "move": {
+            "enum": [
+              "turn",
+              "swing",
+              "slide",
+              "breathe"
+            ],
+            "enumDescriptions": [
+              "Rotates.",
+              "Swings out and back.",
+              "Slides out and back.",
+              "Grows and shrinks."
+            ],
+            "description": "Kind of movement."
+          },
+          "axis": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1.0,
+              "maximum": 1.0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Axis it moves around or along, through its own origin: [port, up, nose]."
+          },
+          "by": {
+            "type": "number",
+            "minimum": -3600.0,
+            "maximum": 3600.0,
+            "description": "How far: degrees for `turn` and `swing`, shares of the ship's length for `slide`, shares of its own size for `breathe`. A `turn` of 360 never ends."
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "always",
+                "wander",
+                "random",
+                "landing",
+                "jump",
+                "thrust",
+                "fire",
+                "open",
+                "cloak"
+              ],
+              "enumDescriptions": [
+                "All the time.",
+                "Back and forth all the time, never the same way twice.",
+                "At random moments.",
+                "Landing, and just after takeoff.",
+                "Preparing to jump, and just after.",
+                "Engines firing.",
+                "Weapons firing.",
+                "A gate opening for a ship.",
+                "Cloaking, until it starts to reappear."
+              ]
+            },
+            "description": "What starts it. `always`, `wander` and `random` run by themselves, the others while the ship does that."
+          },
+          "leans": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "speed": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Speed, as a share of its top speed."
+              },
+              "brake": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Slowing down."
+              },
+              "turn": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning either way."
+              },
+              "port": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning to port."
+              },
+              "starboard": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Turning to starboard."
+              },
+              "dying": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Exploding with the nature `fold`. Defaults to 2.5 times the value for `cloak`."
+              },
+              "landing": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Landing, and just after takeoff."
+              },
+              "jump": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Preparing to jump, and just after."
+              },
+              "thrust": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Engines firing."
+              },
+              "fire": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Weapons firing."
+              },
+              "open": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "A gate opening for a ship."
+              },
+              "cloak": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "Cloaking, until it starts to reappear."
+              }
+            },
+            "description": "Offsets added while the ship does something, in the units of `by`, such as {\"speed\": -14, \"turn\": 6, \"brake\": 20}. Several add up."
+          },
+          "settles": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds to follow a change of `leans`. Default 0.6."
+          },
+          "lingers": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Seconds it keeps an offset after the cause ends, and seconds it takes to return, such as [8, 4]. Speed, turning and braking are always followed at once. Defaults to no delay."
+          },
+          "falls": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Ships only: when it breaks off while the ship is breaking up, from 0 for the start to 1 for the final explosion. A part nearly as long as the ship breaks up with it. Defaults to 1."
+          },
+          "on": {
+            "type": "string",
+            "description": "Name of another part it rides on. That one can ride on a third, but no further. Child nodes in the model need no entry."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds for one cycle, or to get there. Defaults to 2."
+          },
+          "gathers": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For an endless `turn`: seconds to reach full speed, and seconds to run down when the ship is disabled or `when` ends, such as [4, 9]. Defaults to at once."
+          },
+          "phase": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1000.0,
+            "description": "Where in its cycle it starts, or how much later than others it sets off, in cycles."
+          },
+          "pause": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10000.0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Shortest and longest pause between two `random` moves, in seconds."
+          },
+          "disabled": {
+            "enum": [
+              "stop",
+              "slow",
+              "sag",
+              "run"
+            ],
+            "enumDescriptions": [
+              "Stops where it is.",
+              "Slows down.",
+              "Hangs limp.",
+              "Keeps going."
+            ],
+            "description": "What it does when the ship is disabled."
+          },
+          "light": {
+            "enum": [
+              "blink",
+              "pulse",
+              "run",
+              "signal",
+              "follow"
+            ],
+            "enumDescriptions": [
+              "Turn on and off.",
+              "Fade up and down.",
+              "Light up one after another, from nose to tail.",
+              "Stay dark, except for a light that now and then runs from the part's far end to where it is attached. Works along the nose-to-tail axis.",
+              "Get brighter the farther the part has moved."
+            ],
+            "description": "What its lamps do."
+          },
+          "light_seconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "Seconds from one light to the next. Defaults to `seconds`."
+          },
+          "light_stirred": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10000.0,
+            "description": "`light_seconds` while its `leans` are at their fullest. Defaults to no change."
+          },
+          "light_share": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "`blink`: share of the time it is lit. `pulse`: how far it fades. `run`: distance between two lights, in ship lengths. `signal`: share of cycles that have a light."
+          },
+          "light_shut": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "description": "`follow`: brightness while the part is at rest. 1 is as painted."
+          },
+          "light_open": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "description": "`follow`: brightness at the far end of its movement."
+          },
+          "exhaust": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Stations and planets only: an exhaust that streams from the part's stern all the time, as wide as the part. Such a part needs no `move`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "How parts of its model move, by part name. \"*\" covers every part that has no entry here or in the model."
+    },
+    "finish": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Surface finish of its hull: an entry of `finishes/`. A material in the model can name its own."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "tough",
+              "show_armor",
+              "hide_condition",
+              "blind_front",
+              "blind_sides",
+              "blind_rear",
+              "untargetable",
+              "living"
+            ],
+            "enumDescriptions": [
+              "Is disabled only when its armor is nearly gone (rule `tough_disable_below`).",
+              "The target display shows its armor.",
+              "The target display hides its shield and armor.",
+              "Turrets cannot fire forward.",
+              "Turrets cannot fire to the sides.",
+              "Turrets cannot fire backward.",
+              "Cannot be targeted without a cloak scanner that allows it. Turrets do not follow it.",
+              "Is organic: its wreck shows no decks and ribs. The role `creature` implies it."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "collision_layer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "maxItems": 64,
+          "description": "Collision layers it is on. Defaults to its class's, else `ships`."
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weapon": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Weapon to mount. **Needed.**"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": -100.0,
+                "maximum": 1000.0,
+                "description": "How many are mounted. **Needed.**"
+              },
+              "rounds": {
+                "type": "integer",
+                "minimum": -10000.0,
+                "maximum": 100000.0,
+                "description": "Rounds or fighters aboard for it."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "weapon",
+              "count"
+            ]
+          },
+          "description": "Weapons it carries. Bays, tractor beams, and weapons that burn fuel or need a key fighter work only on ships."
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "What fits here: `gun` for weapons that fire ahead, `turret` for those that turn, `launcher` for missiles, rockets and bombs, `bay` for fighters, or a mount kind of your own. Guns and launchers can take each other's place. **Needed.**"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3,
+                "description": "Position from the ship's middle in units, as [right, forward] or [right, forward, up]. **Needed.**"
+              },
+              "facing": {
+                "type": "number",
+                "minimum": -360.0,
+                "maximum": 360.0,
+                "description": "Direction it faces, in degrees clockwise from the nose."
+              },
+              "arc": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 180.0,
+                "description": "How far it can turn to either side of `facing`, in degrees. Defaults to all the way around. On a ring, 0 fixes it to the ring."
+              },
+              "size": {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ],
+                "description": "Largest weapon model shown here."
+              },
+              "muzzles": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 3
+                },
+                "description": "Mouth of each barrel, measured from `at` and facing forward. Barrels take turns. Defaults to one barrel that suits the `size`."
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Part of the ship's model that is its own weapon here, such as `turret_1`."
+              },
+              "built_in": {
+                "type": "boolean",
+                "description": "The barrel or opening is part of the hull, so no weapon model is added or removed."
+              },
+              "made_for": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Weapon that takes this slot before any other. With `built_in` it is the only one that can, and several of it share the slot."
+              },
+              "spins": {
+                "type": "number",
+                "minimum": -1000.0,
+                "maximum": 1000.0,
+                "description": "Seconds per turn of a rotary gun while it fires. Negative turns the other way. The `part` turns around its origin. Defaults to no spin."
+              },
+              "group": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Slots with the same word fire their beams as one. Defaults to grouping the same weapon on one ring, or side by side and facing the same way."
+              },
+              "on": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "What carries this slot: the `part` of a ring, or a moving part of the model. On a ring, `at` and `facing` are relative to the ring. On a moving part, they apply while the ship fights."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "at"
+            ]
+          },
+          "description": "Where its weapons stand and fire from. Replaces the empties in its model."
+        },
+        "rings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Name of the part in the ship's model, such as `ring_1`. **Needed.**"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3,
+                "description": "Point it turns around, from the ship's middle in units, as [right, forward] or [right, forward, up]. **Needed.**"
+              },
+              "facing": {
+                "type": "number",
+                "minimum": -360.0,
+                "maximum": 360.0,
+                "description": "Direction it rests in, in degrees clockwise from the nose."
+              },
+              "arc": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 180.0,
+                "description": "How far it can turn to either side of `facing`, in degrees. Defaults to all the way around."
+              },
+              "circles": {
+                "type": "number",
+                "minimum": -10000.0,
+                "maximum": 10000.0,
+                "description": "Seconds per turn while it has no target. Negative turns the other way. Only for a ring without `arc`. Defaults to standing still."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "part",
+              "at"
+            ]
+          },
+          "description": "Parts that turn toward the target as one and carry slots."
+        },
+        "zoom": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20.0
+          },
+          "maxItems": 3,
+          "description": "Camera zoom while the player controls it, as [closest, usual, farthest], as in `classes/`. Defaults to its class's."
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Outline of its shield from above: three or more points around its middle, each [right, forward] in units. Defaults to one made from the model."
+        },
+        "weapon_looks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weapon": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Weapon this is for. An entry with a weapon wins over one with a family."
+              },
+              "family": {
+                "enum": [
+                  "none",
+                  "blaster",
+                  "cannon",
+                  "chain",
+                  "rail",
+                  "fusion",
+                  "beam",
+                  "rocket",
+                  "missile",
+                  "torpedo",
+                  "defence",
+                  "shed"
+                ],
+                "description": "Weapon family this is for. Without `weapon` and `family` it is for every weapon except bays."
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Shows this part of the ship's own model."
+              },
+              "model": {
+                "type": "string",
+                "description": "Shows this model."
+              },
+              "shown_as": {
+                "enum": [
+                  "none",
+                  "blaster",
+                  "cannon",
+                  "chain",
+                  "rail",
+                  "fusion",
+                  "beam",
+                  "rocket",
+                  "missile",
+                  "torpedo",
+                  "defence",
+                  "shed"
+                ],
+                "description": "Shows the model of another family."
+              },
+              "make": {
+                "enum": [
+                  "any",
+                  "forged",
+                  "patched",
+                  "grown"
+                ],
+                "enumDescriptions": [
+                  "The standard model.",
+                  "Heavy castings with large bolts.",
+                  "Scrap, welded together.",
+                  "Organic."
+                ],
+                "description": "Shows the family's model in this style."
+              },
+              "shot": {
+                "enum": [
+                  "bolt",
+                  "slug",
+                  "orb",
+                  "missile",
+                  "torpedo",
+                  "rocket",
+                  "mine",
+                  "canister"
+                ],
+                "description": "How its shots look."
+              },
+              "shot_color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Color of its shots."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "How weapons look on it. Defaults to the weapon's own look."
+        },
+        "moves": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "enum": [
+                  "turn",
+                  "swing",
+                  "slide",
+                  "breathe"
+                ],
+                "enumDescriptions": [
+                  "Rotates.",
+                  "Swings out and back.",
+                  "Slides out and back.",
+                  "Grows and shrinks."
+                ],
+                "description": "Kind of movement."
+              },
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1.0,
+                  "maximum": 1.0
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Axis it moves around or along, through its own origin: [port, up, nose]."
+              },
+              "by": {
+                "type": "number",
+                "minimum": -3600.0,
+                "maximum": 3600.0,
+                "description": "How far: degrees for `turn` and `swing`, shares of the ship's length for `slide`, shares of its own size for `breathe`. A `turn` of 360 never ends."
+              },
+              "when": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "always",
+                    "wander",
+                    "random",
+                    "landing",
+                    "jump",
+                    "thrust",
+                    "fire",
+                    "open",
+                    "cloak"
+                  ],
+                  "enumDescriptions": [
+                    "All the time.",
+                    "Back and forth all the time, never the same way twice.",
+                    "At random moments.",
+                    "Landing, and just after takeoff.",
+                    "Preparing to jump, and just after.",
+                    "Engines firing.",
+                    "Weapons firing.",
+                    "A gate opening for a ship.",
+                    "Cloaking, until it starts to reappear."
+                  ]
+                },
+                "description": "What starts it. `always`, `wander` and `random` run by themselves, the others while the ship does that."
+              },
+              "leans": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "speed": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Speed, as a share of its top speed."
+                  },
+                  "brake": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Slowing down."
+                  },
+                  "turn": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning either way."
+                  },
+                  "port": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning to port."
+                  },
+                  "starboard": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Turning to starboard."
+                  },
+                  "dying": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Exploding with the nature `fold`. Defaults to 2.5 times the value for `cloak`."
+                  },
+                  "landing": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Landing, and just after takeoff."
+                  },
+                  "jump": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Preparing to jump, and just after."
+                  },
+                  "thrust": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Engines firing."
+                  },
+                  "fire": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Weapons firing."
+                  },
+                  "open": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "A gate opening for a ship."
+                  },
+                  "cloak": {
+                    "type": "number",
+                    "minimum": -3600.0,
+                    "maximum": 3600.0,
+                    "description": "Cloaking, until it starts to reappear."
+                  }
+                },
+                "description": "Offsets added while the ship does something, in the units of `by`, such as {\"speed\": -14, \"turn\": 6, \"brake\": 20}. Several add up."
+              },
+              "settles": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds to follow a change of `leans`. Default 0.6."
+              },
+              "lingers": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Seconds it keeps an offset after the cause ends, and seconds it takes to return, such as [8, 4]. Speed, turning and braking are always followed at once. Defaults to no delay."
+              },
+              "falls": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Ships only: when it breaks off while the ship is breaking up, from 0 for the start to 1 for the final explosion. A part nearly as long as the ship breaks up with it. Defaults to 1."
+              },
+              "on": {
+                "type": "string",
+                "description": "Name of another part it rides on. That one can ride on a third, but no further. Child nodes in the model need no entry."
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds for one cycle, or to get there. Defaults to 2."
+              },
+              "gathers": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "For an endless `turn`: seconds to reach full speed, and seconds to run down when the ship is disabled or `when` ends, such as [4, 9]. Defaults to at once."
+              },
+              "phase": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1000.0,
+                "description": "Where in its cycle it starts, or how much later than others it sets off, in cycles."
+              },
+              "pause": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 10000.0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Shortest and longest pause between two `random` moves, in seconds."
+              },
+              "disabled": {
+                "enum": [
+                  "stop",
+                  "slow",
+                  "sag",
+                  "run"
+                ],
+                "enumDescriptions": [
+                  "Stops where it is.",
+                  "Slows down.",
+                  "Hangs limp.",
+                  "Keeps going."
+                ],
+                "description": "What it does when the ship is disabled."
+              },
+              "light": {
+                "enum": [
+                  "blink",
+                  "pulse",
+                  "run",
+                  "signal",
+                  "follow"
+                ],
+                "enumDescriptions": [
+                  "Turn on and off.",
+                  "Fade up and down.",
+                  "Light up one after another, from nose to tail.",
+                  "Stay dark, except for a light that now and then runs from the part's far end to where it is attached. Works along the nose-to-tail axis.",
+                  "Get brighter the farther the part has moved."
+                ],
+                "description": "What its lamps do."
+              },
+              "light_seconds": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "Seconds from one light to the next. Defaults to `seconds`."
+              },
+              "light_stirred": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10000.0,
+                "description": "`light_seconds` while its `leans` are at their fullest. Defaults to no change."
+              },
+              "light_share": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "`blink`: share of the time it is lit. `pulse`: how far it fades. `run`: distance between two lights, in ship lengths. `signal`: share of cycles that have a light."
+              },
+              "light_shut": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "description": "`follow`: brightness while the part is at rest. 1 is as painted."
+              },
+              "light_open": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "description": "`follow`: brightness at the far end of its movement."
+              },
+              "exhaust": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Stations and planets only: an exhaust that streams from the part's stern all the time, as wide as the part. Such a part needs no `move`."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "How parts of its model move, by part name. \"*\" covers every part that has no entry here or in the model."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collision_layer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "zoom": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weapon_looks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "moves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "mass",
+      "armor"
+    ]
+  }
+}

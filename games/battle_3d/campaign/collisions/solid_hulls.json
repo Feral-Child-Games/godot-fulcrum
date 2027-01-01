@@ -1,0 +1,11 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/collisions.schema.json",
+	"name": "Solid hulls",
+	"between": ["ships", "ships"],
+	"response": {
+		"type": "bounce",
+		"keeps": 0.45,
+		"harm_first": 12,
+		"harm_second": 12
+	}
+}

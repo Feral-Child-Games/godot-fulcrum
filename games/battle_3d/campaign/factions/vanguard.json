@@ -1,0 +1,22 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/factions.schema.json",
+	"name": "Vanguard",
+	"classes": ["vanguard"],
+	"allies": ["vanguard"],
+	"enemies": ["corsairs"],
+	"tags": ["never_attacks_player", "player_shots_pass", "no_distress_calls"],
+	"max_odds": 400,
+	"skill": 1.1,
+	"map_color": "#4da8ff",
+	"hull_tint": "#dceeff",
+	"exhaust": "ion",
+	"shield_look": {
+		"type": "lattice",
+		"color": "#66ccff",
+		"low_color": "#ff9944"
+	},
+	"weapon_looks": [
+		{ "family": "blaster", "shot": "bolt", "shot_color": "#6ce0ff" },
+		{ "family": "cannon", "shot": "orb", "shot_color": "#4da8ff" }
+	]
+}

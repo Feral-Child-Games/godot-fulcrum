@@ -1,0 +1,473 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "look",
+  "description": "Sprites for something without a 3D model, and where its weapons fire from.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "banks",
+          "folds",
+          "shows_key_fighter",
+          "animates",
+          "glow_when_turning",
+          "still_when_disabled",
+          "hide_overlay_disabled",
+          "hide_lights_disabled",
+          "unfolds_to_fire"
+        ],
+        "enumDescriptions": [
+          "The second and third sets show the ship leaning left and right.",
+          "The extra sets show parts folding for landing and jumps.",
+          "The second set shows while the key fighter is aboard.",
+          "The sets play one after another.",
+          "The engine glow also shows while turning.",
+          "The animation stops when the ship is disabled.",
+          "The overlay is hidden when the ship is disabled. No effect yet.",
+          "The lights go out when the ship is disabled.",
+          "The sets show parts that unfold to fire and fold away after."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "sheets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hull": {
+          "type": "string",
+          "description": "The object itself."
+        },
+        "overlay": {
+          "type": "string",
+          "description": "Animated, drawn over the hull."
+        },
+        "glow": {
+          "type": "string",
+          "description": "Engine glow."
+        },
+        "lights": {
+          "type": "string",
+          "description": "Running lights."
+        },
+        "weapon": {
+          "type": "string",
+          "description": "Shown when a weapon tagged `glows` fires."
+        },
+        "shield": {
+          "type": "string",
+          "description": "Shown when the shield is hit. No effect yet."
+        }
+      },
+      "description": "Sprite sheets with every heading in rows, starting at up and turning clockwise."
+    },
+    "sets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hull": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "overlay": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "glow": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "lights": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "weapon": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "shield": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0
+        }
+      },
+      "description": "How many full turns each sheet holds."
+    },
+    "frame_size": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Width and height of one picture in pixels. Also the size in the game, in units, of whatever has no `play_size`."
+    },
+    "frames_per_turn": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 360.0,
+      "description": "Pictures in one full turn. Default 36."
+    },
+    "frame_time": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Time each step of an animation shows (seconds). Default 0."
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "1 is solid, 0 is invisible. Default 1."
+    },
+    "weapon_glow_fade": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "description": "How fast the weapon glow fades. 50 is ordinary. Default 0."
+    },
+    "blink": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "flash",
+            "pulse",
+            "random"
+          ],
+          "enumDescriptions": [
+            "On and off in groups.",
+            "Slowly up and down.",
+            "Jumps between brightness levels."
+          ],
+          "description": "Blink pattern. **Needed.**"
+        },
+        "on": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "`flash`: seconds lit. `pulse`: seconds to brighten."
+        },
+        "off": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "`flash`: seconds between flashes. `pulse`: seconds to dim. `random`: seconds between changes."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "description": "`flash`: flashes in a group."
+        },
+        "pause": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "description": "`flash`: seconds between groups."
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "`pulse` and `random`: lowest brightness."
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "`pulse` and `random`: highest brightness."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "description": "How the running lights blink."
+    },
+    "exits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gun": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "turret": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "guided": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "beam": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        }
+      },
+      "description": "Points weapons fire from, by kind: [right, forward] in picture pixels with the ship pointing up. A third number moves the point up the screen."
+    },
+    "squash_up": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Scale of `exits`, [across, along], while heading up the screen."
+    },
+    "squash_down": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Scale of `exits`, [across, along], while heading down the screen."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "banks",
+              "folds",
+              "shows_key_fighter",
+              "animates",
+              "glow_when_turning",
+              "still_when_disabled",
+              "hide_overlay_disabled",
+              "hide_lights_disabled",
+              "unfolds_to_fire"
+            ],
+            "enumDescriptions": [
+              "The second and third sets show the ship leaning left and right.",
+              "The extra sets show parts folding for landing and jumps.",
+              "The second set shows while the key fighter is aboard.",
+              "The sets play one after another.",
+              "The engine glow also shows while turning.",
+              "The animation stops when the ship is disabled.",
+              "The overlay is hidden when the ship is disabled. No effect yet.",
+              "The lights go out when the ship is disabled.",
+              "The sets show parts that unfold to fire and fold away after."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "sheets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hull": {
+              "type": "string",
+              "description": "The object itself."
+            },
+            "overlay": {
+              "type": "string",
+              "description": "Animated, drawn over the hull."
+            },
+            "glow": {
+              "type": "string",
+              "description": "Engine glow."
+            },
+            "lights": {
+              "type": "string",
+              "description": "Running lights."
+            },
+            "weapon": {
+              "type": "string",
+              "description": "Shown when a weapon tagged `glows` fires."
+            },
+            "shield": {
+              "type": "string",
+              "description": "Shown when the shield is hit. No effect yet."
+            }
+          },
+          "description": "Sprite sheets with every heading in rows, starting at up and turning clockwise."
+        },
+        "sets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hull": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "overlay": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "glow": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "lights": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "weapon": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "shield": {
+              "type": "integer",
+              "minimum": 1.0,
+              "maximum": 100.0
+            }
+          },
+          "description": "How many full turns each sheet holds."
+        },
+        "exits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gun": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            },
+            "turret": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            },
+            "guided": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            },
+            "beam": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            }
+          },
+          "description": "Points weapons fire from, by kind: [right, forward] in picture pixels with the ship pointing up. A third number moves the point up the screen."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

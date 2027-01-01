@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dnsat61xqll2h"
+path="res://.godot/imported/scene_depth.glsl-7ae31eccd00b50da6a710acd975d12b3.res"
+
+[deps]
+
+source_file="res://addons/fulcrum/view/shaders/scene_depth.glsl"
+dest_files=["res://.godot/imported/scene_depth.glsl-7ae31eccd00b50da6a710acd975d12b3.res"]
+
+[params]
+

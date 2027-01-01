@@ -1,0 +1,20 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"abstract": true,
+	"class": "fighter",
+	"roles": ["fighter"],
+	"role": "fighter",
+	"ai": "warship",
+	"tags": ["burner", "show_armor"],
+	"play_size": 42,
+	"mass": 48,
+	"top_speed": 195,
+	"thrust": 185,
+	"turn_rate": 155,
+	"shield": 140,
+	"shield_regen": 5,
+	"armor": 90,
+	"fuel": 300,
+	"strength": 25,
+	"death_delay": 0.6
+}

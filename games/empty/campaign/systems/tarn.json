@@ -1,0 +1,10 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/systems.schema.json",
+	"name": "Tarn",
+	"map_position": [0, 0],
+	"stellars": ["ember"],
+	"asteroid_count": 6,
+	"asteroid_types": ["boulder"],
+	"traffic": [{ "fleet": "raiders", "weight": 1 }],
+	"average_ships": 1
+}

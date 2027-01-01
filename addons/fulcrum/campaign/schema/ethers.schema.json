@@ -1,0 +1,200 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ether",
+  "description": "A ship drawn as glowing gas: a small core, layers of ether and trailing tendrils. Ships name one in `ether`. `{}` is a complete one.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Main color of the ether. Default `#2f6bff`."
+    },
+    "near_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color near the core. Default `#ffe0a8`."
+    },
+    "far_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color at the edges. Default `#7a3cff`."
+    },
+    "bright": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Brightness, as a multiplier. Default 1."
+    },
+    "dark": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How much it dims what is behind it. Default 0.6."
+    },
+    "core_length": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 1.0,
+      "description": "Length of the solid core, as a share of the ship's length. Default 0.32."
+    },
+    "core_width": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "description": "Width of the core, as a share of the ship's length. Default 0.1."
+    },
+    "core_at": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.5,
+      "description": "How far the core sits ahead of the ship's middle, as a share of its length. Default 0.2."
+    },
+    "core_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of the core. Default `#1b1c2c`."
+    },
+    "core_ridges": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "description": "Ridges that wind along the core. Default 3."
+    },
+    "layers": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Layers of ether around the core. Default 2."
+    },
+    "layer_width": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Width of the outermost layer, as a share of the ship's length. Default 0.28."
+    },
+    "layer_length": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "How far aft the layers reach, as a share of the ship's length. Default 0.9."
+    },
+    "tendrils": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "description": "Number of tendrils trailing behind, in pairs. An odd one trails in the middle. Default 5."
+    },
+    "tendril_length": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4.0,
+      "description": "Length of the tendrils, as a multiple of the distance from the core to the ship's end. Default 1."
+    },
+    "train": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4.0,
+      "description": "Length of the middle tendril, as a multiple of the others. Default 1.2."
+    },
+    "tendril_width": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Width of a tendril, as a share of the ship's length. Default 0.08."
+    },
+    "spread": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Distance between the outermost tendrils at rest, as a share of the ship's length. Default 0.45."
+    },
+    "widest": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "description": "Where along their length the tendrils are farthest apart. 0.9 looks like a swallow's tail, 0.4 like a leaf. Default 0.45."
+    },
+    "converge": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "0 keeps the ends of the tendrils apart, 1 brings them together in a point. Default 0.8."
+    },
+    "threads": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Number of hair-thin threads among the tendrils. Default 6."
+    },
+    "motes": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "description": "Small lights in the ether. A ship with a bay shows one for each fighter aboard. Default 0."
+    },
+    "lag": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time before the ends of the tendrils follow a turn (seconds). Default 0.9."
+    },
+    "sway": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "description": "How much the tendrils move by themselves. 1 is ordinary. Default 1."
+    },
+    "breath": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 60.0,
+      "description": "Time for one slow pulse (seconds). Default 5."
+    },
+    "end": {
+      "enum": [
+        "drift",
+        "snap"
+      ],
+      "enumDescriptions": [
+        "The tendrils come off and drift apart slowly.",
+        "It contracts, then the tendrils snap and scatter as light."
+      ],
+      "description": "What it does when destroyed. Default `drift`."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

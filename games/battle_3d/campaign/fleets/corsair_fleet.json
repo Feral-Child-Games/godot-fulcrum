@@ -1,0 +1,10 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/fleets.schema.json",
+	"name": "Corsair Strike Group",
+	"leader": "corsair_cruiser",
+	"faction": "corsairs",
+	"escorts": [
+		{ "ship": "corsair_fighter", "min": 4, "max": 4 },
+		{ "ship": "corsair_gunship", "min": 2, "max": 2 }
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/factions.schema.json",
+	"name": "Raiders",
+	"tags": ["always_attacks_player"],
+	"max_odds": 300,
+	"map_color": "#d8402c",
+	"hull_tint": "#ffb0a0"
+}

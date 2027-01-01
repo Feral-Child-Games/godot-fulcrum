@@ -1,0 +1,22 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"name": "Guard",
+	"role": "warship",
+	"ai": "warship",
+	"play_size": 70,
+	"mass": 120,
+	"top_speed": 130,
+	"thrust": 110,
+	"turn_rate": 110,
+	"shield": 220,
+	"shield_regen": 6,
+	"armor": 120,
+	"strength": 20,
+	"mounts": [{ "weapon": "pulse_gun", "count": 2 }, { "weapon": "tail_turret", "count": 1 }],
+	"slots": [
+		{ "kind": "gun", "at": [-7, 18, 2] },
+		{ "kind": "gun", "at": [7, 18, 2] },
+		{ "kind": "turret", "at": [0, -6, 6] }
+	],
+	"death_delay": 1
+}

@@ -1,0 +1,6 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/stellars.schema.json",
+	"name": "Ember",
+	"planet": { "kind": "molten", "size": 260 },
+	"position": [300, 220]
+}

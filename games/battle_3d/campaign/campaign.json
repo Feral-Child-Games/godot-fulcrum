@@ -1,0 +1,17 @@
+{
+	"$schema": "../../../addons/fulcrum/campaign/schema/campaign.schema.json",
+	"format": 1,
+	"id": "battle_3d",
+	"name": "3D Fleet Battle",
+	"version": "1.0.0",
+	"kind": "campaign",
+	"license": "CC0-1.0",
+	"rules": {
+		"fleets_among": 0,
+		"newcomers_after": 999999,
+		"hull_to_hull": true,
+		"escorts_spare_disabled": false,
+		"exhaust": "ion",
+		"explosion": "fire"
+	}
+}

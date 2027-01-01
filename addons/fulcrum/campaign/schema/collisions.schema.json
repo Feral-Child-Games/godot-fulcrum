@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "collision",
+  "description": "Makes two collision layers solid to each other. Without one, ships, actors and asteroids pass through each other.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "between": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "The two layers that collide, or the same one twice. `rocks` is the layer of all asteroids. **Needed.**"
+    },
+    "response": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "bounce",
+              "description": "Pushes the two apart, the lighter one more. Damage grows with the square of the impact speed and with the lighter one's mass."
+            },
+            "keeps": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Share of the impact speed with which they part."
+            },
+            "harm_first": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1000000.0,
+              "description": "Damage to the one on the first layer when two of 100 tons meet at 100 units per second."
+            },
+            "harm_second": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1000000.0,
+              "description": "Damage to the one on the second layer when two of 100 tons meet at 100 units per second. If both are on both layers, each takes the higher damage."
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "What happens on contact. Defaults to `bounce`. Two `godot_rigid` bodies bounce by their own settings instead."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "between": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "maxItems": 2,
+          "description": "The two layers that collide, or the same one twice. `rocks` is the layer of all asteroids. **Needed.**"
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "between": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "between"
+    ]
+  }
+}

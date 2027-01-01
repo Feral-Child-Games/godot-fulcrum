@@ -1,0 +1,10 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/actors.schema.json",
+	"like": "tank",
+	"name": "Raider tank",
+	"model": "models/raider_tank.glb",
+	"pilot": { "type": "hunter" },
+	"shield": 0,
+	"armor": 80,
+	"mounts": [{ "weapon": "enemy_cannon", "count": 1 }]
+}

@@ -1,0 +1,26 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/actors.schema.json",
+	"name": "Orbital Defense Turret",
+	"model": "models/turret.glb",
+	"tags": ["show_armor"],
+	"movement": { "type": "still" },
+	"pilot": { "type": "sentry" },
+	"turn_rate": 90,
+	"mass": 320,
+	"play_size": 48,
+	"shield": 260,
+	"shield_regen": 5,
+	"armor": 220,
+	"strength": 45,
+	"death_delay": 1.0,
+	"mounts": [
+		{ "weapon": "plasma_turret", "count": 1 },
+		{ "weapon": "turret_beam", "count": 1 },
+		{ "weapon": "pd_beam", "count": 1 }
+	],
+	"slots": [
+		{ "kind": "turret", "at": [0, 6, 8], "size": "medium" },
+		{ "kind": "turret", "at": [0, -4, 10], "size": "medium" },
+		{ "kind": "turret", "at": [0, 0, -8], "size": "small" }
+	]
+}

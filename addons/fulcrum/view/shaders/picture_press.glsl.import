@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://d2objb2gaqohq"
+path="res://.godot/imported/picture_press.glsl-b639e4b5209e574a8da95ce0f96f7295.res"
+
+[deps]
+
+source_file="res://addons/fulcrum/view/shaders/picture_press.glsl"
+dest_files=["res://.godot/imported/picture_press.glsl-b639e4b5209e574a8da95ce0f96f7295.res"]
+
+[params]
+

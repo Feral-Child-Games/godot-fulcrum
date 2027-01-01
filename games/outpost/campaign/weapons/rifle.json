@@ -1,0 +1,9 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Rifle",
+	"guidance": "turret",
+	"reload": 0.15,
+	"speed": 90,
+	"life": 0.5,
+	"mass_damage": 2
+}

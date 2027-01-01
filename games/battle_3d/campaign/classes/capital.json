@@ -1,0 +1,18 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/classes.schema.json",
+	"name": "Capital",
+	"rank": 4,
+	"roles": ["warship"],
+	"collision_layer": ["ships"],
+	"turn_time": 0.9,
+	"explosion": "breach",
+	"rules": {
+		"movement": {
+			"type": "space_6dof",
+			"roll": 0.4,
+			"slide": 0.22,
+			"grip": 0.6,
+			"level": 0.5
+		}
+	}
+}

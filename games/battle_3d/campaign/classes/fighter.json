@@ -1,0 +1,17 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/classes.schema.json",
+	"name": "Fighter",
+	"rank": 1,
+	"roles": ["fighter"],
+	"collision_layer": ["ships"],
+	"turn_time": 0.14,
+	"rules": {
+		"movement": {
+			"type": "space_6dof",
+			"roll": 2.0,
+			"slide": 0.65,
+			"grip": 1.6,
+			"level": 0.15
+		}
+	}
+}

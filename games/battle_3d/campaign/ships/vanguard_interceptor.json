@@ -1,0 +1,26 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"like": "fighter_base",
+	"name": "Vanguard Interceptor",
+	"model": "models/interceptor.glb",
+	"fights_for": "vanguard",
+	"behaves_as": "vanguard",
+	"tags": ["burner", "show_armor", "player_fuel_regen"],
+	"top_speed": 215,
+	"thrust": 210,
+	"turn_rate": 165,
+	"shield": 240,
+	"shield_regen": 10,
+	"armor": 150,
+	"fuel_regen": 25,
+	"strength": 35,
+	"mounts": [
+		{ "weapon": "pulse_cannon", "count": 2 },
+		{ "weapon": "homing_missile", "count": 1, "rounds": 24 }
+	],
+	"slots": [
+		{ "kind": "gun", "at": [-8, 14, 0], "size": "small" },
+		{ "kind": "gun", "at": [8, 14, 0], "size": "small" },
+		{ "kind": "launcher", "at": [0, 8, -3], "size": "small" }
+	]
+}

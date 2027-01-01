@@ -1,0 +1,15 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg.bak
+# Side files for pictures that are only documentation
+/docs/**/*.import
+# Builds
+/build/
+/dist/
+/ready/
+# Tools
+__pycache__/
+.venv/
+/.claude/
+/.codex/

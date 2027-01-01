@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bhqrr2m23x3k2"
+path="res://.godot/imported/pull.glsl-c0e80abe81e02e273b22e5d54f6fbeb3.res"
+
+[deps]
+
+source_file="res://addons/fulcrum/view/shaders/pull.glsl"
+dest_files=["res://.godot/imported/pull.glsl-c0e80abe81e02e273b22e5d54f6fbeb3.res"]
+
+[params]
+

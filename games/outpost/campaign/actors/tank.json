@@ -1,0 +1,14 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/actors.schema.json",
+	"name": "Tank",
+	"model": "models/tank.glb",
+	"movement": { "type": "body" },
+	"play_size": 6,
+	"mass": 40,
+	"top_speed": 9,
+	"shield": 60,
+	"shield_regen": 4,
+	"armor": 240,
+	"death_delay": 0.5,
+	"mounts": [{ "weapon": "cannon", "count": 1 }]
+}

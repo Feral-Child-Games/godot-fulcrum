@@ -1,0 +1,29 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"like": "corsair_fighter",
+	"name": "Corsair Gunship",
+	"model": "models/gunship.glb",
+	"class": "gunship",
+	"roles": ["gunship"],
+	"role": "medium",
+	"play_size": 62,
+	"mass": 110,
+	"top_speed": 145,
+	"thrust": 115,
+	"turn_rate": 105,
+	"shield": 210,
+	"shield_regen": 6,
+	"armor": 140,
+	"strength": 45,
+	"mounts": [
+		{ "weapon": "pulse_cannon", "count": 2 },
+		{ "weapon": "homing_missile", "count": 1, "rounds": 8 },
+		{ "weapon": "plasma_turret", "count": 1 }
+	],
+	"slots": [
+		{ "kind": "gun", "at": [-10, 16, 0], "size": "small" },
+		{ "kind": "gun", "at": [10, 16, 0], "size": "small" },
+		{ "kind": "launcher", "at": [0, 10, -4], "size": "small" },
+		{ "kind": "turret", "at": [0, -6, 8], "size": "medium" }
+	]
+}

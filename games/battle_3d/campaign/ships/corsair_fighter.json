@@ -1,0 +1,20 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/ships.schema.json",
+	"like": "fighter_base",
+	"name": "Corsair Raider",
+	"model": "models/interceptor.glb",
+	"fights_for": "corsairs",
+	"behaves_as": "corsairs",
+	"tags": ["burner", "show_armor", "point_defense_target"],
+	"shield": 110,
+	"shield_regen": 4,
+	"armor": 75,
+	"strength": 22,
+	"mounts": [
+		{ "weapon": "pulse_cannon", "count": 2 }
+	],
+	"slots": [
+		{ "kind": "gun", "at": [-7, 13, 0], "size": "small" },
+		{ "kind": "gun", "at": [7, 13, 0], "size": "small" }
+	]
+}

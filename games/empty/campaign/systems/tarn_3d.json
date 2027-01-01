@@ -1,0 +1,7 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/systems.schema.json",
+	"like": "tarn",
+	"name": "Tarn 3D",
+	"map_position": [40, 0],
+	"traffic": [{ "fleet": "raiders_3d", "weight": 1 }]
+}

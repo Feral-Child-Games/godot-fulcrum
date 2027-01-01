@@ -1,0 +1,18 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Homing Missile",
+	"guidance": "homing",
+	"tags": ["secondary", "small_smoke", "blast_spares_player"],
+	"reload": 1.4,
+	"speed": 460,
+	"turn_rate": 160,
+	"life": 4.5,
+	"energy_damage": 32,
+	"mass_damage": 42,
+	"blast_radius": 40,
+	"fuse_radius": 14,
+	"ammo": "rounds",
+	"max_rounds": 24,
+	"family": "missile",
+	"explosion_sparks": true
+}

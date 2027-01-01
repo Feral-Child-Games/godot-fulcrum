@@ -1,0 +1,524 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "faction",
+  "description": "A faction, and how it treats others.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "xenophobic",
+          "nosy",
+          "always_attacks_player",
+          "player_shots_pass",
+          "retreats",
+          "unmourned",
+          "never_attacks_player",
+          "weak_jamming",
+          "persons_return",
+          "silent",
+          "derelict",
+          "plunders",
+          "no_distress_calls",
+          "avoids_gates",
+          "prefers_gates",
+          "prefers_wormholes"
+        ],
+        "enumDescriptions": [
+          "Attacks everyone except its allies.",
+          "Its warships defend neutral ships against the player. If the game keeps a legal record, they attack a wanted player outside their own space too.",
+          "Attacks the player on sight.",
+          "The player's shots pass through its ships.",
+          "Its warships flee when their shields are low and they are outmatched.",
+          "Others do not come to the aid of its ships.",
+          "Never attacks the player, and the player's shots pass through its ships. Beams and blasts still hit them.",
+          "Its ships have half of their usual jamming.",
+          "Its interceptors flee when outmatched. If the game has named pilots, they come back after being killed.",
+          "Its ships cannot be hailed and send no distress calls.",
+          "Its ships are found drifting and disabled, and are nobody's ally or enemy.",
+          "Its warships rob traders before destroying them.",
+          "Its ships do not call for help or greet the player.",
+          "Its ships never use hypergates.",
+          "Its ships use hypergates when they can.",
+          "Its ships use wormholes when they can."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Classes it belongs to, words of your own."
+    },
+    "weapon_looks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Weapon this is for. An entry with a weapon wins over one with a family."
+          },
+          "family": {
+            "enum": [
+              "none",
+              "blaster",
+              "cannon",
+              "chain",
+              "rail",
+              "fusion",
+              "beam",
+              "rocket",
+              "missile",
+              "torpedo",
+              "defence",
+              "shed"
+            ],
+            "description": "Weapon family this is for. Without `weapon` and `family` it is for every weapon except bays."
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Shows this part of the ship's own model."
+          },
+          "model": {
+            "type": "string",
+            "description": "Shows this model."
+          },
+          "shown_as": {
+            "enum": [
+              "none",
+              "blaster",
+              "cannon",
+              "chain",
+              "rail",
+              "fusion",
+              "beam",
+              "rocket",
+              "missile",
+              "torpedo",
+              "defence",
+              "shed"
+            ],
+            "description": "Shows the model of another family."
+          },
+          "make": {
+            "enum": [
+              "any",
+              "forged",
+              "patched",
+              "grown"
+            ],
+            "enumDescriptions": [
+              "The standard model.",
+              "Heavy castings with large bolts.",
+              "Scrap, welded together.",
+              "Organic."
+            ],
+            "description": "Shows the family's model in this style."
+          },
+          "shot": {
+            "enum": [
+              "bolt",
+              "slug",
+              "orb",
+              "missile",
+              "torpedo",
+              "rocket",
+              "mine",
+              "canister"
+            ],
+            "description": "How its shots look."
+          },
+          "shot_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Color of its shots."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "How weapons look on ships it builds, which are those that name it in `behaves_as` or `fights_for`."
+    },
+    "allies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Classes it helps, not factions."
+    },
+    "enemies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Classes it attacks, not factions."
+    },
+    "shoot_penalty": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 32000.0,
+      "description": "Standing lost for shooting at one of its ships. With 0, its ships ignore most stray hits. Default 0."
+    },
+    "max_odds": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 32767.0,
+      "description": "Odds it accepts in a fight, in percent of its own strength. 100 is even, 200 is two to one. Default 100."
+    },
+    "skill": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "How well its pilots fly. 1 is ordinary. Default 1."
+    },
+    "jamming": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Jamming of its ships on each of the four channels, in percent."
+    },
+    "medium_name": {
+      "type": "string",
+      "description": "Name used inside a sentence. Defaults to `name`."
+    },
+    "map_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color on the map. Default `#ffffff`."
+    },
+    "hull_tint": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Tint of its ships. Default `#ffffff`."
+    },
+    "exhaust": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Exhaust of ships it builds. A ship's own `exhaust` wins."
+    },
+    "finish": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Surface finish of ships it builds. The `finish` of the model or the ship wins."
+    },
+    "explosion": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Final explosion of ships it builds, unless the ship or its class sets one."
+    },
+    "scope": {
+      "enum": [
+        "swept",
+        "smooth",
+        "fine"
+      ],
+      "enumDescriptions": [
+        "Updates four times a second.",
+        "Updates continuously.",
+        "Updates continuously, and shows each ship's shape, heading and next second of movement, and every missile aimed at the player."
+      ],
+      "description": "Quality of the radar in ships it builds. One outfit of `iff`, `density_scanner`, `scanner`, `cloak_scanner` or `static_filter` makes it smooth, two make it fine. Default `swept`."
+    },
+    "shield_look": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "glass",
+            "lattice",
+            "smooth",
+            "threads",
+            "hexagons"
+          ],
+          "enumDescriptions": [
+            "Not set here.",
+            "Clear, cold light where it is hit, with a small ring.",
+            "Like `glass`, with hexagonal cells in the ring.",
+            "A smooth skin that ripples across the ship.",
+            "Fine threads of light along the hull.",
+            "Hexagonal cells that light up one after another."
+          ],
+          "description": "Type of shield. An outfit's `shield_type` wins over it."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of the shield."
+        },
+        "low_color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color it turns to as the shield runs out."
+        }
+      },
+      "additionalProperties": false,
+      "description": "How the shields of ships it builds or flies look when hit."
+    },
+    "voice": {
+      "type": "integer",
+      "minimum": -1.0,
+      "maximum": 100.0,
+      "description": "Voice set of the player's escorts in ships whose `behaves_as` is this faction, from 0. -1 for none. Ships without one use set 0. Default -1."
+    },
+    "voice_variant": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Which of the set's two speakers to use, 1 or 2. 0 gives each pilot one of them. Default 0."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "xenophobic",
+              "nosy",
+              "always_attacks_player",
+              "player_shots_pass",
+              "retreats",
+              "unmourned",
+              "never_attacks_player",
+              "weak_jamming",
+              "persons_return",
+              "silent",
+              "derelict",
+              "plunders",
+              "no_distress_calls",
+              "avoids_gates",
+              "prefers_gates",
+              "prefers_wormholes"
+            ],
+            "enumDescriptions": [
+              "Attacks everyone except its allies.",
+              "Its warships defend neutral ships against the player. If the game keeps a legal record, they attack a wanted player outside their own space too.",
+              "Attacks the player on sight.",
+              "The player's shots pass through its ships.",
+              "Its warships flee when their shields are low and they are outmatched.",
+              "Others do not come to the aid of its ships.",
+              "Never attacks the player, and the player's shots pass through its ships. Beams and blasts still hit them.",
+              "Its ships have half of their usual jamming.",
+              "Its interceptors flee when outmatched. If the game has named pilots, they come back after being killed.",
+              "Its ships cannot be hailed and send no distress calls.",
+              "Its ships are found drifting and disabled, and are nobody's ally or enemy.",
+              "Its warships rob traders before destroying them.",
+              "Its ships do not call for help or greet the player.",
+              "Its ships never use hypergates.",
+              "Its ships use hypergates when they can.",
+              "Its ships use wormholes when they can."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Classes it belongs to, words of your own."
+        },
+        "weapon_looks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weapon": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Weapon this is for. An entry with a weapon wins over one with a family."
+              },
+              "family": {
+                "enum": [
+                  "none",
+                  "blaster",
+                  "cannon",
+                  "chain",
+                  "rail",
+                  "fusion",
+                  "beam",
+                  "rocket",
+                  "missile",
+                  "torpedo",
+                  "defence",
+                  "shed"
+                ],
+                "description": "Weapon family this is for. Without `weapon` and `family` it is for every weapon except bays."
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Shows this part of the ship's own model."
+              },
+              "model": {
+                "type": "string",
+                "description": "Shows this model."
+              },
+              "shown_as": {
+                "enum": [
+                  "none",
+                  "blaster",
+                  "cannon",
+                  "chain",
+                  "rail",
+                  "fusion",
+                  "beam",
+                  "rocket",
+                  "missile",
+                  "torpedo",
+                  "defence",
+                  "shed"
+                ],
+                "description": "Shows the model of another family."
+              },
+              "make": {
+                "enum": [
+                  "any",
+                  "forged",
+                  "patched",
+                  "grown"
+                ],
+                "enumDescriptions": [
+                  "The standard model.",
+                  "Heavy castings with large bolts.",
+                  "Scrap, welded together.",
+                  "Organic."
+                ],
+                "description": "Shows the family's model in this style."
+              },
+              "shot": {
+                "enum": [
+                  "bolt",
+                  "slug",
+                  "orb",
+                  "missile",
+                  "torpedo",
+                  "rocket",
+                  "mine",
+                  "canister"
+                ],
+                "description": "How its shots look."
+              },
+              "shot_color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Color of its shots."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "How weapons look on ships it builds, which are those that name it in `behaves_as` or `fights_for`."
+        },
+        "allies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Classes it helps, not factions."
+        },
+        "enemies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Classes it attacks, not factions."
+        },
+        "jamming": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "maxItems": 4,
+          "description": "Jamming of its ships on each of the four channels, in percent."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weapon_looks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enemies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "jamming": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false
+}

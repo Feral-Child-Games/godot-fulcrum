@@ -1,0 +1,8 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/actors.schema.json",
+	"like": "raider_tank",
+	"name": "Gun tower",
+	"model": "models/tower.glb",
+	"play_size": 4,
+	"pilot": { "type": "sentry" }
+}

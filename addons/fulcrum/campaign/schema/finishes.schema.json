@@ -1,0 +1,217 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "finish",
+  "description": "How a surface reflects light. Ships and factions name one in `finish`, a material in a model names one in its extras: `{\"finish\": \"satin\"}`. `plain`, `satin`, `brushed`, `polished`, `wet`, `grown`, `dead`, `rift` and `seam` are built in; a file of that name with `\"edit\": true` changes it everywhere.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "nature": {
+      "enum": [
+        "plain",
+        "satin",
+        "brushed",
+        "polished",
+        "wet",
+        "grown",
+        "dead",
+        "rift",
+        "seam"
+      ],
+      "enumDescriptions": [
+        "As painted.",
+        "Dark, brushed metal under clear lacquer.",
+        "Bare metal, brushed one way.",
+        "Mirror-like lacquer.",
+        "Under a film of water or oil.",
+        "Shell or skin that lets light in and changes color at the edges.",
+        "Absorbs light.",
+        "A torn crack into another space, for a ribbon laid along it: u across, v along.",
+        "A clean, straight cut with a thin line of light at its bottom, for such a ribbon."
+      ],
+      "description": "Kind of surface. Fields you leave out take the usual values of that kind. **Needed.**"
+    },
+    "gloss": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How much smoother it is than the model's textures say. 1 is a mirror."
+    },
+    "grain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How strongly it is brushed in one direction, which stretches highlights into lines."
+    },
+    "grain_size": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Coarseness of the brushing, as a multiplier."
+    },
+    "grain_angle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "description": "Direction of the brushing, in degrees from the nose. The model can set it for each part."
+    },
+    "bend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "description": "How far flat parts seem to curve along the brushing, in degrees, so that highlights move across them."
+    },
+    "coat": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Strength of the clear lacquer."
+    },
+    "coat_rough": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 1.0,
+      "description": "Roughness of the lacquer."
+    },
+    "ripple": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Unevenness of the lacquer."
+    },
+    "shift": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How far the color turns to `shift_color` where the surface is seen edge-on."
+    },
+    "shift_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of the surface seen edge-on."
+    },
+    "soft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How far light spreads below the surface."
+    },
+    "dead": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How much light it absorbs."
+    },
+    "worlds": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "How clearly it reflects planets and moons."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "`rift`, `seam`: color of the haze inside."
+    },
+    "edge_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "`rift`, `seam`: color of the glow along its edges."
+    },
+    "stars": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "`rift`, `seam`: how many stars show inside."
+    },
+    "depth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "`rift`, `seam`: thickness of its walls, as a multiple of its width."
+    },
+    "pace": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "`rift`, `seam`: speed of its animation."
+    },
+    "torn": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "`rift`, `seam`: how jagged it is. 0 is a clean, straight cut."
+    },
+    "line": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "`rift`, `seam`: strength of the line of light at its bottom, where the model does not open it wide."
+    },
+    "drive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "`rift`, `seam`: share of that light that follows the engines. 0 is steady, 1 is dark while they rest."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "nature"
+    ]
+  }
+}

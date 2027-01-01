@@ -1,0 +1,6 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/asteroids.schema.json",
+	"strength": 60,
+	"play_size": 60,
+	"mass": 200
+}

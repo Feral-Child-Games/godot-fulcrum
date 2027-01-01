@@ -1,0 +1,15 @@
+{
+	"$schema": "../../../../addons/fulcrum/campaign/schema/weapons.schema.json",
+	"name": "Heavy Beam Turret",
+	"guidance": "turret_beam",
+	"reload": 1.3,
+	"life": 0.45,
+	"beam_length": 540,
+	"beam_width": 5,
+	"beam_color": "#ffaa44",
+	"halo_color": "#ff4411",
+	"beam_nature": "lance",
+	"energy_damage": 10,
+	"mass_damage": 8,
+	"family": "beam"
+}

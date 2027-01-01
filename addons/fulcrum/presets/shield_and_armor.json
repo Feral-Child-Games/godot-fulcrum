@@ -1,0 +1,6 @@
+{
+	"abstract": true,
+	"rules": {
+		"damage": { "type": "shield_and_armor" }
+	}
+}

@@ -1,0 +1,420 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "system",
+  "description": "A star system: its place on the map and what is in it.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to the player."
+    },
+    "map_position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Position on the star map, [right, down]. **Needed.**"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Systems one jump away. Links work both ways, so one side is enough."
+    },
+    "stellars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Planets, stations and gates here."
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Which actor. **Needed.**"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Position from the middle of the system in units, [right, down]. **Needed.**"
+          },
+          "facing": {
+            "type": "number",
+            "minimum": -360.0,
+            "maximum": 360.0,
+            "description": "Direction it faces, in degrees clockwise from up."
+          },
+          "faction": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Who it belongs to, which decides its enemies. Defaults to nobody."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "actor",
+          "at"
+        ]
+      },
+      "description": "Actors placed here. Each visit starts with all of them."
+    },
+    "jump_from": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 20000.0,
+      "description": "Distance from the middle, in units, beyond which ships can jump. Keep it beyond every port. The player arrives farther out by the rule `jump_arrives`. Default 1000."
+    },
+    "faction": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Who owns it. Defaults to nobody."
+    },
+    "traffic": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "A ship group."
+          },
+          "fleet": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "A fleet, instead of a group."
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 10000.0,
+            "description": "How often this line is picked, relative to the others. **Needed.**"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "weight"
+        ]
+      },
+      "description": "Ships seen here, by ship group or fleet."
+    },
+    "fleets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "description": "Fleets that can turn up in addition to the traffic, with the chance of each in percent. Half of all arrivals try these first."
+    },
+    "average_ships": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "description": "Usual number of other ships. Default 0."
+    },
+    "asteroid_count": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "description": "Number of asteroids. Default 0."
+    },
+    "asteroid_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Types of asteroid. Defaults to any type in the campaign."
+    },
+    "interference": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Radar static, in percent. Default 0."
+    },
+    "murk": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Fog, in percent. Default 0."
+    },
+    "starfield": {
+      "type": "boolean",
+      "description": "Shows stars. Default true."
+    },
+    "background": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color of empty space. Default `#000000`."
+    },
+    "sky": {
+      "type": "object",
+      "properties": {
+        "hues": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 360.0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Hues of the clouds and of the thin gas between them, in degrees, such as [218, 236]."
+        },
+        "clouds": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Share of the sky covered by clouds."
+        },
+        "star": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Color of its star, which lights ships in port."
+        },
+        "stars": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Brightness of the stars."
+        },
+        "dust": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Amount of dust that rushes past ships. Defaults to one based on `asteroid_count`: none up to 4, full from 10."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Clouds and light in the distance. What you leave out is derived from `background` and the system's id."
+    },
+    "help_fleet": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Fleet that comes when a ship on its side calls for help."
+    },
+    "help_delay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3600.0,
+      "description": "Time before the `help_fleet` arrives (seconds). Default 0."
+    },
+    "help_restock_days": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 10000.0,
+      "description": "Days before the `help_fleet` can be called again. Default 1."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Systems one jump away. Links work both ways, so one side is enough."
+        },
+        "stellars": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Planets, stations and gates here."
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actor": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Which actor. **Needed.**"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Position from the middle of the system in units, [right, down]. **Needed.**"
+              },
+              "facing": {
+                "type": "number",
+                "minimum": -360.0,
+                "maximum": 360.0,
+                "description": "Direction it faces, in degrees clockwise from up."
+              },
+              "faction": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "Who it belongs to, which decides its enemies. Defaults to nobody."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "at"
+            ]
+          },
+          "description": "Actors placed here. Each visit starts with all of them."
+        },
+        "traffic": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "A ship group."
+              },
+              "fleet": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "A fleet, instead of a group."
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 1.0,
+                "maximum": 10000.0,
+                "description": "How often this line is picked, relative to the others. **Needed.**"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "weight"
+            ]
+          },
+          "description": "Ships seen here, by ship group or fleet."
+        },
+        "fleets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "description": "Fleets that can turn up in addition to the traffic, with the chance of each in percent. Half of all arrivals try these first."
+        },
+        "asteroid_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Types of asteroid. Defaults to any type in the campaign."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stellars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "traffic": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fleets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "asteroid_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "map_position"
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ship group",
+  "description": "A weighted mix of ships to pick from.",
+  "type": "object",
+  "properties": {
+    "edit": {
+      "type": "boolean",
+      "description": "true changes only the fields listed here in an existing entry."
+    },
+    "like": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Entry of this kind to copy. Write only what differs; `add` and `remove` change lists."
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "true for an entry that exists only to be copied. It is not in the game and may leave out needed fields."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for your own notes. Players do not see it."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "no_friendly_fire",
+          "repels_boarders"
+        ],
+        "enumDescriptions": [
+          "The player and these ships cannot hit each other.",
+          "These ships cannot be boarded."
+        ]
+      },
+      "description": "Properties it has. List the ones that apply."
+    },
+    "ai": {
+      "enum": [
+        "none",
+        "timid_trader",
+        "brave_trader",
+        "warship",
+        "interceptor"
+      ],
+      "enumDescriptions": [
+        "Not set here.",
+        "Trades, and flees when attacked.",
+        "Trades, and fights back.",
+        "Seeks out and fights enemies.",
+        "Patrols, scans ships and chases enemies."
+      ],
+      "description": "AI of these ships. `none` uses each ship's own. Default `none`."
+    },
+    "faction": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Who they fly for. Defaults to nobody."
+    },
+    "ships": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1.0,
+        "maximum": 10000.0
+      },
+      "description": "Ships in the mix, and how often each is picked relative to the others. **Needed.**"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ship": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "A ship."
+          },
+          "fleet": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "A fleet, instead of a ship, in systems its `where` allows. Its own `appears_if` does not count here."
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 10000.0,
+            "description": "How often it is picked, relative to the other lines and to `ships`. **Needed.**"
+          },
+          "appears_if": {
+            "type": "string",
+            "description": "In the mix only while this is true."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "weight"
+        ]
+      },
+      "description": "More members: ships with a condition, and whole fleets. Missions and garrisons skip the fleets."
+    },
+    "loot": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "Cargo they can carry."
+    },
+    "add": {
+      "type": "object",
+      "description": "With `edit` or `like`: adds these to lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "no_friendly_fire",
+              "repels_boarders"
+            ],
+            "enumDescriptions": [
+              "The player and these ships cannot hit each other.",
+              "These ships cannot be boarded."
+            ]
+          },
+          "description": "Properties it has. List the ones that apply."
+        },
+        "ships": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 10000.0
+          },
+          "description": "Ships in the mix, and how often each is picked relative to the others. **Needed.**"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ship": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "A ship."
+              },
+              "fleet": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "A fleet, instead of a ship, in systems its `where` allows. Its own `appears_if` does not count here."
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 1.0,
+                "maximum": 10000.0,
+                "description": "How often it is picked, relative to the other lines and to `ships`. **Needed.**"
+              },
+              "appears_if": {
+                "type": "string",
+                "description": "In the mix only while this is true."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "weight"
+            ]
+          },
+          "description": "More members: ships with a condition, and whole fleets. Missions and garrisons skip the fleets."
+        },
+        "loot": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "description": "Cargo they can carry."
+        }
+      },
+      "additionalProperties": false
+    },
+    "remove": {
+      "type": "object",
+      "description": "With `edit` or `like`: removes these from lists.",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loot": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^[_$]": {
+      "description": "A note, ignored by the game."
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "like"
+          ]
+        },
+        {
+          "required": [
+            "abstract"
+          ]
+        }
+      ]
+    }
+  },
+  "then": {
+    "required": [
+      "ships"
+    ]
+  }
+}

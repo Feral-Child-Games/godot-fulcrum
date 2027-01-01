@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dh6c8oe84dhdv"
+path="res://.godot/imported/planet_paint.glsl-035ee1d97df957b0b59bacaca4ebd8c4.res"
+
+[deps]
+
+source_file="res://addons/fulcrum/view/shaders/planet_paint.glsl"
+dest_files=["res://.godot/imported/planet_paint.glsl-035ee1d97df957b0b59bacaca4ebd8c4.res"]
+
+[params]
+

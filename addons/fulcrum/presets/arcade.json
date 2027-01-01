@@ -1,0 +1,6 @@
+{
+	"abstract": true,
+	"rules": {
+		"movement": { "type": "arcade" }
+	}
+}
