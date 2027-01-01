@@ -23,6 +23,16 @@ python3 tools/qualify.py .
 
 4. Open the pull request. Say what it changes and why; add a screenshot if it is visible.
 
+## What belongs in Fulcrum
+
+Someone should be able to point a coding agent at Fulcrum and have a gray box of their game within minutes. A feature belongs here if it
+
+- **gets them there faster** than writing it from scratch,
+- **suits many kinds of games.** What only one game needs stays in that game,
+- **is optional.** A game that does not use it never sees it and pays nothing for it: no frame time, no required data, no UI.
+
+Effects and features are not removed to gain speed. Make them faster, or put them behind a setting or a graphics level. If nobody finds a feature, add an example.
+
 ## Guidelines
 
 - Use typed GDScript and the [Godot style guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html).
@@ -30,6 +40,5 @@ python3 tools/qualify.py .
 - `core/`, `sim/` and `ai/` never use the scene tree, input or drawing. `view/` and `ui/` never change the world.
 - Nothing in `addons/fulcrum/` refers to a particular game.
 - Use `world.random` for random numbers in the simulation.
-- An optional feature must cost nothing when a game does not use it.
 - Update the docs in the same pull request.
 - Only add assets you made or that are freely licensed, and list them in [CREDITS.md](CREDITS.md).
