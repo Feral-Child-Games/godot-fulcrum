@@ -88,6 +88,21 @@ Many `rules` use ticks; the field reference gives the unit.
 
 The world is a plane, with positions as `Vector2`. Ships that use `space_6dof` also have a height and a 3D orientation, in `ship.space`.
 
+## Where Fulcrum has its own version
+
+Fulcrum builds on Godot's nodes, rendering and physics. In these places it does not use what Godot has:
+
+| Fulcrum | Godot | Why |
+|---|---|---|
+| Model reader, `FcModelReader` | `GLTFDocument` | Godot's crashes on some damaged files, and mods bring in models that you have not checked. |
+| Campaigns in JSON | `Resource` files | A `.tres` file can run a script as soon as it is loaded, so a downloaded mod could do anything. |
+| Texture compression, `FcPicturePress` | `Image.compress()` | Godot's returns an error in an exported game. |
+| Saved values, `FcSaveText` | `JSON.from_native()` | Godot's changes the last digits of most fractions. |
+| Keys, `FcBindings` | `InputMap` | `InputMap` has no contexts, does not report a key that is already taken, and saves nothing. |
+| Play scripts, `FcStepPlayer` | `Input.parse_input_event()` | Godot can send an input, but it does not record a session or check the result. |
+| Hits in flat fights, `FcContacts` | `PhysicsDirectSpaceState3D` | On the plane, ships and shots need no colliders. Fights in 3D and in Godot levels use Godot's physics. |
+| Shape of a shield, `FcHullBoundary` | `create_convex_shape()`, `create_outline()` of `Mesh` | The first fills every gap in the hull, the second keeps every hard edge. |
+
 ## Coming from Unreal
 
 | Unreal | Fulcrum |

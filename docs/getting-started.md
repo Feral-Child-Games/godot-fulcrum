@@ -207,7 +207,8 @@ Ships without a model get a generated hull. To use your own, save it as `campaig
 
 - [Concepts](concepts.md): how the pieces fit together.
 - [Data and mods](data.md): inheritance, models and plug-ins.
-- [Gameplay](gameplay.md): change how ships move, shoot and think.
+- [Gameplay](gameplay.md): change how ships move, shoot and think; waves, turrets, squad orders, gates.
+- [Special looks](looks.md): explosions, surfaces, beams and ships of light.
 - [HUD, sound and settings](interface.md): text on screen, effects, music and key bindings.
 - [Characters and vehicles](ground.md): tanks and soldiers in a level of your own.
 - `games/battle_3d/`: a full 3D battle with a cockpit, wingmen and turrets.

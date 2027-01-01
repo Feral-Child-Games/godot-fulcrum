@@ -34,7 +34,9 @@ sim.world.player_actor().intent.fire_primary = true
 - **Movement types.** Arcade, drift, twin-stick, six degrees of freedom and Godot rigid bodies, mixed freely in one scene.
 - **Your own characters and vehicles.** Add one node to a `CharacterBody3D`, `VehicleBody3D` or `RigidBody3D` to give it weapons, armor and AI. Walls block shots and line of sight.
 - **Weapons and damage.** Guns, turrets, beams, homing missiles, point defense and fighter bays.
-- **Combat AI.** Pilots pick targets, lead their shots, fly in formation, escort and retreat.
+- **Combat AI.** Pilots pick targets, lead their shots, fly in formation, escort and retreat. Wingmen follow your orders.
+- **Gates and wormholes.** The player, wingmen and AI ships fly through them from one map to the next.
+- **Ready-made looks.** Generated hulls, moving parts, 14 kinds of explosion, metal finishes, beams, and ships of light, all set in data.
 - **Games as data.** Ships, weapons, factions and maps are JSON files, with inheritance, plug-ins and a validator.
 - **Saved games.** Save an object's variables to JSON and load them back. Each slot keeps its last eight saves.
 - **Deterministic simulation.** 60 fixed steps a second, separate from rendering. The same seed gives the same fight.
@@ -84,10 +86,11 @@ and make this game with me: <your idea>
 - [Getting started](docs/getting-started.md)
 - [Add Fulcrum to your project](docs/existing-project.md)
 - [Concepts](docs/concepts.md)
-- [Gameplay](docs/gameplay.md): movement, weapons, damage, AI, possession
+- [Gameplay](docs/gameplay.md): movement, weapons, damage, AI, squad orders, waves, gates, possession
 - [Characters and vehicles](docs/ground.md): weapons and AI for your own Godot bodies
 - [HUD, sound and settings](docs/interface.md)
-- [Data and mods](docs/data.md)
+- [Data and mods](docs/data.md): JSON, models, moving parts, plug-ins
+- [Special looks](docs/looks.md): explosions, surfaces, beams, ships of light
 - [Saves](docs/saves.md)
 - [Extending Fulcrum](docs/extending.md)
 - [Testing and export](docs/testing.md)

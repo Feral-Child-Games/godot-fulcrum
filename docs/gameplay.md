@@ -180,14 +180,38 @@ wing.order = &"defend"
 host.escorts.append(wing)
 ```
 
-To give them orders during the fight, add `"modules": ["squad_orders"]` to `game.json`:
+## Squad orders
+
+To give wingmen orders during the fight, add `"modules": ["squad_orders"]` to `game.json`, and a key to `KEYS`:
 
 ```gdscript
-var squad := sim.get_module(&"squad_orders") as FcSquadOrdersModule
-squad.issue(sim, sim.world.player, &"attack", target_id)
+["attack", "Squad attack", "Squad", "flight", "press", "1", "", "x"],
 ```
 
-The orders are `attack`, `defend`, `formation` and `hold`.
+```gdscript
+func _unhandled_input(event: InputEvent) -> void:
+	# ... as before, then:
+	if FcBindings.starts(&"attack", event):
+		order(&"attack")
+
+
+func order(what: StringName) -> void:
+	var player := sim.world.player_ship()
+	var squad := sim.get_module(&"squad_orders") as FcSquadOrdersModule
+	if player:
+		var foes := sim.world.ships.values().filter(func(ship: FcShipState) -> bool: return ship.faction == &"raiders")
+		var nearest := FcBehaviours.nearest(player, foes)
+		squad.issue(sim, player.id, what, nearest.id if nearest else -1)
+```
+
+| Order | The wingmen |
+|---|---|
+| `attack` | Attack the target, then whatever the player's ship targets with `intent.target` |
+| `defend` | Stay close, and attack enemies that come near |
+| `formation` | Stay in formation. Only their turrets fire |
+| `hold` | Stop and stay there |
+
+An order lasts until the next one. Any ship can lead a squad: pass its id, and set `leader` of the others to it.
 
 ## Waves
 
@@ -234,6 +258,68 @@ var turret := sim.spawn_actor(&"turret", &"raiders", Vector2(0, -300), 180.0)
 ```
 
 A base or station to defend is also an actor. Entries in `stellars/` are places to land on, and ordinary weapons do not damage them.
+
+## Gates and wormholes
+
+A gate takes ships to another system. Each end is an entry in `stellars/` that names the other:
+
+`stellars/arena_gate.json`
+
+```json
+{ "name": "Arena gate", "gate": "hypergate", "gate_links": ["belt_gate"], "position": [0, -500], "play_size": 160 }
+```
+
+`stellars/belt_gate.json`
+
+```json
+{ "name": "Belt gate", "gate": "hypergate", "gate_links": ["arena_gate"], "position": [0, 0], "play_size": 160 }
+```
+
+`systems/belt.json`
+
+```json
+{
+	"name": "Belt",
+	"map_position": [60, 0],
+	"stellars": ["belt_gate"],
+	"traffic": [{ "fleet": "raiders", "weight": 1 }],
+	"average_ships": 1
+}
+```
+
+Also add `"stellars": ["arena_gate"]` to `systems/arena.json`. AI ships now arrive and leave through the gates. For the player, add a key to `KEYS` and send the ship through when it is close:
+
+```gdscript
+["gate", "Use gate", "Ship", "flight", "hold", "G", "", "b"],
+```
+
+```gdscript
+func step() -> void:
+	# ... as before, but between sim.step() and view.take_events():
+	if player and held.get(&"gate", false):
+		for body in sim.stellars:
+			if body.record.gate != FcStellarRecord.Gate.NONE and body.nearest_spot(player.position).holds(player.position):
+				sim.go_through(body.record.id)
+	for event in sim.world.events:
+		if event.kind == FcSimEvent.Kind.GATE_PASSED:
+			arrive(event.record)
+			return
+
+
+func arrive(from: StringName) -> void:
+	var campaign := sim.world.campaign
+	var to := (campaign.find(FcRecord.STELLAR, from) as FcStellarRecord).gate_links[0]
+	for system: FcSystemRecord in campaign.all(FcRecord.SYSTEM):
+		if to in system.stellars:
+			sim.enter_system(system.id, FcSimulation.Arrival.GATE, to)
+	view.show(sim.world)
+```
+
+- With several `gate_links`, let the player choose.
+- `"gate": "wormhole"` draws a black hole. AI ships leave it at a random link.
+- Wingmen come along if their ship has at least 100 `fuel`, the amount for a jump. Others stay behind for good.
+- The factions' tags `prefers_gates`, `prefers_wormholes` and `avoids_gates` choose how their ships travel. The rules that start with `gate_` set the timing.
+- To use a model of your own, mark the middle of the opening with an empty named `mouth`, with +Z the way ships come out and the radius in its extras: `{ "radius": 2 }`.
 
 ## Possession
 

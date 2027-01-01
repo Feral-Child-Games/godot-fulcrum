@@ -6,7 +6,7 @@ This page builds a level with two tanks that fight around a wall. For a larger e
 
 ## 1. The level
 
-Build `games/tanks/level.tscn` in the editor. One unit is one metre.
+Build `games/tanks/level.tscn`. One unit is one metre.
 
 ```
 Level          Node3D
@@ -20,6 +20,71 @@ Level          Node3D
     Way        NavigationAgent3D
     Actor      FcActorBody in the middle of the box, front to -Z: Entry "tank", Faction "guards"
   Raider       the same at (0, 0, -25): Entry "raider", Faction "raiders"
+```
+
+Without the editor, build the same level with a script. Write the data and `tank.gd` below first, then run it:
+
+`games/tanks/make_level.gd`
+
+```gdscript
+extends SceneTree
+
+
+func _initialize() -> void:
+	var level := Node3D.new()
+	level.name = "Level"
+	add(level, DirectionalLight3D.new(), "Sun").rotation_degrees = Vector3(-50, 30, 0)
+	var ground := add(level, NavigationRegion3D.new(), "Ground") as NavigationRegion3D
+	box(add(ground, StaticBody3D.new(), "Floor", Vector3(0, -0.5, 0)), Vector3(80, 1, 80), Color("#5a6650"))
+	box(add(ground, StaticBody3D.new(), "Wall", Vector3(0, 2, 0)), Vector3(20, 4, 2), Color("#8a8a80"))
+	tank(level, "Tank", Vector3(0, 0, 25), &"tank", &"guards", Color("#4a7ab0"))
+	tank(level, "Raider", Vector3(0, 0, -25), &"raider", &"raiders", Color("#b0452c"))
+	ground.navigation_mesh = NavigationMesh.new()
+	ground.navigation_mesh.agent_radius = 2.5
+	ground.navigation_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	root.add_child(level)
+	await process_frame             # baking needs a running scene tree
+	ground.bake_navigation_mesh(false)
+	var scene := PackedScene.new()
+	scene.pack(level)
+	ResourceSaver.save(scene, "res://games/tanks/level.tscn")
+	quit()
+
+
+func add(parent: Node, node: Node3D, called: String, at := Vector3.ZERO) -> Node3D:
+	node.name = called
+	node.position = at
+	parent.add_child(node)
+	node.owner = parent if not parent.owner else parent.owner
+	return node
+
+
+func box(body: Node3D, size: Vector3, color: Color, at := Vector3.ZERO) -> void:
+	var shape := add(body, CollisionShape3D.new(), "Shape", at) as CollisionShape3D
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = size
+	var mesh := add(body, MeshInstance3D.new(), "Mesh", at) as MeshInstance3D
+	mesh.mesh = BoxMesh.new()
+	mesh.mesh.size = size
+	mesh.mesh.material = StandardMaterial3D.new()
+	mesh.mesh.material.albedo_color = color
+
+
+func tank(level: Node3D, called: String, at: Vector3, entry: StringName, faction: StringName, color: Color) -> void:
+	var body := add(level, CharacterBody3D.new(), called, at)
+	body.set_script(load("res://games/tanks/tank.gd"))
+	box(body, Vector3(3, 2, 6), color, Vector3(0, 1, 0))
+	var way := NavigationAgent3D.new()
+	way.name = "Way"
+	body.add_child(way)
+	way.owner = level
+	var actor := add(body, FcActorBody.new(), "Actor", Vector3(0, 1, 0)) as FcActorBody
+	actor.entry = entry
+	actor.faction = faction
+```
+
+```bash
+godot --headless --path . -s games/tanks/make_level.gd
 ```
 
 ## 2. The data

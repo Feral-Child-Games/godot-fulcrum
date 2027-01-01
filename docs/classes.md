@@ -42,6 +42,8 @@ The classes you are most likely to use. To see a class's members, press F1 in th
 | `FcRuleTypes` | Registers movement types, damage models and AIs |
 | `FcRecordKind`, `FcField` | Your own kinds of data and fields |
 | `FcActorBody` | Gives a character or vehicle in your level weapons and AI |
+| `FcSquadOrdersModule` | Gives wingmen [orders](gameplay.md#squad-orders) |
+| `FcTimedModifiersModule` | [Changes](gameplay.md#timed-boosts) speed, shield or armor for a while |
 
 ## Saves
 
