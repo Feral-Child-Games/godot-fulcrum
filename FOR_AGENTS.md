@@ -51,7 +51,7 @@ Copy the sample that is closest into `games/<name>/`, and change it. Leave `addo
 
 ## Rules that are easy to miss
 
-- Move things through `intent`. Never set `position` or `velocity` of an actor.
+- Move things through `intent`. Never set `position` or `velocity` of an actor. Setting `armor` and `shield`, to repair it, is fine.
 - Make a new `FcSimulation` for each attempt. To react to something, read `sim.world.events` after `sim.step()`.
 - The faction given to `spawn()` decides who fights whom. A faction's looks, such as `weapon_looks`, apply only to ships that name it in `behaves_as` or `fights_for`.
 - When the player's ship is destroyed, the simulation stops until your game [gives the player another one or continues without](docs/gameplay.md#possession).

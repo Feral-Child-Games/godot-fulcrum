@@ -161,7 +161,7 @@ func sync(world: FcWorldState, _blend: float) -> void:
 		ring.position = FcStage.at(player.position)
 ```
 
-Add it with `view.add_guest(RangeRing.new())`. To draw some actors yourself, for example a swarm in one `MultiMesh`, return `true` for them from `draws_actor()`. To replace their explosions as well, return `true` from `ends_actor()`.
+Add it with `view.add_guest(RangeRing.new())`. Strong colors look paler in the scene than in the HUD, because the scene is tone-mapped. To draw some actors yourself, for example a swarm in one `MultiMesh`, return `true` for them from `draws_actor()`. To replace their explosions as well, return `true` from `ends_actor()`.
 
 ## Modules
 

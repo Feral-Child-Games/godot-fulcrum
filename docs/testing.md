@@ -44,7 +44,7 @@ godot --path . --fixed-fps 60 -- --script games/skirmish/play.json --game res://
 | `note` | Stores the value of `what` under the name `as`, for a later `expect`: `"above": "that name"` |
 | `picture` | Saves the screen to `file`, now or the next time an event happens: `"when": "SHIP_DESTROYED"`. Fails if the event never happens |
 
-To add steps and values of your own, extend `FcStepPlayer` with functions named `_do_<step>` and override `_value()`. `games/outpost/outpost_steps.gd` has examples. Start it from your mode:
+To add steps and values of your own, extend `FcStepPlayer` with functions named `_do_<step>`. Override `_value()` for what `expect` can read, `_is()` for what `wait` can wait for, and `_where()` for what is printed after each step. In a step, `await _until(...)` waits for something. `games/outpost/outpost_steps.gd` has examples. Start it from your mode:
 
 ```gdscript
 func enter(the_main: Node) -> void:

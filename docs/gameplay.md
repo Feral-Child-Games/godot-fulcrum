@@ -30,10 +30,14 @@ A ship can override its class with its own `rules`. Weapons can set a `movement`
 For twin-stick controls, move a `directional` ship with the keys and aim it with the mouse:
 
 ```gdscript
+var way := view.camera.to_world(get_viewport().get_mouse_position()) - player.position
+var drift := player.velocity * way.length() / player.banks[0].weapon.speed
 player.intent.go(stick)             # a Vector2, with y pointing down
 player.intent.turn = FcIntent.Turn.HEADING
-player.intent.heading = FcFlight.bearing(view.camera.to_world(mouse) - player.position)
+player.intent.heading = FcFlight.bearing(way - drift)
 ```
+
+Shots keep the speed of the ship that fires them. Without `drift`, they miss while the ship moves sideways.
 
 ## Camera
 
@@ -194,6 +198,10 @@ var raider := sim.spawn(&"raider", &"raiders", Vector2(0, -1200), 180.0)
 ```
 
 The first name is the ship and the second is the faction it fights for, followed by position and heading. In 3D, set its position and orientation with `raider.space.stand(raider, Vector3(0, 60, -1200), Basis(Vector3.UP, PI))`.
+
+Entries in `fleets/` only arrive with a system's `traffic`. For a wave of several ships, call `spawn()` for each.
+
+To repair a ship, for example when it picks something up, set its `armor` and `shield`, up to `max_armor` and `max_shield`.
 
 ## Turrets and other actors
 
