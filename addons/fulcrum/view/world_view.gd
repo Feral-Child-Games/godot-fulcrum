@@ -747,8 +747,7 @@ func _destroyed(event: FcSimEvent, at: Vector3, view: FcActorView) -> void:
 	if view:
 		var scene := view.scene_at(view.position, view.length)
 		_send_off(event.subject, FcActorView.Exit.GONE)
-		var is_inside := event.subject == _world.player and camera.global_position.distance_to(view.position) < view.length * 0.5
-		if not is_inside:           # in first person, one's own explosion would fill the whole screen
+		if event.subject != _world.player or camera.shows_own_explosion:
 			view.ending.blow(_effects, scene)
 	else:
 		_effects.play(&"small_death", _loose(at, 40.0 * FcStage.grain))

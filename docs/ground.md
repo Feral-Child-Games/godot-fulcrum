@@ -252,6 +252,7 @@ class Eyes extends FcSpaceCamera:
 		eyes = of
 		fov = of.fov
 		near = 0.05
+		shows_own_explosion = false     # it would fill the whole screen
 
 	func stand(_seconds: float, _is_new: bool) -> void:
 		if is_instance_valid(eyes):     # not once the body is gone

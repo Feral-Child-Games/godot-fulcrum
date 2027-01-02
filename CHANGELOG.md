@@ -13,7 +13,7 @@ Everything of 0.1.0 is still there.
 - Shots from a body in a level no longer pass through a thin floor, and no longer stop at low cover that the gun is aimed over. Shots from behind a wall no longer print an error
 - Turrets on a body in a level can aim at the ground next to it, wherever they are mounted
 - Flashes and tracers start at the height given in `muzzles` if the actor has no model
-- In first person, your own explosion no longer fills the whole screen
+- `shows_own_explosion` of a camera: turn it off in first person, where your own explosion fills the whole screen
 - Docs: waves of soldiers, an AI of your own and a first-person camera in [Characters and vehicles](docs/ground.md), and [choosing a weapon](docs/gameplay.md#weapons)
 
 ## 0.1.0

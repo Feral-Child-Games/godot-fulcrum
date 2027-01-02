@@ -30,6 +30,9 @@ var wanted_zoom := DEFAULT_ZOOM
 var zoom := DEFAULT_ZOOM
 var pace := AT_ONCE                 ## How fast it moves to [member wanted_zoom], per second.
 var shake_scale := 1.0              ## Multiplies how much it shakes. 0 for never.
+## If [code]false[/code], the explosion of the player's own actor is not drawn. Meant for first
+## person, where it would fill the whole screen.
+var shows_own_explosion := true
 var centre := Vector2.ZERO          ## The point on the plane it looks at.
 ## Moves it closer to the plane without a change of zoom, as a share of its distance. Used while
 ## landing.
